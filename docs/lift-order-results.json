@@ -1,0 +1,416 @@
+{
+  "episodes": 896,
+  "report_hash": "927bf3a94236b682542768fddfae981394ea34d5374da0bc1d8c35faf8d7eb7f",
+  "totals": {
+    "base": {
+      "target": 64,
+      "source": 0,
+      "correct": 8,
+      "invalid": 0
+    },
+    "dual": {
+      "target": 72,
+      "source": 0,
+      "correct": 9,
+      "invalid": 0
+    },
+    "balanced": {
+      "target": 96,
+      "source": 0,
+      "correct": 12,
+      "invalid": 0
+    }
+  },
+  "variants": {
+    "original": {
+      "target": 2,
+      "source": 32
+    },
+    "analytic": {
+      "target": 32,
+      "source": 0
+    },
+    "base_1_plus": {
+      "target": 0,
+      "source": 0,
+      "correct": 0,
+      "invalid": 0
+    },
+    "base_1_minus": {
+      "target": 32,
+      "source": 0,
+      "correct": 4,
+      "invalid": 0
+    },
+    "base_3_plus": {
+      "target": 32,
+      "source": 0,
+      "correct": 4,
+      "invalid": 0
+    },
+    "base_3_minus": {
+      "target": 0,
+      "source": 0,
+      "correct": 0,
+      "invalid": 0
+    },
+    "dual_1_plus": {
+      "target": 32,
+      "source": 0,
+      "correct": 4,
+      "invalid": 0
+    },
+    "dual_1_minus": {
+      "target": 0,
+      "source": 0,
+      "correct": 0,
+      "invalid": 0
+    },
+    "dual_3_plus": {
+      "target": 32,
+      "source": 0,
+      "correct": 4,
+      "invalid": 0
+    },
+    "dual_3_minus": {
+      "target": 8,
+      "source": 0,
+      "correct": 1,
+      "invalid": 0
+    },
+    "balanced_1_plus": {
+      "target": 32,
+      "source": 0,
+      "correct": 4,
+      "invalid": 0
+    },
+    "balanced_1_minus": {
+      "target": 8,
+      "source": 0,
+      "correct": 1,
+      "invalid": 0
+    },
+    "balanced_3_plus": {
+      "target": 24,
+      "source": 0,
+      "correct": 3,
+      "invalid": 0
+    },
+    "balanced_3_minus": {
+      "target": 32,
+      "source": 0,
+      "correct": 4,
+      "invalid": 0
+    }
+  },
+  "decisions": {
+    "base_1_plus": {
+      "s1": {
+        "op": "target-source",
+        "tokens": 10
+      },
+      "s2": {
+        "op": "target-source",
+        "tokens": 10
+      },
+      "s3": {
+        "op": "target-source",
+        "tokens": 10
+      },
+      "s4": {
+        "op": "target-source",
+        "tokens": 10
+      }
+    },
+    "base_1_minus": {
+      "s1": {
+        "op": "target-source",
+        "tokens": 10
+      },
+      "s2": {
+        "op": "target-source",
+        "tokens": 10
+      },
+      "s3": {
+        "op": "target-source",
+        "tokens": 10
+      },
+      "s4": {
+        "op": "target-source",
+        "tokens": 10
+      }
+    },
+    "base_3_plus": {
+      "s1": {
+        "op": "source-target",
+        "tokens": 10
+      },
+      "s2": {
+        "op": "source-target",
+        "tokens": 10
+      },
+      "s3": {
+        "op": "source-target",
+        "tokens": 10
+      },
+      "s4": {
+        "op": "source-target",
+        "tokens": 10
+      }
+    },
+    "base_3_minus": {
+      "s1": {
+        "op": "source-target",
+        "tokens": 10
+      },
+      "s2": {
+        "op": "source-target",
+        "tokens": 10
+      },
+      "s3": {
+        "op": "source-target",
+        "tokens": 10
+      },
+      "s4": {
+        "op": "source-target",
+        "tokens": 10
+      }
+    },
+    "dual_1_plus": {
+      "s1": {
+        "op": "source-target",
+        "tokens": 10
+      },
+      "s2": {
+        "op": "source-target",
+        "tokens": 10
+      },
+      "s3": {
+        "op": "source-target",
+        "tokens": 10
+      },
+      "s4": {
+        "op": "source-target",
+        "tokens": 10
+      }
+    },
+    "dual_1_minus": {
+      "s1": {
+        "op": "source-target",
+        "tokens": 10
+      },
+      "s2": {
+        "op": "source-target",
+        "tokens": 10
+      },
+      "s3": {
+        "op": "source-target",
+        "tokens": 10
+      },
+      "s4": {
+        "op": "source-target",
+        "tokens": 10
+      }
+    },
+    "dual_3_plus": {
+      "s1": {
+        "op": "source-target",
+        "tokens": 10
+      },
+      "s2": {
+        "op": "source-target",
+        "tokens": 10
+      },
+      "s3": {
+        "op": "source-target",
+        "tokens": 10
+      },
+      "s4": {
+        "op": "source-target",
+        "tokens": 10
+      }
+    },
+    "dual_3_minus": {
+      "s1": {
+        "op": "source-target",
+        "tokens": 10
+      },
+      "s2": {
+        "op": "source-target",
+        "tokens": 10
+      },
+      "s3": {
+        "op": "source-target",
+        "tokens": 10
+      },
+      "s4": {
+        "op": "target-source",
+        "tokens": 10
+      }
+    },
+    "balanced_1_plus": {
+      "s1": {
+        "op": "source-target",
+        "tokens": 10
+      },
+      "s2": {
+        "op": "source-target",
+        "tokens": 10
+      },
+      "s3": {
+        "op": "source-target",
+        "tokens": 10
+      },
+      "s4": {
+        "op": "source-target",
+        "tokens": 10
+      }
+    },
+    "balanced_1_minus": {
+      "s1": {
+        "op": "source-target",
+        "tokens": 10
+      },
+      "s2": {
+        "op": "source-target",
+        "tokens": 10
+      },
+      "s3": {
+        "op": "source-target",
+        "tokens": 10
+      },
+      "s4": {
+        "op": "target-source",
+        "tokens": 10
+      }
+    },
+    "balanced_3_plus": {
+      "s1": {
+        "op": "source-target",
+        "tokens": 10
+      },
+      "s2": {
+        "op": "source-target",
+        "tokens": 10
+      },
+      "s3": {
+        "op": "source-target",
+        "tokens": 10
+      },
+      "s4": {
+        "op": "target-source",
+        "tokens": 10
+      }
+    },
+    "balanced_3_minus": {
+      "s1": {
+        "op": "target-source",
+        "tokens": 10
+      },
+      "s2": {
+        "op": "target-source",
+        "tokens": 10
+      },
+      "s3": {
+        "op": "target-source",
+        "tokens": 10
+      },
+      "s4": {
+        "op": "target-source",
+        "tokens": 10
+      }
+    }
+  },
+  "design": {
+    "train": [
+      0,
+      2,
+      4,
+      5
+    ],
+    "test": [
+      1,
+      3
+    ],
+    "orders": [
+      [
+        "source-target",
+        "target-source",
+        "zero"
+      ],
+      [
+        "source-target",
+        "zero",
+        "target-source"
+      ],
+      [
+        "target-source",
+        "source-target",
+        "zero"
+      ],
+      [
+        "target-source",
+        "zero",
+        "source-target"
+      ],
+      [
+        "zero",
+        "source-target",
+        "target-source"
+      ],
+      [
+        "zero",
+        "target-source",
+        "source-target"
+      ]
+    ],
+    "rounds": 3,
+    "base": "df77b4be88cb5401d49137ad1833107a10fb72436fbdaacf46d764fcf244289f",
+    "layer": 31,
+    "driver": "17e2ae2d3b033718eb6a3a98c9e66164f2dc105013a14be9abf2987793f39426",
+    "teacher": "6bd000950e99f1140d9822e3f0bc2c1fef6421ffd1160d03843bde794dad2a4a",
+    "code": {
+      "lift_challenge_model.py": "af1aed823028fb11cdfeb1aee065a2a0f71b0626e91dd27210211b327f5e37ea",
+      "lift_teacher.py": "8673b93ed525c2d1a0ee8a654cf68485d8cbc513bc479229d4349c4531e35dba",
+      "lift_results.py": "7adbdaa060329513a589357d14e636ce2a5eccbe268490e771731945659f9bc2",
+      "lift_verify.py": "e8471a4654fc990c0e983ceed72a2ca4d65f53e740b911c5fa7161bd1e9fdcff",
+      "lift_transfer.py": "6fd4bf085773492c1282e5ab5dd6c3523cd3da79cd53422c511052ed23d10a23",
+      "lift_challenge.py": "e92ccc5afdb592da2130f1656944011a1630fd732307fe41443311c29a2240c9",
+      "lift_cases_eval.py": "7f62d7dd2fa7d3bf940bde576a7d74d1c3f7f024803b85daf3830d756486b81e",
+      "lift_challenge_results.py": "e7d36fe5009acd45fa030169f6d2d7dac50e47b0bea8aa580689f6736ad90eb7",
+      "lift_editor.py": "cc5c6529152b3d3ef271c91eab47074b4e9049a5d3726301896a2c7fa34ae34e",
+      "lift_order.py": "17e2ae2d3b033718eb6a3a98c9e66164f2dc105013a14be9abf2987793f39426",
+      "lift_patch.py": "5b87b70a96ac770cb8ea545ca106a7ff7a444033fd871ea1a9ceb9cba081afbe",
+      "lift_contrast.py": "74c96df623f3b68e9a03d1c97e67907e2aa1e0c14449c786b9e6e7377aa9806c",
+      "lift_cases.py": "ab08da7ba6646262c3f050943dd8d265a7476d04501275f8777ac41be1c7e05a",
+      "lift_order_cases.py": "fab04a625fb3a9847913bb7c562de2286848bf2ff2de4af474aca753f46e1911"
+    },
+    "panel": "c47cd6fe6e8c82aa14b2fedb4a80c6704bf6a412f79c484b28ad3fe45ef92a29",
+    "scope": "post hoc prompt-order challenge on new shifts"
+  },
+  "patch": {
+    "base": "df77b4be88cb5401d49137ad1833107a10fb72436fbdaacf46d764fcf244289f",
+    "sha256": "da36e8d091cc215a179f463f458e52363016aed7a51b71af6c4193c0b379986c",
+    "layer": 31,
+    "history": [
+      {
+        "loss": 0.1602676324546337,
+        "max_rank": 146
+      },
+      {
+        "loss": 0.0108074601739645,
+        "max_rank": 62
+      },
+      {
+        "loss": 0.00744797577499412,
+        "max_rank": 39
+      }
+    ],
+    "design": "d8fcbb57226e93bfc08e4a6015877b17bf770b8494676f02d2eb2b12a43b21d3",
+    "dual": "de1dc24ebec9bf8568f74d1ba49c93e15fe20871d4a73180b0627838fa15a1aa",
+    "multiplier": 1.0,
+    "l2": 6.550783157348633,
+    "max_abs": 0.0560302734375,
+    "changed": 38190248
+  }
+}

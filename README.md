@@ -4,6 +4,8 @@ Can one frozen Qwen checkpoint diagnose a robot failure, edit another network's 
 
 ## Current evidence
 
+[Direct Qwen edits on Lift](docs/lift-direct.md) improved numerical repairs from 1/64 to 25/64 on eight additional shifts. Direct Astra scored 64/64. All three lost nominal performance. The [SO-101 SmolVLA asset audit](docs/hf-grasp.md) records a verified alternative for an independent experiment.
+
 **No promoted editor.** The controlled runs below find differences between model decisions. They do not establish that edited Qwen beats the original or a frontier model.
 
 | Study | Experiment | Finding |

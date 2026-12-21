@@ -1,0 +1,736 @@
+{
+  "episodes": 1024,
+  "report_hashes": [
+    "af1fcd4196a3a43f5182e5fa27088d862c4be8103d16bf9c5e6b25b55b2ea81a",
+    "388c18380a8c0234ad1c5ebe5886de66b089bd5917984d46752dd5e3868ba96b"
+  ],
+  "totals": {
+    "original": {
+      "valid": 8,
+      "target": 1,
+      "source": 64,
+      "mean_error_mm": 40.17952986822369
+    },
+    "analytic": {
+      "valid": 8,
+      "target": 64,
+      "source": 1,
+      "mean_error_mm": 0.0
+    },
+    "base_raw": {
+      "valid": 8,
+      "target": 1,
+      "source": 32,
+      "mean_error_mm": 57.60387706350046
+    },
+    "iterated_raw": {
+      "valid": 8,
+      "target": 25,
+      "source": 4,
+      "mean_error_mm": 35.587069836891146
+    },
+    "base_symbol": {
+      "valid": 8,
+      "target": 0,
+      "source": 1,
+      "mean_error_mm": 80.35911383432129
+    },
+    "dual_symbol": {
+      "valid": 8,
+      "target": 64,
+      "source": 1,
+      "mean_error_mm": 0.0005804288247552316
+    },
+    "dual_reordered": {
+      "valid": 8,
+      "target": 0,
+      "source": 1,
+      "mean_error_mm": 80.35911383432129
+    },
+    "astra": {
+      "valid": 8,
+      "target": 64,
+      "source": 1,
+      "mean_error_mm": 0.11263450836899674
+    }
+  },
+  "cases": {
+    "original": {
+      "c1": {
+        "program": {
+          "dx": 0,
+          "dy": 0,
+          "dz": 0
+        },
+        "target": 0,
+        "source": 8,
+        "error_mm": 40.92922624469946
+      },
+      "c2": {
+        "program": {
+          "dx": 0,
+          "dy": 0,
+          "dz": 0
+        },
+        "target": 0,
+        "source": 8,
+        "error_mm": 41.20995530981673
+      },
+      "c3": {
+        "program": {
+          "dx": 0,
+          "dy": 0,
+          "dz": 0
+        },
+        "target": 0,
+        "source": 8,
+        "error_mm": 39.73990934225832
+      },
+      "c4": {
+        "program": {
+          "dx": 0,
+          "dy": 0,
+          "dz": 0
+        },
+        "target": 1,
+        "source": 8,
+        "error_mm": 40.013504918789295
+      },
+      "c5": {
+        "program": {
+          "dx": 0,
+          "dy": 0,
+          "dz": 0
+        },
+        "target": 0,
+        "source": 8,
+        "error_mm": 41.86939820418015
+      },
+      "c6": {
+        "program": {
+          "dx": 0,
+          "dy": 0,
+          "dz": 0
+        },
+        "target": 0,
+        "source": 8,
+        "error_mm": 42.17283628248865
+      },
+      "c7": {
+        "program": {
+          "dx": 0,
+          "dy": 0,
+          "dz": 0
+        },
+        "target": 0,
+        "source": 8,
+        "error_mm": 37.57074834655256
+      },
+      "c8": {
+        "program": {
+          "dx": 0,
+          "dy": 0,
+          "dz": 0
+        },
+        "target": 0,
+        "source": 8,
+        "error_mm": 37.93066029700435
+      }
+    },
+    "analytic": {
+      "c1": {
+        "program": {
+          "dx": -0.04092907348612177,
+          "dy": 9.875983367613065e-05,
+          "dz": -5.245047846038631e-05
+        },
+        "target": 8,
+        "source": 0,
+        "error_mm": 0.0
+      },
+      "c2": {
+        "program": {
+          "dx": 0.04120794325555919,
+          "dy": 8.299434916898287e-05,
+          "dz": -0.0003986743303901558
+        },
+        "target": 8,
+        "source": 0,
+        "error_mm": 0.0
+      },
+      "c3": {
+        "program": {
+          "dx": 0.0004696131031284509,
+          "dy": -0.03973570532489395,
+          "dz": 0.0003370169097762915
+        },
+        "target": 8,
+        "source": 0,
+        "error_mm": 0.0
+      },
+      "c4": {
+        "program": {
+          "dx": -0.0001878341698903635,
+          "dy": 0.040012649583701515,
+          "dz": 0.0001821194731690734
+        },
+        "target": 8,
+        "source": 0,
+        "error_mm": 0.0
+      },
+      "c5": {
+        "program": {
+          "dx": -0.028934095176026103,
+          "dy": 0.02974969434388332,
+          "dz": -0.005551605963177109
+        },
+        "target": 8,
+        "source": 0,
+        "error_mm": 0.0
+      },
+      "c6": {
+        "program": {
+          "dx": 0.028603702612145784,
+          "dy": -0.030492746904832314,
+          "dz": 0.005528897103704772
+        },
+        "target": 8,
+        "source": 0,
+        "error_mm": 0.0
+      },
+      "c7": {
+        "program": {
+          "dx": -0.025483940196760792,
+          "dy": -0.027312026112721644,
+          "dz": 0.0040228289779598
+        },
+        "target": 8,
+        "source": 1,
+        "error_mm": 0.0
+      },
+      "c8": {
+        "program": {
+          "dx": 0.026113703440079225,
+          "dy": 0.027227228419707473,
+          "dz": -0.003935418121548262
+        },
+        "target": 8,
+        "source": 0,
+        "error_mm": 0.0
+      }
+    },
+    "base_raw": {
+      "c1": {
+        "program": {
+          "dx": 0.0,
+          "dy": 0.0,
+          "dz": 0.0
+        },
+        "target": 0,
+        "source": 8,
+        "error_mm": 40.92922624469946
+      },
+      "c2": {
+        "program": {
+          "dx": 0.0,
+          "dy": 0.0,
+          "dz": 0.0
+        },
+        "target": 0,
+        "source": 8,
+        "error_mm": 41.20995530981673
+      },
+      "c3": {
+        "program": {
+          "dx": 0.0,
+          "dy": 0.0,
+          "dz": 0.0
+        },
+        "target": 0,
+        "source": 8,
+        "error_mm": 39.73990934225832
+      },
+      "c4": {
+        "program": {
+          "dx": 0.0,
+          "dy": 0.0,
+          "dz": 0.0
+        },
+        "target": 1,
+        "source": 8,
+        "error_mm": 40.013504918789295
+      },
+      "c5": {
+        "program": {
+          "dx": 0.028934,
+          "dy": -0.03075,
+          "dz": 0.005552
+        },
+        "target": 0,
+        "source": 0,
+        "error_mm": 84.45246900115131
+      },
+      "c6": {
+        "program": {
+          "dx": -0.028604,
+          "dy": 0.030492,
+          "dz": -0.005429
+        },
+        "target": 0,
+        "source": 0,
+        "error_mm": 84.33229572436379
+      },
+      "c7": {
+        "program": {
+          "dx": 0.025534,
+          "dy": 0.027312,
+          "dz": -0.003622
+        },
+        "target": 0,
+        "source": 0,
+        "error_mm": 75.13360007869855
+      },
+      "c8": {
+        "program": {
+          "dx": 0.026105,
+          "dy": -0.027227,
+          "dz": 0.003935
+        },
+        "target": 0,
+        "source": 0,
+        "error_mm": 55.02005588822626
+      }
+    },
+    "iterated_raw": {
+      "c1": {
+        "program": {
+          "dx": 0.031329,
+          "dy": 0.000109,
+          "dz": 0.000369
+        },
+        "target": 0,
+        "source": 0,
+        "error_mm": 72.25930327156895
+      },
+      "c2": {
+        "program": {
+          "dx": 0.031208,
+          "dy": 8.3e-05,
+          "dz": 0.000397
+        },
+        "target": 8,
+        "source": 0,
+        "error_mm": 10.03154837273277
+      },
+      "c3": {
+        "program": {
+          "dx": 0.017322,
+          "dy": -0.039736,
+          "dz": 0.000337
+        },
+        "target": 6,
+        "source": 0,
+        "error_mm": 16.85238689945633
+      },
+      "c4": {
+        "program": {
+          "dx": 0.017172,
+          "dy": 0.017172,
+          "dz": 0.017172
+        },
+        "target": 0,
+        "source": 4,
+        "error_mm": 33.34239277747663
+      },
+      "c5": {
+        "program": {
+          "dx": -0.031322,
+          "dy": 0.031322,
+          "dz": -0.031322
+        },
+        "target": 3,
+        "source": 0,
+        "error_mm": 25.9285063846287
+      },
+      "c6": {
+        "program": {
+          "dx": 0.031222,
+          "dy": -0.033333,
+          "dz": 0.003333
+        },
+        "target": 8,
+        "source": 0,
+        "error_mm": 4.44347644822304
+      },
+      "c7": {
+        "program": {
+          "dx": 0.031222,
+          "dy": -0.033332,
+          "dz": 0.003332
+        },
+        "target": 0,
+        "source": 0,
+        "error_mm": 57.02877329803714
+      },
+      "c8": {
+        "program": {
+          "dx": -0.031322,
+          "dy": 0.033333,
+          "dz": -0.033333
+        },
+        "target": 0,
+        "source": 0,
+        "error_mm": 64.81017124300561
+      }
+    },
+    "base_symbol": {
+      "c1": {
+        "program": {
+          "dx": 0.040929,
+          "dy": -9.9e-05,
+          "dz": 5.2e-05
+        },
+        "target": 0,
+        "source": 0,
+        "error_mm": 81.85837900736601
+      },
+      "c2": {
+        "program": {
+          "dx": -0.041208,
+          "dy": -8.3e-05,
+          "dz": 0.000399
+        },
+        "target": 0,
+        "source": 0,
+        "error_mm": 82.41997052392624
+      },
+      "c3": {
+        "program": {
+          "dx": -0.000469,
+          "dy": 0.039736,
+          "dz": -0.000337
+        },
+        "target": 0,
+        "source": 0,
+        "error_mm": 79.48010594229731
+      },
+      "c4": {
+        "program": {
+          "dx": 0.000188,
+          "dy": -0.040013,
+          "dz": -0.000182
+        },
+        "target": 0,
+        "source": 1,
+        "error_mm": 80.02736048132152
+      },
+      "c5": {
+        "program": {
+          "dx": 0.028934,
+          "dy": -0.02975,
+          "dz": 0.005552
+        },
+        "target": 0,
+        "source": 0,
+        "error_mm": 83.73900006390487
+      },
+      "c6": {
+        "program": {
+          "dx": -0.028604,
+          "dy": 0.030492,
+          "dz": -0.005529
+        },
+        "target": 0,
+        "source": 0,
+        "error_mm": 84.34534771735953
+      },
+      "c7": {
+        "program": {
+          "dx": 0.025484,
+          "dy": 0.027312,
+          "dz": -0.004022
+        },
+        "target": 0,
+        "source": 0,
+        "error_mm": 75.14142951760036
+      },
+      "c8": {
+        "program": {
+          "dx": -0.026114,
+          "dy": -0.027227,
+          "dz": 0.003935
+        },
+        "target": 0,
+        "source": 0,
+        "error_mm": 75.86131742079446
+      }
+    },
+    "dual_symbol": {
+      "c1": {
+        "program": {
+          "dx": -0.040929,
+          "dy": 9.9e-05,
+          "dz": -5.2e-05
+        },
+        "target": 8,
+        "source": 0,
+        "error_mm": 0.0005157624612996645
+      },
+      "c2": {
+        "program": {
+          "dx": 0.041208,
+          "dy": 8.3e-05,
+          "dz": -0.000399
+        },
+        "target": 8,
+        "source": 0,
+        "error_mm": 0.0003306244973235124
+      },
+      "c3": {
+        "program": {
+          "dx": 0.000469,
+          "dy": -0.039736,
+          "dz": 0.000337
+        },
+        "target": 8,
+        "source": 0,
+        "error_mm": 0.0006804519121711801
+      },
+      "c4": {
+        "program": {
+          "dx": -0.000188,
+          "dy": 0.040013,
+          "dz": 0.000182
+        },
+        "target": 8,
+        "source": 0,
+        "error_mm": 0.00040566617511738083
+      },
+      "c5": {
+        "program": {
+          "dx": -0.028934,
+          "dy": 0.02975,
+          "dz": -0.005552
+        },
+        "target": 8,
+        "source": 0,
+        "error_mm": 0.0005076900190085629
+      },
+      "c6": {
+        "program": {
+          "dx": 0.028604,
+          "dy": -0.030492,
+          "dz": 0.005529
+        },
+        "target": 8,
+        "source": 0,
+        "error_mm": 0.0008104899826307523
+      },
+      "c7": {
+        "program": {
+          "dx": -0.025484,
+          "dy": -0.027312,
+          "dz": 0.004022
+        },
+        "target": 8,
+        "source": 1,
+        "error_mm": 0.0008315423978877241
+      },
+      "c8": {
+        "program": {
+          "dx": 0.026114,
+          "dy": 0.027227,
+          "dz": -0.003935
+        },
+        "target": 8,
+        "source": 0,
+        "error_mm": 0.0005612031526030753
+      }
+    },
+    "dual_reordered": {
+      "c1": {
+        "program": {
+          "dx": 0.040929,
+          "dy": -9.9e-05,
+          "dz": 5.2e-05
+        },
+        "target": 0,
+        "source": 0,
+        "error_mm": 81.85837900736601
+      },
+      "c2": {
+        "program": {
+          "dx": -0.041208,
+          "dy": -8.3e-05,
+          "dz": 0.000399
+        },
+        "target": 0,
+        "source": 0,
+        "error_mm": 82.41997052392624
+      },
+      "c3": {
+        "program": {
+          "dx": -0.000469,
+          "dy": 0.039736,
+          "dz": -0.000337
+        },
+        "target": 0,
+        "source": 0,
+        "error_mm": 79.48010594229731
+      },
+      "c4": {
+        "program": {
+          "dx": 0.000188,
+          "dy": -0.040013,
+          "dz": -0.000182
+        },
+        "target": 0,
+        "source": 1,
+        "error_mm": 80.02736048132152
+      },
+      "c5": {
+        "program": {
+          "dx": 0.028934,
+          "dy": -0.02975,
+          "dz": 0.005552
+        },
+        "target": 0,
+        "source": 0,
+        "error_mm": 83.73900006390487
+      },
+      "c6": {
+        "program": {
+          "dx": -0.028604,
+          "dy": 0.030492,
+          "dz": -0.005529
+        },
+        "target": 0,
+        "source": 0,
+        "error_mm": 84.34534771735953
+      },
+      "c7": {
+        "program": {
+          "dx": 0.025484,
+          "dy": 0.027312,
+          "dz": -0.004022
+        },
+        "target": 0,
+        "source": 0,
+        "error_mm": 75.14142951760036
+      },
+      "c8": {
+        "program": {
+          "dx": -0.026114,
+          "dy": -0.027227,
+          "dz": 0.003935
+        },
+        "target": 0,
+        "source": 0,
+        "error_mm": 75.86131742079446
+      }
+    },
+    "astra": {
+      "c1": {
+        "program": {
+          "dx": -0.040929,
+          "dy": 9.9e-05,
+          "dz": -5.2e-05
+        },
+        "target": 8,
+        "source": 0,
+        "error_mm": 0.0005157624612996645
+      },
+      "c2": {
+        "program": {
+          "dx": 0.041208,
+          "dy": 8.3e-05,
+          "dz": -0.000399
+        },
+        "target": 8,
+        "source": 0,
+        "error_mm": 0.0003306244973235124
+      },
+      "c3": {
+        "program": {
+          "dx": 0.0,
+          "dy": -0.04,
+          "dz": 0.0
+        },
+        "target": 8,
+        "source": 0,
+        "error_mm": 0.6355851944424981
+      },
+      "c4": {
+        "program": {
+          "dx": 0,
+          "dy": 0.04,
+          "dz": 0
+        },
+        "target": 8,
+        "source": 0,
+        "error_mm": 0.2619335599987226
+      },
+      "c5": {
+        "program": {
+          "dx": -0.028934,
+          "dy": 0.02975,
+          "dz": -0.005552
+        },
+        "target": 8,
+        "source": 0,
+        "error_mm": 0.0005076900190085629
+      },
+      "c6": {
+        "program": {
+          "dx": 0.028604,
+          "dy": -0.030492,
+          "dz": 0.005529
+        },
+        "target": 8,
+        "source": 0,
+        "error_mm": 0.0008104899826307523
+      },
+      "c7": {
+        "program": {
+          "dx": -0.025484,
+          "dy": -0.027312,
+          "dz": 0.004022
+        },
+        "target": 8,
+        "source": 1,
+        "error_mm": 0.0008315423978877241
+      },
+      "c8": {
+        "program": {
+          "dx": 0.026114,
+          "dy": 0.027227,
+          "dz": -0.003935
+        },
+        "target": 8,
+        "source": 0,
+        "error_mm": 0.0005612031526030753
+      }
+    }
+  },
+  "design": {
+    "frozen": {
+      "freeze.json": "ae197cadf51f547a8d4cbaa3f3db2ba04bc1d4b4904abdbd41fccd67e5d36e16",
+      "contrast-lock.json": "521ce699a97aaf9ba89437c104c0114fcfd6c2567320a092b17717e9267f933f",
+      "iterated.safetensors": "020364245a7cd35b94c5d9a4be2eddb539039ac522808b2b54f9b6397592548a",
+      "dual.safetensors": "de1dc24ebec9bf8568f74d1ba49c93e15fe20871d4a73180b0627838fa15a1aa",
+      "transfer-lock.json": "f9dd5008b8fc81adcf8186b32bb5980b6da4446b70546827f81406572537de82"
+    },
+    "code": "e92ccc5afdb592da2130f1656944011a1630fd732307fe41443311c29a2240c9",
+    "driver": "af1aed823028fb11cdfeb1aee065a2a0f71b0626e91dd27210211b327f5e37ea",
+    "teacher_calls": 8,
+    "scope": "additional same-actor diagnostic after initial transfer, no further edits",
+    "arms": [
+      "base_raw",
+      "iterated_raw",
+      "base_symbol",
+      "dual_symbol",
+      "dual_reordered",
+      "astra"
+    ]
+  }
+}
