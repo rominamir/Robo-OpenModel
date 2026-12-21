@@ -1,0 +1,156 @@
+{
+  "design_sha256": "2b6122575905f02c2f5b9154acd4d227b0fc141dd71e2d80285f717d09dafddd",
+  "files": {
+    "scripts/recursive_inference.py": "950f84715bd845ecd486b6aa19224170263c181375d17b888dfc5bb559559251",
+    "scripts/alter_editor_pilot.py": "de3d9547531ac548ca224816e23e2b5715d92f19ee5823c4b1b333340dd1ed33",
+    "scripts/operator_panel.py": "f261a7095d8640c374b8acdac1cbf4cf78739ef03f21fb913da7d1f073088eec",
+    "scripts/recursive_robot.py": "4d387033b3a94a641c76716515ddec8e06433a704290c08b201fd937571fba32",
+    "scripts/operator_study.py": "427ee9f2ef7868a2e0c9089ac26f3fc3ab3ce67faa36214067ec58217853ff3c",
+    "scripts/recursive_eval.py": "b4060d5c9172785a81aede278b31662f7966bd0fd51a40df7161b2a53466e2f2",
+    "scripts/recursive_panel.py": "eeed8dac8970254c2f06c6a4f235bdff1f0758e32c580f6febaa58d7b569bb84",
+    "scripts/alter_rollout.py": "1051067b48bef19534f6d97745e942eb2b3d15631650f087e8ad919fbe16f206",
+    "scripts/recursive_audit.py": "9f7253cbe53d074fca2a1a71b5a2728e14afaa1bc3e581ec0d943fa0102598dc"
+  },
+  "counts_sha256": "e5de4949abd4b511ee64b991a9d727aea021e83df15446da9bf6380df4e3d840",
+  "audit_sha256": "060d7a8ce7308de0ae1bc384132632373e8daae90139a0758ed1c0ca2ad34605",
+  "ids": [
+    "libero_spatial_swap_wide_dev:0:1155:0",
+    "libero_spatial_swap_wide_dev:0:1160:0",
+    "libero_spatial:0:2:1",
+    "libero_spatial:0:5:0",
+    "libero_10:1:0:0",
+    "libero_10:3:0:0"
+  ],
+  "results": {
+    "fixed": {
+      "program": {
+        "attention": "balance",
+        "feedforward": "balance",
+        "time": "balance"
+      },
+      "scores": {
+        "new": 1,
+        "a": 0,
+        "anchor": 2
+      },
+      "adapter": "3859e05a2799705983c2e96883355b2ad4a4d0b3db80d2529ee6f6410224439d",
+      "episodes": "491f6b7f693ff29da6374c36a09805f2bb122332f7c13dbf77235365b6188377",
+      "actions": [
+        "5783311ae96958050765b84ff85117973b9cb11d7d7db0795750279695f18878",
+        "4702a0f5d5dd48ec70d7b690a6f284a06101009470b4c94afc6db46991439aca",
+        "acf6a7f1b94de00b963a36bcd54d9480d28bf5bc0fbf8b684167df147b5bf489",
+        "fcfc474262a642842c76a215f9b19523164b4180c533339d7d728aa3d13a4703",
+        "2273b7942ba91fe5dc004de39504a2d5274fe94be8ea3a12bf2bcc2b33985c2b",
+        "c259cd63b7de81069bd53cdc40d87649c27ea9ea07d264ac61ec4a3c553387dc"
+      ]
+    },
+    "base": {
+      "checkpoint": "df77b4be88cb5401d49137ad1833107a10fb72436fbdaacf46d764fcf244289f",
+      "program": {
+        "attention": "balance",
+        "feedforward": "balance",
+        "time": "spatial"
+      },
+      "input_tokens": 569,
+      "generated_tokens": 32,
+      "scores": {
+        "new": 1,
+        "a": 0,
+        "anchor": 2
+      },
+      "adapter": "4f6354ec3bad2c250dc33a65dcb7c02a25ecf44a1faa41092116300ffbfbb2c2",
+      "episodes": "de8f38ecfa286350c91c7e9b389647d96f4ef5081a700d4b6fad7f399a372c68",
+      "actions": [
+        "ca6a82a0231f88c70600583cfeed6be9c4ea6e2d375055af8e51779fcd18459c",
+        "1bb030fa646efeaa40c4ce7ed89d12fc54330b27a1edeb5ccc9cba74e5dc5bf2",
+        "e65250cba6a2a13349e807bc4ec0743e9975b7ec149cb1243b6f9c7e8cb4d83c",
+        "72f5fb515f7e363bf0096eb90aab503ccc42da26c8acad50171b6065eb4db091",
+        "2c606d5af3fcd394ccb5ac6881fd9084b639b6902dffeeede6286f9f314806b7",
+        "707d70217011d642b749ff837072ed9f04dd99ed4d5c398c6f32021221e503b3"
+      ]
+    },
+    "self2": {
+      "checkpoint": "216fbed69cb9308c5007821d6f9ebb9a7f553472c9039ffa51b7e0dc7cc8dda1",
+      "program": {
+        "attention": "balance",
+        "feedforward": "balance",
+        "time": "spatial"
+      },
+      "input_tokens": 569,
+      "generated_tokens": 32,
+      "scores": {
+        "new": 1,
+        "a": 0,
+        "anchor": 2
+      },
+      "adapter": "4f6354ec3bad2c250dc33a65dcb7c02a25ecf44a1faa41092116300ffbfbb2c2",
+      "episodes": "8f7adc5e7a208602ada9bb9ce6723b5ba5fc93832cee62c083abac25ca36bd2f",
+      "actions": [
+        "ca6a82a0231f88c70600583cfeed6be9c4ea6e2d375055af8e51779fcd18459c",
+        "1bb030fa646efeaa40c4ce7ed89d12fc54330b27a1edeb5ccc9cba74e5dc5bf2",
+        "e65250cba6a2a13349e807bc4ec0743e9975b7ec149cb1243b6f9c7e8cb4d83c",
+        "72f5fb515f7e363bf0096eb90aab503ccc42da26c8acad50171b6065eb4db091",
+        "2c606d5af3fcd394ccb5ac6881fd9084b639b6902dffeeede6286f9f314806b7",
+        "707d70217011d642b749ff837072ed9f04dd99ed4d5c398c6f32021221e503b3"
+      ]
+    },
+    "astra2": {
+      "checkpoint": "0ac0bbae56db3d189b9fd4e1f88a77e1e9fde4bd150bb7702975da2915decd43",
+      "program": {
+        "attention": "balance",
+        "feedforward": "balance",
+        "time": "spatial"
+      },
+      "input_tokens": 569,
+      "generated_tokens": 32,
+      "scores": {
+        "new": 1,
+        "a": 0,
+        "anchor": 2
+      },
+      "adapter": "4f6354ec3bad2c250dc33a65dcb7c02a25ecf44a1faa41092116300ffbfbb2c2",
+      "episodes": "929388fd02fa04206073bf3623950ad45d32bd00584f8fc066a302109eb8b674",
+      "actions": [
+        "ca6a82a0231f88c70600583cfeed6be9c4ea6e2d375055af8e51779fcd18459c",
+        "1bb030fa646efeaa40c4ce7ed89d12fc54330b27a1edeb5ccc9cba74e5dc5bf2",
+        "e65250cba6a2a13349e807bc4ec0743e9975b7ec149cb1243b6f9c7e8cb4d83c",
+        "72f5fb515f7e363bf0096eb90aab503ccc42da26c8acad50171b6065eb4db091",
+        "2c606d5af3fcd394ccb5ac6881fd9084b639b6902dffeeede6286f9f314806b7",
+        "707d70217011d642b749ff837072ed9f04dd99ed4d5c398c6f32021221e503b3"
+      ]
+    },
+    "astra": {
+      "program": {
+        "attention": "spatial",
+        "feedforward": "spatial",
+        "time": "balance"
+      },
+      "model": "gpt-6.3-astra",
+      "usage": {
+        "input_tokens": 15650,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 45,
+        "reasoning_output_tokens": 23
+      },
+      "items": [
+        "agent_message"
+      ],
+      "scores": {
+        "new": 2,
+        "a": 2,
+        "anchor": 2
+      },
+      "adapter": "3f0e3e835f411e578ade9cdb5782e057fa8d817b5be91e3cd297460986dec734",
+      "episodes": "b7391321677f76166fad7179990917b89bce38bfc5e2f7fb6dbd951781a86c89",
+      "actions": [
+        "8b0a50d07b8f6d7cca6681f866e453e919c4077c4e6a3788a7b9ec0e3566b161",
+        "9508e51b6c90cfd0af54ccc3a5e1443059eddae02c0d3b692cab922f3c844065",
+        "aeb05e159d1735929ec6073f30ae5f6e3a2b845bf794373dff5491e5e824579c",
+        "d2edaa4f108026c1dceb740c571460a605404c84bfb8e424a1b3f96db39d6641",
+        "7b6cc801b088244f99b2acd498957dce1d54cd704526c7e9d3446e48dd6f7817",
+        "4d7b8bd30b8e6894242ea8e3e8f93ffddc32462a7b21ac8f1bb10d0228a00eb2"
+      ]
+    }
+  }
+}

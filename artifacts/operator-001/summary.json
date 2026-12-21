@@ -1,0 +1,40 @@
+{
+  "scores": {
+    "original": {
+      "new": 0,
+      "a": 2,
+      "anchor": 1
+    },
+    "trained": {
+      "new": 1,
+      "a": 0,
+      "anchor": 0
+    },
+    "fixed": {
+      "new": 1,
+      "a": 0,
+      "anchor": 2
+    },
+    "base": {
+      "new": 1,
+      "a": 0,
+      "anchor": 2
+    },
+    "self2": {
+      "new": 1,
+      "a": 0,
+      "anchor": 2
+    },
+    "astra2": {
+      "new": 1,
+      "a": 0,
+      "anchor": 2
+    },
+    "astra": {
+      "new": 2,
+      "a": 2,
+      "anchor": 2
+    }
+  },
+  "invalid": []
+}
