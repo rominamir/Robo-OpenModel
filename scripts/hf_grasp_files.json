@@ -1,0 +1,254 @@
+{
+  "model": {
+    ".gitattributes": [
+      "a6344aac8c09253b3b630fb776ae94478aa0275b",
+      1519
+    ],
+    "README.md": [
+      "b3e1c9faae71cf65a64e5c89446e4ecabf85c765",
+      1720
+    ],
+    "config.json": [
+      "b492cb4c6d8a5a0f24f5e03ce32b5cb4f61cc2be",
+      2303
+    ],
+    "model.safetensors": [
+      "0fec00a5cd34de817136092436228fb4542a7c207b790ec97ccc99d5fb906361",
+      1197789224
+    ],
+    "policy_postprocessor.json": [
+      "6f8997e5be18c67bad9377dd2cd9622ba38b5ae3",
+      660
+    ],
+    "policy_postprocessor_step_0_unnormalizer_processor.safetensors": [
+      "8c9c4b224ff650702b03c016a605e0ea8f8d887963d6482ff2a2de5368c12c29",
+      7632
+    ],
+    "policy_preprocessor.json": [
+      "6516b6b3887ec85f795a82adbf938e4fc24fe8a0",
+      1722
+    ],
+    "policy_preprocessor_step_5_normalizer_processor.safetensors": [
+      "8c9c4b224ff650702b03c016a605e0ea8f8d887963d6482ff2a2de5368c12c29",
+      7632
+    ],
+    "train_config.json": [
+      "5561e84d1b6abaf61f388bd5c566b04cc1bbef9e",
+      6458
+    ]
+  },
+  "dataset": {
+    ".gitattributes": [
+      "bed0738c7eeb449bca98b5d2f33c89a1ee56349a",
+      2504
+    ],
+    "README.md": [
+      "6a4612b52ab5868b8eb6753b34f4bc6ea2395277",
+      5627
+    ],
+    "data/chunk-000/file-000.parquet": [
+      "9eac81a5e7bfeb28d5c5c9411d7e27bb710c9d5564eb5b450fb69ee291f518c7",
+      347028
+    ],
+    "data/chunk-000/file-001.parquet": [
+      "416976b0fa747ea4b09d0b154233971a3f46731149a2c24c8b34424a42f34dc9",
+      337714
+    ],
+    "data/chunk-000/file-002.parquet": [
+      "06715709ae8ea0187aa8f8119ec38a327525611b04c1f3954c3052a2c34c8cf9",
+      329282
+    ],
+    "data/chunk-000/file-003.parquet": [
+      "f0b9c7b2e691b88387c3fcc386fc8bc7efa4138ceb13f0a1ef3028efc739039d",
+      338750
+    ],
+    "data/chunk-000/file-004.parquet": [
+      "86537e22cb5774028b2e10ad9983561491a6a9a5b9281237fdcf6e6a25bde95e",
+      77806
+    ],
+    "data/chunk-000/file-005.parquet": [
+      "e7bdcd7d8521087e1b438d62e124ab5320b49b78091844d458acfcf972fe1fdb",
+      331590
+    ],
+    "data/chunk-000/file-006.parquet": [
+      "dc159bdc0ce4c183be2a5ea06aef7118ade0e03aad54738e550f9b67ce4ea5d4",
+      38682
+    ],
+    "data/chunk-000/file-007.parquet": [
+      "00f669ef02d073e80495021fb020408396f7414b10f6d44650a56c1d31fdfe27",
+      36531
+    ],
+    "meta/episodes/chunk-000/file-000.parquet": [
+      "76b3915cbd6d3787ea30baa27db0d23d150762a16fe3923be025ad23d8eec37d",
+      91607
+    ],
+    "meta/episodes/chunk-000/file-001.parquet": [
+      "5c49aea40abda81251da0e32c2631fac44400fa6586d3f65a9b6b94c8be9fba9",
+      91568
+    ],
+    "meta/episodes/chunk-000/file-002.parquet": [
+      "153d3c38246e32d641d26b82a32df61e48915a0ae52c9b6dac25df3d14e409ab",
+      91203
+    ],
+    "meta/episodes/chunk-000/file-003.parquet": [
+      "da49694786365982ff74a076baddecf4e53b6a03110a0aa7fdc2d9ac5b52432d",
+      91235
+    ],
+    "meta/episodes/chunk-000/file-004.parquet": [
+      "391a9f36f958710fb731678e24bbd76e2dec4ce79228e9d4f3ab17bdf7d5d47b",
+      74207
+    ],
+    "meta/episodes/chunk-000/file-005.parquet": [
+      "25d14110a16b8a1cda43706ad7c43878c75afa5cdd70dba55d54e7be1808e4e6",
+      91128
+    ],
+    "meta/episodes/chunk-000/file-006.parquet": [
+      "b8a94cad6c9999aa965cb4ec6af5a5714989deaedc5325d0cc84d8eef2f8fd46",
+      72005
+    ],
+    "meta/episodes/chunk-000/file-007.parquet": [
+      "8051d0a0333b3d089eebed6d41686240c9abae5f6723c1e58100eee6ecd7bd14",
+      72002
+    ],
+    "meta/info.json": [
+      "5303d996d695edd2262aec2b9cbfd794550f0fb0",
+      3236
+    ],
+    "meta/stats.json": [
+      "78cf15d83f5554eb873825c49dab3655d724e862",
+      13056
+    ],
+    "meta/tasks.parquet": [
+      "24bc5cefdf8a91359f243a5bc125675e2dec6596b44c303a5dd41def1efe5fd9",
+      2103
+    ],
+    "videos/observation.images.realsense/chunk-000/file-000.mp4": [
+      "5cda04ddac37d5bf5404b4d5d8a556cb199ffd75619d0f8666283cc03ce95744",
+      108351393
+    ],
+    "videos/observation.images.realsense/chunk-000/file-001.mp4": [
+      "41743768a5dff92c1e0fc2eceb4ab4d58c2795ccdcadb0805abe8bfaabf939a8",
+      107230393
+    ],
+    "videos/observation.images.realsense/chunk-000/file-002.mp4": [
+      "94396ccffea812055813e8969da0c5122d96535125d5085ec10a562ad0de55e8",
+      107401359
+    ],
+    "videos/observation.images.realsense/chunk-000/file-003.mp4": [
+      "cf27ab13187aeecd54b880c00ef3b6293e7688c62b94cc0cdba8d92b11c986ab",
+      108044303
+    ],
+    "videos/observation.images.realsense/chunk-000/file-004.mp4": [
+      "293b933b1e52fc9a19349956d5c098bc281c0ce9348fcfa69cdee753e3806a42",
+      21626864
+    ],
+    "videos/observation.images.realsense/chunk-000/file-005.mp4": [
+      "167f14633e66fbf6c9c9da2121aff2676d2788f74a82907c53bf5496ecbdf7b9",
+      106986839
+    ],
+    "videos/observation.images.realsense/chunk-000/file-006.mp4": [
+      "e88b6f2063a300d2d88339242de19db77afd6dd57e3dccc56d6a9a3875eff56c",
+      10895510
+    ],
+    "videos/observation.images.realsense/chunk-000/file-007.mp4": [
+      "49baedcb9b7dfac6a9a9fa56405b553a6ecf066783dd6ee6c89e30e45aa6ad4f",
+      10901994
+    ],
+    "videos/observation.images.realsense_depth/chunk-000/file-000.mp4": [
+      "224f69698485e682a47f1c184811b68118cd4addecd1c9e1c7179c250b0fdb78",
+      19582046
+    ],
+    "videos/observation.images.realsense_depth/chunk-000/file-001.mp4": [
+      "fea9a1fb09bb5b5bc2f7c3453f584bc38339b59c5aa02a03a3fb90a052b96349",
+      19260806
+    ],
+    "videos/observation.images.realsense_depth/chunk-000/file-002.mp4": [
+      "60f55d84290e67e38596096e2fd94b714db82b17417f2c1678eef76ec67c125d",
+      19719963
+    ],
+    "videos/observation.images.realsense_depth/chunk-000/file-003.mp4": [
+      "fe76604b596913443947d6070e8cfd9edad027f43ed44e082364f8b9e957da64",
+      20242405
+    ],
+    "videos/observation.images.realsense_depth/chunk-000/file-004.mp4": [
+      "8f9020d4d5ce8ecc1d20767892746bf212c766f91998d7055080fbe30073b457",
+      3909257
+    ],
+    "videos/observation.images.realsense_depth/chunk-000/file-005.mp4": [
+      "f888ec4e87d0a4e14c9350733f621e4cca240269c4e34b8cfa9c28b2f87a6ad3",
+      19597869
+    ],
+    "videos/observation.images.realsense_depth/chunk-000/file-006.mp4": [
+      "d021986f308655f83f42a7ee9eb5cbe124c380b240ed5f2ad4f0290ff5e81b6b",
+      2024886
+    ],
+    "videos/observation.images.realsense_depth/chunk-000/file-007.mp4": [
+      "1a21713166dec64051ca4652f6570481dc533ec8d4c1b84efba223b6db021e1f",
+      2010611
+    ],
+    "videos/observation.images.realsense_depth_vis/chunk-000/file-000.mp4": [
+      "2d693394ea763f02a30fc72879e74b54d2be783f678f92df69060d09106ed5f8",
+      9227110
+    ],
+    "videos/observation.images.realsense_depth_vis/chunk-000/file-001.mp4": [
+      "4f0c278a97ad7332167d54e9a36c2e59f77d266e101d8606009052b39b1af48f",
+      9172231
+    ],
+    "videos/observation.images.realsense_depth_vis/chunk-000/file-002.mp4": [
+      "1ca09c792c175ca689f6e6cf9a26eb42d80e66cd1ccb463401120182e4654d77",
+      8906568
+    ],
+    "videos/observation.images.realsense_depth_vis/chunk-000/file-003.mp4": [
+      "776c918b6dd2e4605e1967370d5761f1764efd4f644638faee099962a4c5e1ed",
+      9163585
+    ],
+    "videos/observation.images.realsense_depth_vis/chunk-000/file-004.mp4": [
+      "267c7e9edede3e3a215694e2a1041114d9959f7cff371be42791459cd9d7e58f",
+      1826785
+    ],
+    "videos/observation.images.realsense_depth_vis/chunk-000/file-005.mp4": [
+      "1eb2ee7d0c139a35b04f4422d8533c60a7f63bb3544f9fd22ea90cde124bf6fe",
+      8842285
+    ],
+    "videos/observation.images.realsense_depth_vis/chunk-000/file-006.mp4": [
+      "52752baf0804ccdebce8259559996bf53c24d9348b7763ef9b1b8facbc6cf44d",
+      961158
+    ],
+    "videos/observation.images.realsense_depth_vis/chunk-000/file-007.mp4": [
+      "fe073c68f763cc2ac6cebeb58b9341dcbc19e3414d016f500d8f6b89485aa65b",
+      933035
+    ],
+    "videos/observation.images.wrist_cam/chunk-000/file-000.mp4": [
+      "6490c1bf9add9f06d7905188fc1f4feb00dfe5ead2cfb034b551fceed71d7151",
+      53128076
+    ],
+    "videos/observation.images.wrist_cam/chunk-000/file-001.mp4": [
+      "6a919d073ac6ea074522b420071afd6dca167f100c08df4e0890ca9884c012bc",
+      55654460
+    ],
+    "videos/observation.images.wrist_cam/chunk-000/file-002.mp4": [
+      "50abeb39b1011c44ec3aaf0cb11ced0a3cb30943aac670fada2744acf3e715b6",
+      51522876
+    ],
+    "videos/observation.images.wrist_cam/chunk-000/file-003.mp4": [
+      "4d39dbe9cf12329f8df0606dbaf5dc0958786f413e42e9d680c9458704499cea",
+      53268680
+    ],
+    "videos/observation.images.wrist_cam/chunk-000/file-004.mp4": [
+      "2b3dad8dad1219867479b3201f800d4b2e0accef84ca0987b7185e6f86352f28",
+      9129125
+    ],
+    "videos/observation.images.wrist_cam/chunk-000/file-005.mp4": [
+      "10cdece6aed3e205dcc379a0a2586c1e59a6538058429b005f797355a109a93b",
+      48000369
+    ],
+    "videos/observation.images.wrist_cam/chunk-000/file-006.mp4": [
+      "d99c9e307870a299802ebaa6e69a14cda04dbd4fd5b1c4a11e8b82e8c27e1a6e",
+      5257900
+    ],
+    "videos/observation.images.wrist_cam/chunk-000/file-007.mp4": [
+      "91a2f383694d06771899db04e567fe4a2dda488e9b1708cc0d17a7c98967a945",
+      5066133
+    ]
+  }
+}
