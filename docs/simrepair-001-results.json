@@ -1,0 +1,329 @@
+{
+  "scope": "independent BC Lift adaptation, perception shift",
+  "n": 32,
+  "arms": {
+    "original": {
+      "actor": "dd766ff48bf1ab2292224998eca402616ba026216e71051f0c72f8f99f08349c",
+      "source": {
+        "passed": 32,
+        "failed_seeds": [],
+        "rollout": "6f9941f5eb50698d2f22c22cd97fa2b43bc2c3549d883ae1a2a56678c94afc44"
+      },
+      "shift": {
+        "passed": 0,
+        "failed_seeds": [
+          300,
+          301,
+          302,
+          303,
+          304,
+          305,
+          306,
+          307,
+          308,
+          309,
+          310,
+          311,
+          312,
+          313,
+          314,
+          315,
+          316,
+          317,
+          318,
+          319,
+          320,
+          321,
+          322,
+          323,
+          324,
+          325,
+          326,
+          327,
+          328,
+          329,
+          330,
+          331
+        ],
+        "rollout": "7dd2974806c4baec2dfe5de3913cbecb5db57cdec73a3dcc29587f2073c92075"
+      }
+    },
+    "analytic": {
+      "program": {
+        "dx": -0.03433373270485862,
+        "dy": 0.02089778180863683,
+        "dz": 0.0001302321924964611
+      },
+      "actor": "b0d4283bf8d94f7171fdf491661b8736554bfbb9248a34d6f88c566480cc008e",
+      "source": {
+        "passed": 0,
+        "failed_seeds": [
+          300,
+          301,
+          302,
+          303,
+          304,
+          305,
+          306,
+          307,
+          308,
+          309,
+          310,
+          311,
+          312,
+          313,
+          314,
+          315,
+          316,
+          317,
+          318,
+          319,
+          320,
+          321,
+          322,
+          323,
+          324,
+          325,
+          326,
+          327,
+          328,
+          329,
+          330,
+          331
+        ],
+        "rollout": "e42c5b2b8f3debb045ed28136fcdcc71b60d8c9bdbc2c74d706c352c8d5ff538"
+      },
+      "shift": {
+        "passed": 32,
+        "failed_seeds": [],
+        "rollout": "6012b39ad16157924a443b20b11ad1a76884f7cda24d416f0d3b16f03d88f110"
+      }
+    },
+    "base": {
+      "checkpoint": "df77b4be88cb5401d49137ad1833107a10fb72436fbdaacf46d764fcf244289f",
+      "program": {
+        "dx": 0.0,
+        "dy": 0.0,
+        "dz": 0.0
+      },
+      "input_tokens": 420,
+      "generated_tokens": 35,
+      "actor": "dd766ff48bf1ab2292224998eca402616ba026216e71051f0c72f8f99f08349c",
+      "source": {
+        "passed": 32,
+        "failed_seeds": [],
+        "rollout": "6f9941f5eb50698d2f22c22cd97fa2b43bc2c3549d883ae1a2a56678c94afc44"
+      },
+      "shift": {
+        "passed": 0,
+        "failed_seeds": [
+          300,
+          301,
+          302,
+          303,
+          304,
+          305,
+          306,
+          307,
+          308,
+          309,
+          310,
+          311,
+          312,
+          313,
+          314,
+          315,
+          316,
+          317,
+          318,
+          319,
+          320,
+          321,
+          322,
+          323,
+          324,
+          325,
+          326,
+          327,
+          328,
+          329,
+          330,
+          331
+        ],
+        "rollout": "7dd2974806c4baec2dfe5de3913cbecb5db57cdec73a3dcc29587f2073c92075"
+      }
+    },
+    "self2": {
+      "checkpoint": "216fbed69cb9308c5007821d6f9ebb9a7f553472c9039ffa51b7e0dc7cc8dda1",
+      "program": {
+        "dx": 0.0,
+        "dy": 0.0,
+        "dz": 0.0
+      },
+      "input_tokens": 420,
+      "generated_tokens": 35,
+      "actor": "dd766ff48bf1ab2292224998eca402616ba026216e71051f0c72f8f99f08349c",
+      "source": {
+        "passed": 32,
+        "failed_seeds": [],
+        "rollout": "6f9941f5eb50698d2f22c22cd97fa2b43bc2c3549d883ae1a2a56678c94afc44"
+      },
+      "shift": {
+        "passed": 0,
+        "failed_seeds": [
+          300,
+          301,
+          302,
+          303,
+          304,
+          305,
+          306,
+          307,
+          308,
+          309,
+          310,
+          311,
+          312,
+          313,
+          314,
+          315,
+          316,
+          317,
+          318,
+          319,
+          320,
+          321,
+          322,
+          323,
+          324,
+          325,
+          326,
+          327,
+          328,
+          329,
+          330,
+          331
+        ],
+        "rollout": "7dd2974806c4baec2dfe5de3913cbecb5db57cdec73a3dcc29587f2073c92075"
+      }
+    },
+    "astra2": {
+      "checkpoint": "0ac0bbae56db3d189b9fd4e1f88a77e1e9fde4bd150bb7702975da2915decd43",
+      "program": {
+        "dx": 0.0,
+        "dy": 0.0,
+        "dz": 0.0
+      },
+      "input_tokens": 420,
+      "generated_tokens": 35,
+      "actor": "dd766ff48bf1ab2292224998eca402616ba026216e71051f0c72f8f99f08349c",
+      "source": {
+        "passed": 32,
+        "failed_seeds": [],
+        "rollout": "6f9941f5eb50698d2f22c22cd97fa2b43bc2c3549d883ae1a2a56678c94afc44"
+      },
+      "shift": {
+        "passed": 0,
+        "failed_seeds": [
+          300,
+          301,
+          302,
+          303,
+          304,
+          305,
+          306,
+          307,
+          308,
+          309,
+          310,
+          311,
+          312,
+          313,
+          314,
+          315,
+          316,
+          317,
+          318,
+          319,
+          320,
+          321,
+          322,
+          323,
+          324,
+          325,
+          326,
+          327,
+          328,
+          329,
+          330,
+          331
+        ],
+        "rollout": "7dd2974806c4baec2dfe5de3913cbecb5db57cdec73a3dcc29587f2073c92075"
+      }
+    },
+    "astra": {
+      "program": {
+        "dx": -0.034334,
+        "dy": 0.020898,
+        "dz": 0.00013
+      },
+      "model": "gpt-6.3-astra",
+      "usage": {
+        "input_tokens": 15510,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 56,
+        "reasoning_output_tokens": 27
+      },
+      "items": [
+        "agent_message"
+      ],
+      "actor": "4a35795cae375a70e6d83e5ed293002e4e926815c7c3feaa389a96373373edac",
+      "source": {
+        "passed": 0,
+        "failed_seeds": [
+          300,
+          301,
+          302,
+          303,
+          304,
+          305,
+          306,
+          307,
+          308,
+          309,
+          310,
+          311,
+          312,
+          313,
+          314,
+          315,
+          316,
+          317,
+          318,
+          319,
+          320,
+          321,
+          322,
+          323,
+          324,
+          325,
+          326,
+          327,
+          328,
+          329,
+          330,
+          331
+        ],
+        "rollout": "b22d160f1a2c5c11a0584e9b6206852255f194b212c39fafad912b584fefee30"
+      },
+      "shift": {
+        "passed": 32,
+        "failed_seeds": [],
+        "rollout": "6ea9d2d5b0dcbed75e780a9a284e12fa90fb04cac673965355d63beea59446ba"
+      }
+    }
+  },
+  "design": "834af046ca52b7d00c2b4c22a466332a3f3e39a0716455855a2990da1b717c86",
+  "audit": "3d0bbf4aa2f7ec40991a78943bfba2fc8f57a4df7e334452627365cdfa48ed7e"
+}
