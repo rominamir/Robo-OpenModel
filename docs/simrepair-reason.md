@@ -30,3 +30,5 @@ After observing truncation, we registered one extra practice-only diagnostic on 
 ```bash
 CUDA_VISIBLE_DEVICES=0 OMP_NUM_THREADS=4 .venv-train/bin/python scripts/simrepair_reason_long.py "$src" "$out" artifacts/simrepair-long-NEW
 ```
+
+The [extended base-only diagnostic](simrepair-long-result.json) also hit its cap. No final delimiter appeared in 8,192 generated tokens. Increasing the cap alone did not resolve the failure in this greedy configuration.

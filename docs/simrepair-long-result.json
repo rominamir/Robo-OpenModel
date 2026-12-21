@@ -1,0 +1,16 @@
+{
+  "design": {
+    "parent": "696408a4024c211240c96f6cfac3519e3d9bcb6cdb4c396b956a5c35ea85fc53",
+    "code": "f0bbc903219b0d76a86204122e819ebfdd511935db7889d82a81f7f1e586821e",
+    "checkpoint": "df77b4be88cb5401d49137ad1833107a10fb72436fbdaacf46d764fcf244289f",
+    "max_new_tokens": 8192,
+    "scope": "practice only, no test or rollout"
+  },
+  "base_on": {
+    "checkpoint": "df77b4be88cb5401d49137ad1833107a10fb72436fbdaacf46d764fcf244289f",
+    "input_tokens": 418,
+    "generated_tokens": 8192,
+    "final_delimiter": false,
+    "program": null
+  }
+}
