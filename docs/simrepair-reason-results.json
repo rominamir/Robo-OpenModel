@@ -1,0 +1,362 @@
+{
+  "arms": {
+    "original": {
+      "actor": "dd766ff48bf1ab2292224998eca402616ba026216e71051f0c72f8f99f08349c",
+      "source": {
+        "passed": 32,
+        "failed_seeds": [],
+        "data": "121d16245c778e7c47697a1a885c4ffbce69553c98934b475627591eb688f881"
+      },
+      "shift": {
+        "passed": 0,
+        "failed_seeds": [
+          400,
+          401,
+          402,
+          403,
+          404,
+          405,
+          406,
+          407,
+          408,
+          409,
+          410,
+          411,
+          412,
+          413,
+          414,
+          415,
+          416,
+          417,
+          418,
+          419,
+          420,
+          421,
+          422,
+          423,
+          424,
+          425,
+          426,
+          427,
+          428,
+          429,
+          430,
+          431
+        ],
+        "data": "3d9a4ac4073f0e52b462823e477981ed1a3b9e3c2d642dfad17f2a6a9388e35b"
+      }
+    },
+    "analytic": {
+      "program": {
+        "dx": -0.03433373270485862,
+        "dy": 0.02089778180863683,
+        "dz": 0.0001302321924964611
+      },
+      "actor": "b0d4283bf8d94f7171fdf491661b8736554bfbb9248a34d6f88c566480cc008e",
+      "source": {
+        "passed": 0,
+        "failed_seeds": [
+          400,
+          401,
+          402,
+          403,
+          404,
+          405,
+          406,
+          407,
+          408,
+          409,
+          410,
+          411,
+          412,
+          413,
+          414,
+          415,
+          416,
+          417,
+          418,
+          419,
+          420,
+          421,
+          422,
+          423,
+          424,
+          425,
+          426,
+          427,
+          428,
+          429,
+          430,
+          431
+        ],
+        "data": "bed83954aa370238b9f295377bb4efeaae7b1ec54b7b1253d534740717b74d62"
+      },
+      "shift": {
+        "passed": 32,
+        "failed_seeds": [],
+        "data": "d6e6777fff7af20693533091a7b5f7237fecd7cedff834f81af8b5742e8172b5"
+      }
+    },
+    "base": {
+      "checkpoint": "df77b4be88cb5401d49137ad1833107a10fb72436fbdaacf46d764fcf244289f",
+      "program": {
+        "dx": 0.0,
+        "dy": 0.0,
+        "dz": 0.0
+      },
+      "input_tokens": 420,
+      "generated_tokens": 35,
+      "actor": "dd766ff48bf1ab2292224998eca402616ba026216e71051f0c72f8f99f08349c",
+      "source": {
+        "passed": 32,
+        "failed_seeds": [],
+        "data": "121d16245c778e7c47697a1a885c4ffbce69553c98934b475627591eb688f881"
+      },
+      "shift": {
+        "passed": 0,
+        "failed_seeds": [
+          400,
+          401,
+          402,
+          403,
+          404,
+          405,
+          406,
+          407,
+          408,
+          409,
+          410,
+          411,
+          412,
+          413,
+          414,
+          415,
+          416,
+          417,
+          418,
+          419,
+          420,
+          421,
+          422,
+          423,
+          424,
+          425,
+          426,
+          427,
+          428,
+          429,
+          430,
+          431
+        ],
+        "data": "3d9a4ac4073f0e52b462823e477981ed1a3b9e3c2d642dfad17f2a6a9388e35b"
+      }
+    },
+    "self2": {
+      "checkpoint": "216fbed69cb9308c5007821d6f9ebb9a7f553472c9039ffa51b7e0dc7cc8dda1",
+      "program": {
+        "dx": 0.0,
+        "dy": 0.0,
+        "dz": 0.0
+      },
+      "input_tokens": 420,
+      "generated_tokens": 35,
+      "actor": "dd766ff48bf1ab2292224998eca402616ba026216e71051f0c72f8f99f08349c",
+      "source": {
+        "passed": 32,
+        "failed_seeds": [],
+        "data": "121d16245c778e7c47697a1a885c4ffbce69553c98934b475627591eb688f881"
+      },
+      "shift": {
+        "passed": 0,
+        "failed_seeds": [
+          400,
+          401,
+          402,
+          403,
+          404,
+          405,
+          406,
+          407,
+          408,
+          409,
+          410,
+          411,
+          412,
+          413,
+          414,
+          415,
+          416,
+          417,
+          418,
+          419,
+          420,
+          421,
+          422,
+          423,
+          424,
+          425,
+          426,
+          427,
+          428,
+          429,
+          430,
+          431
+        ],
+        "data": "3d9a4ac4073f0e52b462823e477981ed1a3b9e3c2d642dfad17f2a6a9388e35b"
+      }
+    },
+    "astra2": {
+      "checkpoint": "0ac0bbae56db3d189b9fd4e1f88a77e1e9fde4bd150bb7702975da2915decd43",
+      "program": {
+        "dx": 0.0,
+        "dy": 0.0,
+        "dz": 0.0
+      },
+      "input_tokens": 420,
+      "generated_tokens": 35,
+      "actor": "dd766ff48bf1ab2292224998eca402616ba026216e71051f0c72f8f99f08349c",
+      "source": {
+        "passed": 32,
+        "failed_seeds": [],
+        "data": "121d16245c778e7c47697a1a885c4ffbce69553c98934b475627591eb688f881"
+      },
+      "shift": {
+        "passed": 0,
+        "failed_seeds": [
+          400,
+          401,
+          402,
+          403,
+          404,
+          405,
+          406,
+          407,
+          408,
+          409,
+          410,
+          411,
+          412,
+          413,
+          414,
+          415,
+          416,
+          417,
+          418,
+          419,
+          420,
+          421,
+          422,
+          423,
+          424,
+          425,
+          426,
+          427,
+          428,
+          429,
+          430,
+          431
+        ],
+        "data": "3d9a4ac4073f0e52b462823e477981ed1a3b9e3c2d642dfad17f2a6a9388e35b"
+      }
+    },
+    "astra": {
+      "program": {
+        "dx": -0.034334,
+        "dy": 0.020898,
+        "dz": 0.00013
+      },
+      "model": "gpt-6.3-astra",
+      "usage": {
+        "input_tokens": 15510,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 56,
+        "reasoning_output_tokens": 27
+      },
+      "items": [
+        "agent_message"
+      ],
+      "actor": "4a35795cae375a70e6d83e5ed293002e4e926815c7c3feaa389a96373373edac",
+      "source": {
+        "passed": 0,
+        "failed_seeds": [
+          400,
+          401,
+          402,
+          403,
+          404,
+          405,
+          406,
+          407,
+          408,
+          409,
+          410,
+          411,
+          412,
+          413,
+          414,
+          415,
+          416,
+          417,
+          418,
+          419,
+          420,
+          421,
+          422,
+          423,
+          424,
+          425,
+          426,
+          427,
+          428,
+          429,
+          430,
+          431
+        ],
+        "data": "665dba94546236c23109e1be39ba107e7838f513513010b0586a05d1134f2c54"
+      },
+      "shift": {
+        "passed": 32,
+        "failed_seeds": [],
+        "data": "a20eb80c78593e05b8d9f533ad59bc50e0438077ba0875376ff1b2f6563c34b8"
+      }
+    }
+  },
+  "n": 32,
+  "invalid": {
+    "base_on": {
+      "checkpoint": "df77b4be88cb5401d49137ad1833107a10fb72436fbdaacf46d764fcf244289f",
+      "input_tokens": 418,
+      "generated_tokens": 2048,
+      "final_delimiter": false,
+      "program": null
+    },
+    "self2_on": {
+      "checkpoint": "216fbed69cb9308c5007821d6f9ebb9a7f553472c9039ffa51b7e0dc7cc8dda1",
+      "input_tokens": 418,
+      "generated_tokens": 2048,
+      "final_delimiter": false,
+      "program": null
+    },
+    "astra2_on": {
+      "checkpoint": "0ac0bbae56db3d189b9fd4e1f88a77e1e9fde4bd150bb7702975da2915decd43",
+      "input_tokens": 418,
+      "generated_tokens": 2048,
+      "final_delimiter": false,
+      "program": null
+    }
+  },
+  "freeze": {
+    "driver": "87b869cfd08ee179c7c4d386956a595867322779d5008a6178e52bd446f08899",
+    "design": "696408a4024c211240c96f6cfac3519e3d9bcb6cdb4c396b956a5c35ea85fc53",
+    "actors": {
+      "original": "dd766ff48bf1ab2292224998eca402616ba026216e71051f0c72f8f99f08349c",
+      "analytic": "b0d4283bf8d94f7171fdf491661b8736554bfbb9248a34d6f88c566480cc008e",
+      "base": "dd766ff48bf1ab2292224998eca402616ba026216e71051f0c72f8f99f08349c",
+      "self2": "dd766ff48bf1ab2292224998eca402616ba026216e71051f0c72f8f99f08349c",
+      "astra2": "dd766ff48bf1ab2292224998eca402616ba026216e71051f0c72f8f99f08349c",
+      "astra": "4a35795cae375a70e6d83e5ed293002e4e926815c7c3feaa389a96373373edac"
+    }
+  },
+  "scope": "same prompt with reasoning and extended token cap, exploratory"
+}
