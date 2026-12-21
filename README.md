@@ -4,6 +4,8 @@ Can one frozen Qwen checkpoint diagnose a robot failure, edit another network's 
 
 ## Current evidence
 
+[Autonomous robot weight editing](docs/autonomous.md) tests whether each author can inspect tensors, write a numerical program and revise it using simulator feedback. The [ALTER experiments](docs/autoalter.md) test editing of real pi0.5 adapter factors. The Qwen interventions did not demonstrate a repair advantage.
+
 [Learning to Edit Robot Policies Through Recursive Weight-Space Programming](docs/rw-pilot.md) reports the two-generation pilot. Self and frozen-parent Qwen authored identical updates. No edited checkpoint passed the Lift development screen. A simple half correction won the Lift probe. [Frozen transfer to ALTER](docs/rw-transfer.md) used the same editors.
 
 [Direct Qwen edits on Lift](docs/lift-direct.md) improved numerical repairs from 1/64 to 25/64 on eight additional shifts. Direct Astra scored 64/64. All three lost nominal performance. The [SO-101 SmolVLA asset audit](docs/hf-grasp.md) records a verified alternative for an independent experiment.

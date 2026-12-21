@@ -1,0 +1,666 @@
+{
+  "design": {
+    "source": {
+      "adapter_model.safetensors": "56c50232907b104f6761be458707eeb4cf0af6f70ca82cde76a1ec38ba3a7436",
+      "adapter_config.json": "94adb8b7bc3025ff619afc2db3776d9142379242e12a175acbc88d34b1ac87db"
+    },
+    "ids": {
+      "dev": [
+        "libero_spatial_swap_wide_dev:0:1155:0",
+        "libero_spatial:0:2:1"
+      ],
+      "probe": [
+        "libero_spatial_swap_wide_dev:0:1160:0",
+        "libero_spatial:0:5:0"
+      ]
+    },
+    "freeze": "56177d3592a1b1382b1dad113756e292bd3512680ce866cfdebc26ee3059dbc3",
+    "checkpoints": {
+      "base": null,
+      "q1": "q1.safetensors",
+      "self": "self.safetensors",
+      "teacher": "teacher.safetensors"
+    },
+    "code": {
+      "autoalter": "c1aa033eb5a46535888d120883bd28f25f7b38f616633776e37521979374f27e",
+      "autoalter_sim": "fa9ee0f400bd643f9d8fde3119cc0154298633e36ffeddc9504d33ae00312db2",
+      "rw_transfer": "86f50ce4f87958179adc14f32867ac09f6df7f9b90df7ea7d014323e5f630b6a",
+      "lift_editor": "cc5c6529152b3d3ef271c91eab47074b4e9049a5d3726301896a2c7fa34ae34e",
+      "recursive_panel": "eeed8dac8970254c2f06c6a4f235bdff1f0758e32c580f6febaa58d7b569bb84",
+      "recursive_inference": "950f84715bd845ecd486b6aa19224170263c181375d17b888dfc5bb559559251",
+      "alter_rollout": "1051067b48bef19534f6d97745e942eb2b3d15631650f087e8ad919fbe16f206",
+      "recursive_audit": "9f7253cbe53d074fca2a1a71b5a2728e14afaa1bc3e581ec0d943fa0102598dc",
+      "alter_editor_pilot": "de3d9547531ac548ca224816e23e2b5715d92f19ee5823c4b1b333340dd1ed33"
+    },
+    "max_calls_per_author": 2,
+    "seed": 631,
+    "scope": "two pairs on reused ss0 practice layouts, last program, no selection"
+  },
+  "audit_runner": {
+    "autoalter_run.py": "340d815037855614c265ed7b3fdeee6db18b2af320c32f87492a1ada65981155",
+    "autoalter_audit.py": "58aa671b8943233f7d0f7324b97f4d6b6a426e661d285fa8ffd0a35771d758c2"
+  },
+  "mode": "resume-dev-audit",
+  "panels": {
+    "dev": {
+      "rows": {
+        "base": {
+          "program": [],
+          "new": 0,
+          "prior_spatial": 0
+        },
+        "q1": {
+          "program": [],
+          "new": 0,
+          "prior_spatial": 0
+        },
+        "self": {
+          "program": [],
+          "new": 0,
+          "prior_spatial": 0
+        },
+        "teacher": {
+          "program": [],
+          "new": 0,
+          "prior_spatial": 0
+        },
+        "astra": {
+          "program": [
+            [
+              0,
+              1,
+              "B",
+              -1,
+              0.85
+            ],
+            [
+              2,
+              22,
+              "B",
+              -1,
+              0.55
+            ],
+            [
+              23,
+              43,
+              "B",
+              -1,
+              0.65
+            ],
+            [
+              44,
+              64,
+              "B",
+              -1,
+              0.75
+            ],
+            [
+              65,
+              85,
+              "B",
+              -1,
+              0.8
+            ],
+            [
+              86,
+              106,
+              "B",
+              -1,
+              0.8
+            ],
+            [
+              107,
+              127,
+              "B",
+              -1,
+              0.85
+            ],
+            [
+              128,
+              129,
+              "B",
+              -1,
+              0.7
+            ]
+          ],
+          "new": 0,
+          "prior_spatial": 0
+        },
+        "original": {
+          "program": [],
+          "new": 0,
+          "prior_spatial": 0
+        },
+        "random": {
+          "program": [],
+          "new": 0,
+          "prior_spatial": 0
+        }
+      },
+      "plan": {
+        "adapters": [
+          "base",
+          "astra"
+        ],
+        "metrics": {
+          "base": {
+            "hash": "56c50232907b104f6761be458707eeb4cf0af6f70ca82cde76a1ec38ba3a7436",
+            "l2": 0.0,
+            "changed": 0
+          },
+          "q1": {
+            "hash": "56c50232907b104f6761be458707eeb4cf0af6f70ca82cde76a1ec38ba3a7436",
+            "l2": 0.0,
+            "changed": 0
+          },
+          "self": {
+            "hash": "56c50232907b104f6761be458707eeb4cf0af6f70ca82cde76a1ec38ba3a7436",
+            "l2": 0.0,
+            "changed": 0
+          },
+          "teacher": {
+            "hash": "56c50232907b104f6761be458707eeb4cf0af6f70ca82cde76a1ec38ba3a7436",
+            "l2": 0.0,
+            "changed": 0
+          },
+          "astra": {
+            "hash": "6c1608395973678d4d693f60779f1f2eee2bf572c25fe65e2b0cd385248d73ea",
+            "l2": 3.2795443065902554,
+            "changed": 7471328
+          },
+          "original": {
+            "hash": "56c50232907b104f6761be458707eeb4cf0af6f70ca82cde76a1ec38ba3a7436",
+            "l2": 0.0,
+            "changed": 0
+          },
+          "random": {
+            "hash": "56c50232907b104f6761be458707eeb4cf0af6f70ca82cde76a1ec38ba3a7436",
+            "l2": 0.0,
+            "changed": 0
+          }
+        },
+        "ids": {
+          "dev": [
+            "libero_spatial_swap_wide_dev:0:1155:0",
+            "libero_spatial:0:2:1"
+          ],
+          "probe": [
+            "libero_spatial_swap_wide_dev:0:1160:0",
+            "libero_spatial:0:5:0"
+          ]
+        },
+        "reps": {
+          "base": "base",
+          "q1": "base",
+          "self": "base",
+          "teacher": "base",
+          "astra": "astra",
+          "original": "base",
+          "random": "base"
+        },
+        "pins": {
+          "astra.json": "5fdc9863947e85c03be1a7201f4344942f469d05c64b003a3db3aabfa7a565e5",
+          "teacher.json": "6e9df0631a4f1be85e00d2d34fdd73ad7730b48f38d5e687b016a8812051ebcb",
+          "q1.json": "6e9df0631a4f1be85e00d2d34fdd73ad7730b48f38d5e687b016a8812051ebcb",
+          "programs.json": "e05bc067c452ae398f7a357ae459398847fd8e2c2686859baa6c30601704149c",
+          "prompts.json": "26f4f25332d940fd441ae1b83339d2900fb0e926fe46cc4886517d020e172a87",
+          "base.json": "6e9df0631a4f1be85e00d2d34fdd73ad7730b48f38d5e687b016a8812051ebcb",
+          "self.json": "6e9df0631a4f1be85e00d2d34fdd73ad7730b48f38d5e687b016a8812051ebcb"
+        }
+      },
+      "audit": "db03d1e7866e2d61f5e6112b635ac8149d0da625149ef27285d0a745def0b2d9",
+      "calls": {
+        "base": {
+          "program": [],
+          "input_tokens": 5314,
+          "generated_tokens": 4
+        },
+        "q1": {
+          "program": [],
+          "input_tokens": 5314,
+          "generated_tokens": 4
+        },
+        "self": {
+          "program": [],
+          "input_tokens": 5314,
+          "generated_tokens": 4
+        },
+        "teacher": {
+          "program": [],
+          "input_tokens": 5314,
+          "generated_tokens": 4
+        },
+        "astra": {
+          "program": [
+            [
+              0,
+              1,
+              "B",
+              -1,
+              0.85
+            ],
+            [
+              2,
+              22,
+              "B",
+              -1,
+              0.55
+            ],
+            [
+              23,
+              43,
+              "B",
+              -1,
+              0.65
+            ],
+            [
+              44,
+              64,
+              "B",
+              -1,
+              0.75
+            ],
+            [
+              65,
+              85,
+              "B",
+              -1,
+              0.8
+            ],
+            [
+              86,
+              106,
+              "B",
+              -1,
+              0.8
+            ],
+            [
+              107,
+              127,
+              "B",
+              -1,
+              0.85
+            ],
+            [
+              128,
+              129,
+              "B",
+              -1,
+              0.7
+            ]
+          ],
+          "model": "gpt-6.3-astra",
+          "usage": {
+            "input_tokens": 18752,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 101,
+            "reasoning_output_tokens": 0
+          },
+          "items": [
+            "agent_message"
+          ]
+        }
+      },
+      "invalid": [],
+      "runs": {
+        "base": {
+          "base": "877b3ec1130548b69af7f8aeef3ec9d3fc7738040f0b9beb490857ec970997ae",
+          "records": "60a6f6d2c11db9b38f0371563fb204f49a1d3dd8e0ec3286673396d2006ffc31",
+          "results": {
+            "libero_spatial_swap_wide_dev:0:1155:0": {
+              "tier": "new",
+              "raw": 0,
+              "strict": 0,
+              "steps": 280,
+              "actions_sha256": "96838159c45b1d9b5a19d1a0f2f544e0c72262d3a75d9322b38880e3484e66b7"
+            },
+            "libero_spatial:0:2:1": {
+              "tier": "a",
+              "raw": 0,
+              "strict": 0,
+              "steps": 280,
+              "actions_sha256": "3116119f6a63c02c85257172a5beaebbeea2485fb25e34b0e86a6f7ae2a1305d"
+            }
+          },
+          "arm": "3594d194f71d17e738a4e0d3e7e8f8a579798998941505cb0c57580a66088042"
+        },
+        "astra": {
+          "base": "877b3ec1130548b69af7f8aeef3ec9d3fc7738040f0b9beb490857ec970997ae",
+          "records": "424cfcf3f068a1559043afa49f855dc1a13104511eda7420ed88fde17ba86444",
+          "results": {
+            "libero_spatial_swap_wide_dev:0:1155:0": {
+              "tier": "new",
+              "raw": 0,
+              "strict": 0,
+              "steps": 280,
+              "actions_sha256": "ad1946920764a6a186d60e550bdc9d0c136d7ac10596cd465e6175cc00808969"
+            },
+            "libero_spatial:0:2:1": {
+              "tier": "a",
+              "raw": 0,
+              "strict": 0,
+              "steps": 280,
+              "actions_sha256": "6e7013837a0884960498325c14ea1e28464197168f86dc0ae7242d249f6145f1"
+            }
+          },
+          "arm": "3bca28944ce66f03ff4c015a0275928c566d0d21780db702641d71e4d3984237"
+        }
+      }
+    },
+    "probe": {
+      "rows": {
+        "base": {
+          "program": [],
+          "new": 1,
+          "prior_spatial": 0
+        },
+        "q1": {
+          "program": [],
+          "new": 1,
+          "prior_spatial": 0
+        },
+        "self": {
+          "program": [],
+          "new": 1,
+          "prior_spatial": 0
+        },
+        "teacher": {
+          "program": [],
+          "new": 1,
+          "prior_spatial": 0
+        },
+        "astra": {
+          "program": [
+            [
+              0,
+              1,
+              "B",
+              -1,
+              0.5
+            ],
+            [
+              2,
+              22,
+              "B",
+              -1,
+              0.25
+            ],
+            [
+              23,
+              43,
+              "B",
+              -1,
+              0.3
+            ],
+            [
+              44,
+              64,
+              "B",
+              -1,
+              0.35
+            ],
+            [
+              65,
+              85,
+              "B",
+              -1,
+              0.4
+            ],
+            [
+              86,
+              106,
+              "B",
+              -1,
+              0.45
+            ],
+            [
+              107,
+              127,
+              "B",
+              -1,
+              0.5
+            ],
+            [
+              128,
+              129,
+              "B",
+              -1,
+              0.35
+            ]
+          ],
+          "new": 0,
+          "prior_spatial": 0
+        },
+        "original": {
+          "program": [],
+          "new": 1,
+          "prior_spatial": 0
+        },
+        "random": {
+          "program": [],
+          "new": 1,
+          "prior_spatial": 0
+        }
+      },
+      "plan": {
+        "adapters": [
+          "base",
+          "astra"
+        ],
+        "metrics": {
+          "base": {
+            "hash": "56c50232907b104f6761be458707eeb4cf0af6f70ca82cde76a1ec38ba3a7436",
+            "l2": 0.0,
+            "changed": 0
+          },
+          "q1": {
+            "hash": "56c50232907b104f6761be458707eeb4cf0af6f70ca82cde76a1ec38ba3a7436",
+            "l2": 0.0,
+            "changed": 0
+          },
+          "self": {
+            "hash": "56c50232907b104f6761be458707eeb4cf0af6f70ca82cde76a1ec38ba3a7436",
+            "l2": 0.0,
+            "changed": 0
+          },
+          "teacher": {
+            "hash": "56c50232907b104f6761be458707eeb4cf0af6f70ca82cde76a1ec38ba3a7436",
+            "l2": 0.0,
+            "changed": 0
+          },
+          "astra": {
+            "hash": "87262895a46bfa1566be8844af2a54371f1feb84c35f9c034b23811d4cd5acaf",
+            "l2": 7.5372980978850945,
+            "changed": 7471328
+          },
+          "original": {
+            "hash": "56c50232907b104f6761be458707eeb4cf0af6f70ca82cde76a1ec38ba3a7436",
+            "l2": 0.0,
+            "changed": 0
+          },
+          "random": {
+            "hash": "56c50232907b104f6761be458707eeb4cf0af6f70ca82cde76a1ec38ba3a7436",
+            "l2": 0.0,
+            "changed": 0
+          }
+        },
+        "ids": {
+          "dev": [
+            "libero_spatial_swap_wide_dev:0:1155:0",
+            "libero_spatial:0:2:1"
+          ],
+          "probe": [
+            "libero_spatial_swap_wide_dev:0:1160:0",
+            "libero_spatial:0:5:0"
+          ]
+        },
+        "reps": {
+          "base": "base",
+          "q1": "base",
+          "self": "base",
+          "teacher": "base",
+          "astra": "astra",
+          "original": "base",
+          "random": "base"
+        },
+        "pins": {
+          "astra.json": "29c1ec3a0e2f9eaa74b5edcf8bde7659cecb6583f56dea8083815d08cbd2c9e0",
+          "teacher.json": "3caf355656fdfdb47a3ba6d62c012550a308492165105835ea70b36553c03c01",
+          "q1.json": "335aa774ce23125dba24279503507e5585dbdabc98b8b2769bae817115d56bcd",
+          "programs.json": "04c21e0659d297a8d6d0631bc3b7204db13a49e43e943d2a1f11c0c0b8e57b95",
+          "prompts.json": "f2525209d269db602c90c1ca8bb805d6bec9d3d8b20cc9458fb584c47ffd12f3",
+          "base.json": "3caf355656fdfdb47a3ba6d62c012550a308492165105835ea70b36553c03c01",
+          "self.json": "3caf355656fdfdb47a3ba6d62c012550a308492165105835ea70b36553c03c01"
+        }
+      },
+      "audit": "6600213b83dfb844714d577b361d8d6fb8ca832151b19c1f1d83ca9eecf7c101",
+      "calls": {
+        "base": {
+          "program": [],
+          "input_tokens": 5385,
+          "generated_tokens": 4
+        },
+        "q1": {
+          "program": [],
+          "input_tokens": 5386,
+          "generated_tokens": 4
+        },
+        "self": {
+          "program": [],
+          "input_tokens": 5385,
+          "generated_tokens": 4
+        },
+        "teacher": {
+          "program": [],
+          "input_tokens": 5385,
+          "generated_tokens": 4
+        },
+        "astra": {
+          "program": [
+            [
+              0,
+              1,
+              "B",
+              -1,
+              0.5
+            ],
+            [
+              2,
+              22,
+              "B",
+              -1,
+              0.25
+            ],
+            [
+              23,
+              43,
+              "B",
+              -1,
+              0.3
+            ],
+            [
+              44,
+              64,
+              "B",
+              -1,
+              0.35
+            ],
+            [
+              65,
+              85,
+              "B",
+              -1,
+              0.4
+            ],
+            [
+              86,
+              106,
+              "B",
+              -1,
+              0.45
+            ],
+            [
+              107,
+              127,
+              "B",
+              -1,
+              0.5
+            ],
+            [
+              128,
+              129,
+              "B",
+              -1,
+              0.35
+            ]
+          ],
+          "model": "gpt-6.3-astra",
+          "usage": {
+            "input_tokens": 18960,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 113,
+            "reasoning_output_tokens": 10
+          },
+          "items": [
+            "agent_message"
+          ]
+        }
+      },
+      "invalid": [],
+      "runs": {
+        "base": {
+          "base": "877b3ec1130548b69af7f8aeef3ec9d3fc7738040f0b9beb490857ec970997ae",
+          "records": "6c298216b6b63a33821e47450c996048d7f58ab34983d9926b7c5c7b6f5cf58d",
+          "results": {
+            "libero_spatial_swap_wide_dev:0:1160:0": {
+              "tier": "new",
+              "raw": 1,
+              "strict": 1,
+              "steps": 165,
+              "actions_sha256": "d7198db1b2a4ae14fd7fb7813fd0d1979c9ce45b11809c1f9f5bde62b80a9cf4"
+            },
+            "libero_spatial:0:5:0": {
+              "tier": "a",
+              "raw": 0,
+              "strict": 0,
+              "steps": 280,
+              "actions_sha256": "8def9c2dde970b32d226cb06df74841276948672d51244e0b6c243ac506830b1"
+            }
+          },
+          "arm": "59718316d17959643c66b8715dd39adf5f92b50c093ea067f3cb68fbded4803b"
+        },
+        "astra": {
+          "base": "877b3ec1130548b69af7f8aeef3ec9d3fc7738040f0b9beb490857ec970997ae",
+          "records": "be3fb633a3d77726ae39a171b5786454956d6233f4217e43ceee3ab4bc36d98d",
+          "results": {
+            "libero_spatial_swap_wide_dev:0:1160:0": {
+              "tier": "new",
+              "raw": 0,
+              "strict": 0,
+              "steps": 280,
+              "actions_sha256": "e7ffbc78d90b8864409446e33249f76c9ed3c33881d263316a2b4fca124c7579"
+            },
+            "libero_spatial:0:5:0": {
+              "tier": "a",
+              "raw": 0,
+              "strict": 0,
+              "steps": 280,
+              "actions_sha256": "12f6e4f33dd4676274de34e3dee3991b003404d080c74d8ed5c82fda9d3b5d47"
+            }
+          },
+          "arm": "dc11c18b5ddaab2d3a98dddfc479e5a3246deba7e278eb944092a120aba28bd2"
+        }
+      }
+    }
+  },
+  "self_check": "c162264bb19f871e3dfe4c62b66b95ddcd1cd7fe78381147e140dc0d1ca48827",
+  "checkpoint_digests": {
+    "base": "df77b4be88cb5401d49137ad1833107a10fb72436fbdaacf46d764fcf244289f",
+    "q1": "370691fa197c7eaab3b8fd4b7038626559c86e2ca05f22ad166f9a95e72d93e6",
+    "self": "d8bfcdff3dc15bec6db0d2cd7f53ab514808be5608d1076e7af3e3ff70158783",
+    "teacher": "193c96fe37ccf05e52b0c9361bd3348d5cf09711bda05a1929daedeb5f826e48"
+  },
+  "episodes": 8
+}
