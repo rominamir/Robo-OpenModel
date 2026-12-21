@@ -1,0 +1,34 @@
+{
+  "interface": "ordered",
+  "seed": 11,
+  "n": 4,
+  "budgets": [
+    1
+  ],
+  "validation": 8,
+  "limit": 2048,
+  "batch": 8,
+  "paired_random": false,
+  "model": {
+    "chat_template.jinja": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80",
+    "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+    "model.safetensors.index.json": "d8a08838a613b025eb7952ed9db11696213e57e76a375661ef5c12f9dd5dcf4e",
+    "merges.txt": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d",
+    "vocab.json": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003",
+    "model.safetensors-00001-of-00001.safetensors": "04b1c301231dd422b8860db31311ab2721511346a32cb1e079c4c4e5f1fe4696",
+    "config.json": "b90b86f35c8e6925ef74ee04d0e758f0a845c83a42089ad82bbaa948de9b4204",
+    "tokenizer_config.json": "49e2b6e395f959f077f1e992b338919c0d4a9732fc6e613995e06557f843500c"
+  },
+  "code": {
+    "selfwsp_search.py": "c4b1d8a1d2fad98853abc7936746274cc3db0f97dab352556cb9af87e0a83d76",
+    "selfwsp_editor.py": "2ada932b874f96705c7d4179e785ce9ef48c3ae3165ceedcee6e1f625a7f06b1",
+    "selfwsp_solver.py": "89dab071de0b5aeb0b4cab44201333eb520c5d0c3423c929d208fb6815079480"
+  },
+  "dataset": "gsm8k",
+  "validation_seed": 11,
+  "frozen_author": false,
+  "start_sha256": null,
+  "data": {
+    "train.jsonl": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465"
+  }
+}

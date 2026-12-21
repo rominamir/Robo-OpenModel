@@ -1,0 +1,35 @@
+{
+  "total": 11,
+  "noise_interval_counts": [
+    0.0,
+    0.0
+  ],
+  "above": 0,
+  "below": 0,
+  "finalists": [
+    {
+      "edit": {
+        "tensor": "11.self_attn.k_proj.weight",
+        "layout": "columns",
+        "start": 621,
+        "count": 16,
+        "operation": "zero",
+        "value": 0
+      },
+      "seed": 389426981,
+      "changed": 8192,
+      "score": {
+        "correct": 0,
+        "parsed": 0,
+        "unfinished": 4
+      },
+      "gain": 0,
+      "rescore": {
+        "correct": 0,
+        "parsed": 0,
+        "unfinished": 4
+      }
+    }
+  ],
+  "test_evaluations": 0
+}

@@ -1,0 +1,12 @@
+{
+  "self": [
+    {
+      "valid": 1,
+      "changed": [
+        "0.linear_attn.dt_bias",
+        "0.input_layernorm.weight"
+      ],
+      "gain": 0
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "dataset": "gsm8k",
+  "seed": 11,
+  "per_op": 1,
+  "questions": 4,
+  "limit": 512,
+  "noise_draws": 2,
+  "rescore": 4,
+  "finalists": 1,
+  "pilot": true,
+  "code": {
+    "selfwsp_solver.py": "89dab071de0b5aeb0b4cab44201333eb520c5d0c3423c929d208fb6815079480",
+    "selfwsp_editor.py": "2ada932b874f96705c7d4179e785ce9ef48c3ae3165ceedcee6e1f625a7f06b1",
+    "screen_single.py": "7a8e9757a5104c7c6c10e9f715031949e37888ad5658f9c659187ab44f25f025",
+    "../wsp/paper_selection.py": "697179e2b5e6407f5ceff9be5976fbe46633ba7c2479fc898b81baae6feff0c5"
+  }
+}

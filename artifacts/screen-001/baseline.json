@@ -1,0 +1,23 @@
+{
+  "base": {
+    "correct": 0,
+    "parsed": 0,
+    "unfinished": 4
+  },
+  "noise": [
+    {
+      "correct": 0,
+      "parsed": 0,
+      "unfinished": 4
+    },
+    {
+      "correct": 0,
+      "parsed": 0,
+      "unfinished": 4
+    }
+  ],
+  "noise_interval_counts": [
+    0.0,
+    0.0
+  ]
+}
