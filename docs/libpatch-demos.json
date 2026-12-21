@@ -1,0 +1,227 @@
+{
+  "dataset": "HuggingFaceVLA/libero",
+  "episodes_revision": "affa19c0de0f6bce2a7edd26dddef8a532e7e6f6",
+  "stats_revision": "86958911c0f959db2bbbdb107eb3e17c5f9c798e",
+  "model": "HuggingFaceVLA/smolvla_libero",
+  "model_revision": "6721902bc4d61e50a3bfdb11dfb4cb626f05d102",
+  "processors": {
+    "policy_postprocessor_step_1_unnormalizer_processor.safetensors": {
+      "sha256": "7008ba73c73887e5a7e631d478de9563ec5a0c51b7f0327f2530d7326c4b039e",
+      "max_abs_error": 2.8028252818668165e-07
+    },
+    "policy_preprocessor_step_5_normalizer_processor.safetensors": {
+      "sha256": "7008ba73c73887e5a7e631d478de9563ec5a0c51b7f0327f2530d7326c4b039e",
+      "max_abs_error": 2.8028252818668165e-07
+    }
+  },
+  "files": {
+    "meta/stats.json": "d4e03a22ef5d89a910e32c233a509465ad0d265381a06745917d69fd8924a635",
+    "v21/data/chunk-000/episode_000392.parquet": "a10f5a6332e0d0b0f3a7f4d4be5ec68539bd31af1c4f45120d6699a0fa24c73d",
+    "v21/data/chunk-000/episode_000394.parquet": "4ced7f4278bffd06f17e5b8799e4508bc6f0bcd33006919a3fa9fa3457846532",
+    "v21/data/chunk-000/episode_000395.parquet": "7aaade7cb4ba7117e8586fbf6cd63188562d37e7ebecb4fe8823b598153d4de8",
+    "v21/data/chunk-000/episode_000399.parquet": "a1c2b337e0c81e46e2b31bb555e5cbd38b3d05136e16d450a167f6fbdd978eeb",
+    "v21/data/chunk-000/episode_000405.parquet": "995624b1f0d01b5b0028cef6a55632e1f5af4936630c9475a6eb6b29d7e5b32f",
+    "v21/data/chunk-000/episode_000410.parquet": "e1c2d06ec276cedd03e182a234a7a360bc8fda753baa4ecc5c9bcbb2ac4f01d4",
+    "v21/data/chunk-000/episode_000813.parquet": "62f282900fdd40b69adbdd3f7ae3fcff7bdaf6b1f0b88fff12c7cc56c20ed8be",
+    "v21/data/chunk-000/episode_000818.parquet": "cc91203b399a0d92e716b5bf07cfb43657bdce520167cacc41e9a725a84c09ee",
+    "v21/data/chunk-000/episode_000825.parquet": "e788356c89f4d1b4cc037c7f28fb4308294a5c1c7bcf679774530e21edd72692",
+    "v21/data/chunk-001/episode_001272.parquet": "b5a7fc668444ec03895d3f3fe2b2933ca2da98f0640d899e73800ca5eb26d68d",
+    "v21/data/chunk-001/episode_001273.parquet": "7a1adfb6d4e3de9076c4abd3cf11360d545185a50642b4a8929147f78ad591b0",
+    "v21/data/chunk-001/episode_001275.parquet": "01433e3923e50d7129c39a9af5b75c435400e9371e795df46f6793da8b6ead58",
+    "v21/meta/episodes.jsonl": "0479a2ced6117700e4638a1da54dccd9f60ae5f47485ea6d91390c869befcf08",
+    "v21/meta/info.json": "fdf200de865331b2235f78e9a2a4524dd169bf5cf2eb3f4d2fe6d869b4aaa2e2",
+    "v21/meta/tasks.jsonl": "e72ef3cf7ca7a3abe70b3e142a0d1acf2719d2a3f27598869092cc4f1762bb99"
+  },
+  "sampling": "first three episodes per task, train split",
+  "metrics": "Pooled frame moments. Mean within-episode absolute second difference over seven actions. Mean relative time of first +1 gripper command over episodes with +1.",
+  "tasks": {
+    "libero_goal:0": {
+      "task": "open the middle drawer of the cabinet",
+      "episode_ids": [
+        399,
+        405,
+        410
+      ],
+      "frames": 405,
+      "action_mean": [
+        0.0168,
+        0.0428,
+        -0.3247,
+        -0.0416,
+        0.0317,
+        0.1392,
+        -1.0
+      ],
+      "action_std": [
+        0.3299,
+        0.3899,
+        0.3307,
+        0.0484,
+        0.0895,
+        0.1057,
+        0.0
+      ],
+      "action_min": [
+        -0.6536,
+        -0.5491,
+        -0.9375,
+        -0.1361,
+        -0.1746,
+        -0.1489,
+        -1.0
+      ],
+      "action_max": [
+        0.7688,
+        0.9375,
+        0.2973,
+        0.0471,
+        0.2421,
+        0.3161,
+        -1.0
+      ],
+      "jitter": 0.00945,
+      "first_close_fraction": null
+    },
+    "libero_goal:1": {
+      "task": "put the bowl on the stove",
+      "episode_ids": [
+        392,
+        394,
+        395
+      ],
+      "frames": 318,
+      "action_mean": [
+        -0.0217,
+        0.175,
+        -0.1411,
+        -0.0074,
+        0.019,
+        0.0007,
+        0.0189
+      ],
+      "action_std": [
+        0.3869,
+        0.3027,
+        0.4804,
+        0.0229,
+        0.0376,
+        0.0558,
+        0.9998
+      ],
+      "action_min": [
+        -0.5813,
+        -0.2973,
+        -0.9375,
+        -0.075,
+        -0.0504,
+        -0.1629,
+        -1.0
+      ],
+      "action_max": [
+        0.9375,
+        0.8491,
+        0.9375,
+        0.0504,
+        0.1436,
+        0.0996,
+        1.0
+      ],
+      "jitter": 0.02401,
+      "first_close_fraction": 0.4147
+    },
+    "libero_object:0": {
+      "task": "pick up the alphabet soup and place it in the basket",
+      "episode_ids": [
+        813,
+        818,
+        825
+      ],
+      "frames": 472,
+      "action_mean": [
+        0.0675,
+        0.1243,
+        -0.0438,
+        0.0021,
+        0.0034,
+        -0.0066,
+        0.089
+      ],
+      "action_std": [
+        0.2493,
+        0.4803,
+        0.4725,
+        0.0218,
+        0.0615,
+        0.0401,
+        0.996
+      ],
+      "action_min": [
+        -0.7929,
+        -0.8491,
+        -0.9054,
+        -0.0471,
+        -0.15,
+        -0.1061,
+        -1.0
+      ],
+      "action_max": [
+        0.5063,
+        0.833,
+        0.9375,
+        0.1136,
+        0.225,
+        0.1179,
+        1.0
+      ],
+      "jitter": 0.01889,
+      "first_close_fraction": 0.3407
+    },
+    "libero_spatial:0": {
+      "task": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+      "episode_ids": [
+        1272,
+        1273,
+        1275
+      ],
+      "frames": 297,
+      "action_mean": [
+        0.1892,
+        0.1067,
+        -0.1567,
+        0.0079,
+        -0.0043,
+        -0.0181,
+        -0.0303
+      ],
+      "action_std": [
+        0.4983,
+        0.2025,
+        0.654,
+        0.042,
+        0.0733,
+        0.0576,
+        0.9995
+      ],
+      "action_min": [
+        -0.7875,
+        -0.367,
+        -0.9375,
+        -0.1039,
+        -0.1811,
+        -0.1286,
+        -1.0
+      ],
+      "action_max": [
+        0.9375,
+        0.6241,
+        0.9375,
+        0.105,
+        0.1457,
+        0.195,
+        1.0
+      ],
+      "jitter": 0.03721,
+      "first_close_fraction": 0.366
+    }
+  }
+}

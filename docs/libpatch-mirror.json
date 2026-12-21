@@ -1,0 +1,57 @@
+{
+  "dataset": "lerobot/libero",
+  "revision": "a1aaacb7f6cd6ee5fb43120f673cebb0cfea7dd4",
+  "model": "lerobot/smolvla_libero",
+  "model_revision": "1611e7bf8e0769ca05e39c7604fdee32a96dd82d",
+  "processors": {
+    "policy_postprocessor_step_0_unnormalizer_processor.safetensors": {
+      "sha256": "b0cdde6e8a6f49a8e19eefb376728e47c09d3b3cc20ce3a97c45619fe7a732d9",
+      "max_abs_error": 4.398274189298945e-08
+    },
+    "policy_preprocessor_step_5_normalizer_processor.safetensors": {
+      "sha256": "b0cdde6e8a6f49a8e19eefb376728e47c09d3b3cc20ce3a97c45619fe7a732d9",
+      "max_abs_error": 4.398274189298945e-08
+    }
+  },
+  "files": {
+    "data/chunk-000/file-148.parquet": "f7ff9ade66a015b0712b73902df3108f01ec6fa9a95fac92d15862a3fbc696b9",
+    "data/chunk-000/file-149.parquet": "7814b43c4542d0ddf35b89dc972c14401a2cb6f470a2916147f05b8a6855b095",
+    "data/chunk-000/file-150.parquet": "6e4ff98e6fd65edf44aaa1cb43a1dfa5fab999877e2a0665135181c2a195583b",
+    "data/chunk-000/file-151.parquet": "b7a5f2ed0b75431f68fe4d7a5f2a51838e7a84014617b6d8dbcc3e322b84eff6",
+    "data/chunk-000/file-213.parquet": "cbc2fb9de2e46aae1889bbf50e909b702b1a50c3763abfe1e7395e6478eb47b5",
+    "data/chunk-000/file-214.parquet": "0e7ce40141aa83715c33f6f46762c5cdfe1cc2ae2864ad191fd81de713be5516",
+    "data/chunk-000/file-215.parquet": "231d1db0f628cc8ae477abee67eea53332967a5f080910243a40d1e1dfebb166",
+    "data/chunk-000/file-309.parquet": "ffdd6a09033288835468f13c9dc287d1e64c2bce209d1ec4caef07a7ad9df719",
+    "data/chunk-000/file-310.parquet": "0397b96357c7daaf5d100bf1d14efda43df89c4ea91c8a8265e2f3a17ee31199",
+    "meta/info.json": "630630a1a4f07fc9fc1f1b2b7987ed3bd034bd8cffaaf8a0e6939ae9c468445d",
+    "meta/stats.json": "d4e03a22ef5d89a910e32c233a509465ad0d265381a06745917d69fd8924a635",
+    "meta/tasks.parquet": "80bbbcdf623b7447c0f187af8ea70aa3a5c0018aaf56adba1731aeddcf18f5ff"
+  },
+  "reference_manifest_sha256": "1b94c79bf2a91c24e10ee73f06107fd548cd265e58180bb3a3c7a288f1731580",
+  "matching_task_names": 40,
+  "matching_numeric_columns": [
+    "observation.state",
+    "action",
+    "timestamp",
+    "frame_index",
+    "episode_index",
+    "index",
+    "task_index"
+  ],
+  "matching_episodes": {
+    "392": 103,
+    "394": 111,
+    "395": 104,
+    "399": 136,
+    "405": 138,
+    "410": 131,
+    "813": 155,
+    "818": 164,
+    "825": 153,
+    "1272": 84,
+    "1273": 85,
+    "1275": 128
+  },
+  "matching_frames": 1492,
+  "images_compared": false
+}
