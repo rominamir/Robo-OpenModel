@@ -1,4 +1,6 @@
 """Publish compact auditable per-scene GS1 evidence with paired differences."""
+import sys
+from pathlib import Path
 import subprocess
 from math import comb
 from gs1_transfer import D, ROOT, ARMS, TIERS, read, save, sha, collect, outcomes
@@ -37,7 +39,7 @@ def main():
         scripts={n:sha(ROOT/"scripts"/(n+".py")) for n in paths},
         upstream=subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT/"external/ALTER",text=True).strip(),
         summary=summary, probe=probe, **inputs)
-    save(ROOT/"docs/gs1-blocks.json",report)
+    save(Path(sys.argv[1]) if len(sys.argv)>1 else ROOT/"docs/gs1-blocks.json",report)
     for arm,row in summary.items():
         print(arm,row)
 

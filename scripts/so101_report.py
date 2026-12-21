@@ -1,4 +1,6 @@
 """Verify paired physical placements, tensor identities and strict outcomes."""
+import sys
+from pathlib import Path
 import hashlib
 import json
 import math
@@ -54,7 +56,7 @@ def main():
                       for metric in ("success","remained_released_on_tray")}
     if len({r["change"]["before"] for group in rows.values() for r in group})!=1:
         raise ValueError("policy source changed")
-    save(ROOT/"docs/so101-edit.json",dict(design=design,calls=calls,rows=rows,summary=summary,
+    save(Path(sys.argv[1]) if len(sys.argv)>1 else ROOT/"docs/so101-edit.json",dict(design=design,calls=calls,rows=rows,summary=summary,
         model=read(ROOT/"scripts/hf_grasp_files.json")["model"]["model.safetensors"],
         scripts={k:sha(ROOT/"scripts"/(k+".py")) for k in
                  ("so101_rollout","so101_panel","so101_edit","so101_report","gs1_transfer")}))
