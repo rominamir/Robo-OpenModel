@@ -70,7 +70,7 @@ class Recursion(unittest.TestCase):
                 self.assertEqual(source,'base' if name=='first' else 'first')
                 if name!='first': self.assertEqual(parent,d/'first')
                 return d/name,name
-            for fn,impl in dict(initial=prepare,verify=lambda *args:None,infer=infer,construct=construct,
+            for fn,impl in dict(sources=lambda: {},initial=prepare,verify=lambda *args:None,infer=infer,construct=construct,
                                 evaluate=evaluate,audit=audit,astra=lambda *args:{'valid':1}).items():
                 stack.enter_context(patch.object(study,fn,impl))
             result=study.run(root/'dev')
