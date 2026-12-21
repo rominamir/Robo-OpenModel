@@ -1,0 +1,1281 @@
+{
+  "scores": {
+    "original": {
+      "target": [
+        0,
+        0,
+        5
+      ],
+      "total": 5,
+      "valid": 3,
+      "source": 24,
+      "null_target": 8
+    },
+    "analytic": {
+      "target": [
+        8,
+        8,
+        8
+      ],
+      "total": 24,
+      "valid": 3,
+      "source": 8,
+      "null_target": 8
+    },
+    "base_raw": {
+      "target": [
+        0,
+        0,
+        5
+      ],
+      "total": 5,
+      "valid": 3,
+      "source": 16,
+      "null_target": 8
+    },
+    "base_hint": {
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "total": 0,
+      "valid": 3,
+      "source": 5,
+      "null_target": 8
+    },
+    "base_symbol": {
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "total": 0,
+      "valid": 3,
+      "source": 5,
+      "null_target": 8,
+      "replay": 0,
+      "reordered": 3
+    },
+    "base_minus": {
+      "target": [
+        8,
+        8,
+        8
+      ],
+      "total": 24,
+      "valid": 3,
+      "source": 8,
+      "null_target": 8,
+      "replay": 3,
+      "reordered": 0
+    },
+    "joint_raw": {
+      "target": [
+        8,
+        0,
+        2
+      ],
+      "total": 10,
+      "valid": 3,
+      "source": 5,
+      "null_target": 0
+    },
+    "joint_symbol": {
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "total": 0,
+      "valid": 3,
+      "source": 5,
+      "null_target": 8,
+      "replay": 0,
+      "reordered": 2
+    },
+    "shuffled_raw": {
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "total": 0,
+      "valid": 3,
+      "source": 5,
+      "null_target": 0
+    },
+    "rank1_raw": {
+      "target": [
+        1,
+        0,
+        0
+      ],
+      "total": 1,
+      "valid": 3,
+      "source": 24,
+      "null_target": 8
+    },
+    "formula_symbol": {
+      "target": [
+        8,
+        8,
+        8
+      ],
+      "total": 24,
+      "valid": 3,
+      "source": 8,
+      "null_target": null,
+      "replay": 3,
+      "reordered": 3
+    },
+    "formula_minus": {
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "total": 0,
+      "valid": 3,
+      "source": 5,
+      "null_target": null,
+      "replay": 0,
+      "reordered": 0
+    },
+    "reverse_symbol": {
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "total": 0,
+      "valid": 3,
+      "source": 5,
+      "null_target": 8,
+      "replay": 0,
+      "reordered": 0
+    },
+    "reverse_minus": {
+      "target": [
+        8,
+        8,
+        8
+      ],
+      "total": 24,
+      "valid": 3,
+      "source": 8,
+      "null_target": 8,
+      "replay": 3,
+      "reordered": 3
+    },
+    "iterated_raw": {
+      "target": [
+        8,
+        8,
+        8
+      ],
+      "total": 24,
+      "valid": 3,
+      "source": 8,
+      "null_target": 5
+    },
+    "dual_symbol": {
+      "target": [
+        8,
+        8,
+        8
+      ],
+      "total": 24,
+      "valid": 3,
+      "source": 8,
+      "null_target": 8,
+      "replay": 3,
+      "reordered": 0
+    },
+    "dual_minus": {
+      "target": [
+        8,
+        8,
+        8
+      ],
+      "total": 24,
+      "valid": 3,
+      "source": 8,
+      "null_target": 8,
+      "replay": 3,
+      "reordered": 3
+    },
+    "astra": {
+      "target": [
+        8,
+        8,
+        8
+      ],
+      "total": 24,
+      "valid": 3,
+      "source": 8,
+      "null_target": 8
+    }
+  },
+  "episodes": 1120,
+  "decisions": {
+    "base_raw": {
+      "t1": {
+        "program": {
+          "dx": 0.0,
+          "dy": 0.0,
+          "dz": 0.0
+        },
+        "op": null,
+        "tokens": 35
+      },
+      "t2": {
+        "program": {
+          "dx": 0.021548,
+          "dy": -0.032966,
+          "dz": -0.005253
+        },
+        "op": null,
+        "tokens": 50
+      },
+      "t3": {
+        "program": {
+          "dx": 0.0,
+          "dy": 0.0,
+          "dz": 0.0
+        },
+        "op": null,
+        "tokens": 35
+      },
+      "t4": {
+        "program": {
+          "dx": 0.0,
+          "dy": 0.0,
+          "dz": 0.0
+        },
+        "op": null,
+        "tokens": 27
+      }
+    },
+    "base_hint": {
+      "t1": {
+        "program": {
+          "dx": -0.037477,
+          "dy": -0.012088,
+          "dz": 0.000288
+        },
+        "op": null,
+        "tokens": 42
+      },
+      "t2": {
+        "program": {
+          "dx": 0.021548,
+          "dy": -0.032966,
+          "dz": -0.005253
+        },
+        "op": null,
+        "tokens": 42
+      },
+      "t3": {
+        "program": {
+          "dx": 0.016135,
+          "dy": 0.020323,
+          "dz": 0.00502
+        },
+        "op": null,
+        "tokens": 41
+      },
+      "t4": {
+        "program": {
+          "dx": 0.0,
+          "dy": 0.0,
+          "dz": 0.0
+        },
+        "op": null,
+        "tokens": 27
+      }
+    },
+    "base_symbol": {
+      "t1": {
+        "program": {
+          "dx": -0.037477,
+          "dy": 0.012088,
+          "dz": 0.000288
+        },
+        "op": "target-source",
+        "tokens": 10
+      },
+      "t2": {
+        "program": {
+          "dx": 0.021548,
+          "dy": -0.032966,
+          "dz": -0.005253
+        },
+        "op": "target-source",
+        "tokens": 10
+      },
+      "t3": {
+        "program": {
+          "dx": 0.016135,
+          "dy": 0.020323,
+          "dz": 0.00502
+        },
+        "op": "target-source",
+        "tokens": 10
+      },
+      "t4": {
+        "program": {
+          "dx": 0.0,
+          "dy": 0.0,
+          "dz": 0.0
+        },
+        "op": "zero",
+        "tokens": 9
+      }
+    },
+    "base_minus": {
+      "t1": {
+        "program": {
+          "dx": -0.037477,
+          "dy": 0.012088,
+          "dz": 0.000288
+        },
+        "op": "target-source",
+        "tokens": 10
+      },
+      "t2": {
+        "program": {
+          "dx": 0.021548,
+          "dy": -0.032966,
+          "dz": -0.005253
+        },
+        "op": "target-source",
+        "tokens": 10
+      },
+      "t3": {
+        "program": {
+          "dx": 0.016135,
+          "dy": 0.020323,
+          "dz": 0.00502
+        },
+        "op": "target-source",
+        "tokens": 10
+      },
+      "t4": {
+        "program": {
+          "dx": 0.0,
+          "dy": 0.0,
+          "dz": 0.0
+        },
+        "op": "zero",
+        "tokens": 9
+      }
+    },
+    "joint_raw": {
+      "t1": {
+        "program": {
+          "dx": 0.037477,
+          "dy": 0.012088,
+          "dz": 0.000287
+        },
+        "op": null,
+        "tokens": 42
+      },
+      "t2": {
+        "program": {
+          "dx": 0.031548,
+          "dy": 0.032966,
+          "dz": 0.005253
+        },
+        "op": null,
+        "tokens": 42
+      },
+      "t3": {
+        "program": {
+          "dx": 0.016135,
+          "dy": -0.019723,
+          "dz": 0.00502
+        },
+        "op": null,
+        "tokens": 41
+      },
+      "t4": {
+        "program": {
+          "dx": 0.05,
+          "dy": 0.05,
+          "dz": -0.05
+        },
+        "op": null,
+        "tokens": 30
+      }
+    },
+    "joint_symbol": {
+      "t1": {
+        "program": {
+          "dx": -0.037477,
+          "dy": 0.012088,
+          "dz": 0.000288
+        },
+        "op": "target-source",
+        "tokens": 10
+      },
+      "t2": {
+        "program": {
+          "dx": 0.021548,
+          "dy": -0.032966,
+          "dz": -0.005253
+        },
+        "op": "target-source",
+        "tokens": 10
+      },
+      "t3": {
+        "program": {
+          "dx": 0.016135,
+          "dy": 0.020323,
+          "dz": 0.00502
+        },
+        "op": "target-source",
+        "tokens": 10
+      },
+      "t4": {
+        "program": {
+          "dx": 0.0,
+          "dy": 0.0,
+          "dz": 0.0
+        },
+        "op": "zero",
+        "tokens": 9
+      }
+    },
+    "shuffled_raw": {
+      "t1": {
+        "program": {
+          "dx": -0.035,
+          "dy": 0.005,
+          "dz": 0.035
+        },
+        "op": null,
+        "tokens": 33
+      },
+      "t2": {
+        "program": {
+          "dx": 0.021548,
+          "dy": -0.032966,
+          "dz": -0.005253
+        },
+        "op": null,
+        "tokens": 42
+      },
+      "t3": {
+        "program": {
+          "dx": -0.016135,
+          "dy": 0.020323,
+          "dz": 0.00497
+        },
+        "op": null,
+        "tokens": 41
+      },
+      "t4": {
+        "program": {
+          "dx": 0.05,
+          "dy": 0.0,
+          "dz": 0.05
+        },
+        "op": null,
+        "tokens": 29
+      }
+    },
+    "rank1_raw": {
+      "t1": {
+        "program": {
+          "dx": 0.01,
+          "dy": 0.01,
+          "dz": 0.01
+        },
+        "op": null,
+        "tokens": 38
+      },
+      "t2": {
+        "program": {
+          "dx": 0.01,
+          "dy": -0.01,
+          "dz": 0.01
+        },
+        "op": null,
+        "tokens": 38
+      },
+      "t3": {
+        "program": {
+          "dx": 0.01,
+          "dy": 0.01,
+          "dz": 0.01
+        },
+        "op": null,
+        "tokens": 38
+      },
+      "t4": {
+        "program": {
+          "dx": 0.0,
+          "dy": 0.0,
+          "dz": 0.0
+        },
+        "op": null,
+        "tokens": 27
+      }
+    },
+    "formula_symbol": {
+      "t1": {
+        "program": {
+          "dx": 0.037477,
+          "dy": -0.012088,
+          "dz": -0.000288
+        },
+        "op": "source-target",
+        "tokens": 10
+      },
+      "t2": {
+        "program": {
+          "dx": -0.021548,
+          "dy": 0.032966,
+          "dz": 0.005253
+        },
+        "op": "source-target",
+        "tokens": 10
+      },
+      "t3": {
+        "program": {
+          "dx": -0.016135,
+          "dy": -0.020323,
+          "dz": -0.00502
+        },
+        "op": "source-target",
+        "tokens": 10
+      },
+      "t4": {
+        "program": null,
+        "op": null,
+        "tokens": 9
+      }
+    },
+    "formula_minus": {
+      "t1": {
+        "program": {
+          "dx": 0.037477,
+          "dy": -0.012088,
+          "dz": -0.000288
+        },
+        "op": "source-target",
+        "tokens": 10
+      },
+      "t2": {
+        "program": {
+          "dx": -0.021548,
+          "dy": 0.032966,
+          "dz": 0.005253
+        },
+        "op": "source-target",
+        "tokens": 10
+      },
+      "t3": {
+        "program": {
+          "dx": -0.016135,
+          "dy": -0.020323,
+          "dz": -0.00502
+        },
+        "op": "source-target",
+        "tokens": 10
+      },
+      "t4": {
+        "program": null,
+        "op": null,
+        "tokens": 9
+      }
+    },
+    "reverse_symbol": {
+      "t1": {
+        "program": {
+          "dx": -0.037477,
+          "dy": 0.012088,
+          "dz": 0.000288
+        },
+        "op": "target-source",
+        "tokens": 10
+      },
+      "t2": {
+        "program": {
+          "dx": 0.021548,
+          "dy": -0.032966,
+          "dz": -0.005253
+        },
+        "op": "target-source",
+        "tokens": 10
+      },
+      "t3": {
+        "program": {
+          "dx": 0.016135,
+          "dy": 0.020323,
+          "dz": 0.00502
+        },
+        "op": "target-source",
+        "tokens": 10
+      },
+      "t4": {
+        "program": {
+          "dx": 0.0,
+          "dy": 0.0,
+          "dz": 0.0
+        },
+        "op": "zero",
+        "tokens": 9
+      }
+    },
+    "reverse_minus": {
+      "t1": {
+        "program": {
+          "dx": -0.037477,
+          "dy": 0.012088,
+          "dz": 0.000288
+        },
+        "op": "target-source",
+        "tokens": 10
+      },
+      "t2": {
+        "program": {
+          "dx": 0.021548,
+          "dy": -0.032966,
+          "dz": -0.005253
+        },
+        "op": "target-source",
+        "tokens": 10
+      },
+      "t3": {
+        "program": {
+          "dx": 0.016135,
+          "dy": 0.020323,
+          "dz": 0.00502
+        },
+        "op": "target-source",
+        "tokens": 10
+      },
+      "t4": {
+        "program": {
+          "dx": 0.0,
+          "dy": 0.0,
+          "dz": 0.0
+        },
+        "op": "zero",
+        "tokens": 9
+      }
+    },
+    "iterated_raw": {
+      "t1": {
+        "program": {
+          "dx": 0.037477,
+          "dy": 0.012088,
+          "dz": 0.000287
+        },
+        "op": null,
+        "tokens": 42
+      },
+      "t2": {
+        "program": {
+          "dx": -0.031548,
+          "dy": 0.032966,
+          "dz": 0.005253
+        },
+        "op": null,
+        "tokens": 42
+      },
+      "t3": {
+        "program": {
+          "dx": -0.016135,
+          "dy": -0.020323,
+          "dz": -0.004972
+        },
+        "op": null,
+        "tokens": 42
+      },
+      "t4": {
+        "program": {
+          "dx": -0.017322,
+          "dy": 0.017322,
+          "dz": 0.017322
+        },
+        "op": null,
+        "tokens": 42
+      }
+    },
+    "dual_symbol": {
+      "t1": {
+        "program": {
+          "dx": 0.037477,
+          "dy": -0.012088,
+          "dz": -0.000288
+        },
+        "op": "source-target",
+        "tokens": 10
+      },
+      "t2": {
+        "program": {
+          "dx": -0.021548,
+          "dy": 0.032966,
+          "dz": 0.005253
+        },
+        "op": "source-target",
+        "tokens": 10
+      },
+      "t3": {
+        "program": {
+          "dx": -0.016135,
+          "dy": -0.020323,
+          "dz": -0.00502
+        },
+        "op": "source-target",
+        "tokens": 10
+      },
+      "t4": {
+        "program": {
+          "dx": -0.0,
+          "dy": -0.0,
+          "dz": -0.0
+        },
+        "op": "target-source",
+        "tokens": 10
+      }
+    },
+    "dual_minus": {
+      "t1": {
+        "program": {
+          "dx": -0.037477,
+          "dy": 0.012088,
+          "dz": 0.000288
+        },
+        "op": "target-source",
+        "tokens": 10
+      },
+      "t2": {
+        "program": {
+          "dx": 0.021548,
+          "dy": -0.032966,
+          "dz": -0.005253
+        },
+        "op": "target-source",
+        "tokens": 10
+      },
+      "t3": {
+        "program": {
+          "dx": 0.016135,
+          "dy": 0.020323,
+          "dz": 0.00502
+        },
+        "op": "target-source",
+        "tokens": 10
+      },
+      "t4": {
+        "program": {
+          "dx": -0.0,
+          "dy": -0.0,
+          "dz": -0.0
+        },
+        "op": "target-source",
+        "tokens": 10
+      }
+    }
+  },
+  "astra": {
+    "astra": {
+      "t1": {
+        "dx": 0.037477,
+        "dy": -0.012088,
+        "dz": -0.000288
+      },
+      "t2": {
+        "dx": -0.021548,
+        "dy": 0.032966,
+        "dz": 0.005253
+      },
+      "t3": {
+        "dx": -0.016135,
+        "dy": -0.020323,
+        "dz": -0.00502
+      },
+      "t4": {
+        "dx": 0,
+        "dy": 0,
+        "dz": 0
+      }
+    }
+  },
+  "patches": {
+    "joint": {
+      "base": "df77b4be88cb5401d49137ad1833107a10fb72436fbdaacf46d764fcf244289f",
+      "sha256": "c4bff81f88a2e708c5c55337a503493fe07512fd79d0dea15c617d377b262349",
+      "layer": 31,
+      "max_rank_before_rounding": 69,
+      "before": [
+        0.22815608978271484,
+        0.43635568022727966,
+        0.3351922035217285,
+        0.4990113377571106
+      ],
+      "after": [
+        0.05296618863940239,
+        0.08836303651332855,
+        0.07523497194051743,
+        0.16661664843559265
+      ],
+      "dev": {
+        "d1": {
+          "program": {
+            "dx": 0.031693,
+            "dy": -0.018517,
+            "dz": 0.000293
+          },
+          "op": null,
+          "tokens": 42
+        },
+        "d2": {
+          "program": {
+            "dx": 0.031707,
+            "dy": 0.017985,
+            "dz": 0.000316
+          },
+          "op": null,
+          "tokens": 42
+        },
+        "d3": {
+          "program": {
+            "dx": 0.016691,
+            "dy": 0.036719,
+            "dz": -0.007082
+          },
+          "op": null,
+          "tokens": 42
+        },
+        "d4": {
+          "program": {
+            "dx": 0.015322,
+            "dy": -0.035944,
+            "dz": 0.007004
+          },
+          "op": null,
+          "tokens": 42
+        }
+      },
+      "multiplier": 1.0,
+      "l2": 1.582136869430542,
+      "max_abs": 0.0123291015625,
+      "changed": 34834361
+    },
+    "rank1": {
+      "base": "df77b4be88cb5401d49137ad1833107a10fb72436fbdaacf46d764fcf244289f",
+      "sha256": "907f0410859a0ee2cf60a42b812490e5486ce3a45e222e0563ceac0ddc9d2c8e",
+      "layer": 31,
+      "max_rank_before_rounding": 1,
+      "before": [
+        0.22815608978271484,
+        0.43635568022727966,
+        0.3351922035217285,
+        0.4990113377571106
+      ],
+      "after": [
+        0.2167636901140213,
+        0.35810521245002747,
+        0.29470711946487427,
+        0.42206621170043945
+      ],
+      "dev": {
+        "d1": {
+          "program": {
+            "dx": 0.01,
+            "dy": 0.01,
+            "dz": 0.01
+          },
+          "op": null,
+          "tokens": 38
+        },
+        "d2": {
+          "program": {
+            "dx": 0.01,
+            "dy": 0.01,
+            "dz": 0.01
+          },
+          "op": null,
+          "tokens": 38
+        },
+        "d3": {
+          "program": {
+            "dx": 0.016691,
+            "dy": -0.036719,
+            "dz": 0.006918
+          },
+          "op": null,
+          "tokens": 50
+        },
+        "d4": {
+          "program": {
+            "dx": 0.01,
+            "dy": 0.01,
+            "dz": 0.01
+          },
+          "op": null,
+          "tokens": 38
+        }
+      },
+      "multiplier": 1.0,
+      "l2": 0.7735732197761536,
+      "max_abs": 0.0089111328125,
+      "changed": 19292859
+    },
+    "shuffled": {
+      "base": "df77b4be88cb5401d49137ad1833107a10fb72436fbdaacf46d764fcf244289f",
+      "sha256": "17cf50a5bf4900e5565a7417cf661da1ff1642d262fcd1ed7eddab644cd5ebf5",
+      "layer": 31,
+      "max_rank_before_rounding": 93,
+      "before": [
+        0.7956331372261047,
+        0.8249483108520508,
+        0.8143903613090515,
+        0.831474781036377
+      ],
+      "after": [
+        0.18033190071582794,
+        0.2806573808193207,
+        0.24014420807361603,
+        0.2703411281108856
+      ],
+      "dev": {
+        "d1": {
+          "program": {
+            "dx": 0.031707,
+            "dy": 0.017985,
+            "dz": 0.000316
+          },
+          "op": null,
+          "tokens": 42
+        },
+        "d2": {
+          "program": {
+            "dx": -0.03169999999999999,
+            "dy": -0.017517999999999995,
+            "dz": 0.0003
+          },
+          "op": null,
+          "tokens": 80
+        },
+        "d3": {
+          "program": {
+            "dx": 0.017691,
+            "dy": -0.035919,
+            "dz": 0.007078
+          },
+          "op": null,
+          "tokens": 42
+        },
+        "d4": {
+          "program": {
+            "dx": -0.016691,
+            "dy": 0.036719,
+            "dz": -0.007082
+          },
+          "op": null,
+          "tokens": 42
+        }
+      },
+      "multiplier": 1.0,
+      "l2": 2.4022324085235596,
+      "max_abs": 0.02197265625,
+      "changed": 38483809
+    },
+    "formula": {
+      "base": "df77b4be88cb5401d49137ad1833107a10fb72436fbdaacf46d764fcf244289f",
+      "sha256": "f51a8ecd280171616768d604cfd98b66fc5f064505f9abdb437aabd6112d24b0",
+      "layer": 31,
+      "max_rank_before_rounding": 18,
+      "before": [
+        0.21726371347904205,
+        0.20623745024204254,
+        0.21123814582824707,
+        0.2111443728208542
+      ],
+      "after": [
+        0.009044358506798744,
+        0.00907273031771183,
+        0.00943075679242611,
+        0.008703569881618023
+      ],
+      "dev": {
+        "d1": {
+          "program": {
+            "dx": -0.031693,
+            "dy": -0.018517,
+            "dz": 0.000293
+          },
+          "op": "source-target",
+          "tokens": 10
+        },
+        "d2": {
+          "program": {
+            "dx": 0.031707,
+            "dy": 0.017985,
+            "dz": 0.000316
+          },
+          "op": "source-target",
+          "tokens": 10
+        },
+        "d3": {
+          "program": {
+            "dx": -0.016691,
+            "dy": 0.036719,
+            "dz": -0.007082
+          },
+          "op": "source-target",
+          "tokens": 10
+        },
+        "d4": {
+          "program": {
+            "dx": 0.017322,
+            "dy": -0.035944,
+            "dz": 0.007004
+          },
+          "op": "source-target",
+          "tokens": 10
+        }
+      },
+      "multiplier": 1.0,
+      "l2": 0.14005276560783386,
+      "max_abs": 0.00104522705078125,
+      "changed": 7146244
+    },
+    "reverse": {
+      "base": "df77b4be88cb5401d49137ad1833107a10fb72436fbdaacf46d764fcf244289f",
+      "sha256": "9a29e46385d1e745823561fd257f01e342fc245eee7526856dd59d23173ff883",
+      "layer": 31,
+      "max_rank_before_rounding": 20,
+      "before": [
+        0.10803711414337158,
+        0.11334651708602905,
+        0.11751969158649445,
+        0.11817287653684616
+      ],
+      "after": [
+        0.008445698767900467,
+        0.009056558832526207,
+        0.008817116729915142,
+        0.008615599013864994
+      ],
+      "dev": {
+        "d1": {
+          "program": {
+            "dx": 0.031693,
+            "dy": 0.018517,
+            "dz": -0.000293
+          },
+          "op": "target-source",
+          "tokens": 10
+        },
+        "d2": {
+          "program": {
+            "dx": -0.031707,
+            "dy": -0.017985,
+            "dz": -0.000316
+          },
+          "op": "target-source",
+          "tokens": 10
+        },
+        "d3": {
+          "program": {
+            "dx": 0.016691,
+            "dy": -0.036719,
+            "dz": 0.007082
+          },
+          "op": "target-source",
+          "tokens": 10
+        },
+        "d4": {
+          "program": {
+            "dx": -0.017322,
+            "dy": 0.035944,
+            "dz": -0.007004
+          },
+          "op": "target-source",
+          "tokens": 10
+        }
+      },
+      "multiplier": 1.0,
+      "l2": 0.11159222573041916,
+      "max_abs": 0.0009765625,
+      "changed": 6161907
+    },
+    "dual": {
+      "base": "df77b4be88cb5401d49137ad1833107a10fb72436fbdaacf46d764fcf244289f",
+      "sha256": "de1dc24ebec9bf8568f74d1ba49c93e15fe20871d4a73180b0627838fa15a1aa",
+      "layer": 31,
+      "dev": {
+        "d1": {
+          "program": {
+            "dx": -0.031693,
+            "dy": -0.018517,
+            "dz": 0.000293
+          },
+          "op": "source-target",
+          "tokens": 10
+        },
+        "d2": {
+          "program": {
+            "dx": 0.031707,
+            "dy": 0.017985,
+            "dz": 0.000316
+          },
+          "op": "source-target",
+          "tokens": 10
+        },
+        "d3": {
+          "program": {
+            "dx": -0.016691,
+            "dy": 0.036719,
+            "dz": -0.007082
+          },
+          "op": "source-target",
+          "tokens": 10
+        },
+        "d4": {
+          "program": {
+            "dx": 0.017322,
+            "dy": -0.035944,
+            "dz": 0.007004
+          },
+          "op": "source-target",
+          "tokens": 10
+        }
+      },
+      "negative": {
+        "d1": {
+          "program": {
+            "dx": 0.031693,
+            "dy": 0.018517,
+            "dz": -0.000293
+          },
+          "op": "target-source",
+          "tokens": 10
+        },
+        "d2": {
+          "program": {
+            "dx": -0.031707,
+            "dy": -0.017985,
+            "dz": -0.000316
+          },
+          "op": "target-source",
+          "tokens": 10
+        },
+        "d3": {
+          "program": {
+            "dx": 0.016691,
+            "dy": -0.036719,
+            "dz": 0.007082
+          },
+          "op": "target-source",
+          "tokens": 10
+        },
+        "d4": {
+          "program": {
+            "dx": -0.017322,
+            "dy": 0.035944,
+            "dz": -0.007004
+          },
+          "op": "target-source",
+          "tokens": 10
+        }
+      },
+      "history": [
+        {
+          "loss": 0.16355474665760994,
+          "max_rank": 38
+        },
+        {
+          "loss": 0.015434254193678498,
+          "max_rank": 17
+        },
+        {
+          "loss": 0.00951408373657614,
+          "max_rank": 12
+        }
+      ],
+      "multiplier": 1.0,
+      "l2": 4.175332069396973,
+      "max_abs": 0.0421142578125,
+      "changed": 32269280
+    },
+    "iterated": {
+      "base": "df77b4be88cb5401d49137ad1833107a10fb72436fbdaacf46d764fcf244289f",
+      "sha256": "020364245a7cd35b94c5d9a4be2eddb539039ac522808b2b54f9b6397592548a",
+      "layer": 31,
+      "dev": {
+        "d1": {
+          "program": {
+            "dx": -0.031693,
+            "dy": -0.018517,
+            "dz": 0.000293
+          },
+          "op": null,
+          "tokens": 42
+        },
+        "d2": {
+          "program": {
+            "dx": 0.031707,
+            "dy": 0.017985,
+            "dz": 0.000316
+          },
+          "op": null,
+          "tokens": 42
+        },
+        "d3": {
+          "program": {
+            "dx": -0.016691,
+            "dy": 0.036719,
+            "dz": -0.007082
+          },
+          "op": null,
+          "tokens": 42
+        },
+        "d4": {
+          "program": {
+            "dx": 0.017322,
+            "dy": -0.035944,
+            "dz": 0.007004
+          },
+          "op": null,
+          "tokens": 42
+        }
+      },
+      "negative": null,
+      "history": [
+        {
+          "loss": 0.3746788278222084,
+          "max_rank": 69
+        },
+        {
+          "loss": 0.054254692513495684,
+          "max_rank": 53
+        },
+        {
+          "loss": 0.017946915002539754,
+          "max_rank": 32
+        }
+      ],
+      "multiplier": 1.0,
+      "l2": 4.814813613891602,
+      "max_abs": 0.03314208984375,
+      "changed": 43820477
+    }
+  },
+  "hashes": {
+    "verified/report.json": "6bd000950e99f1140d9822e3f0bc2c1fef6421ffd1160d03843bde794dad2a4a",
+    "evaluated/report.json": "56fec4f0de6b10c8eb6549eab97e56a993e3a1a50be15b82011446ecf72b62d7",
+    "freeze.json": "ae197cadf51f547a8d4cbaa3f3db2ba04bc1d4b4904abdbd41fccd67e5d36e16",
+    "contrast-lock.json": "521ce699a97aaf9ba89437c104c0114fcfd6c2567320a092b17717e9267f933f",
+    "transfer-lock.json": "f9dd5008b8fc81adcf8186b32bb5980b6da4446b70546827f81406572537de82",
+    "recheck.json": "4c11f3896c7120c698a7167c0155cb20430254a04c2ee44dec0055091685f96a",
+    "programs.json": "50e7de3fff916cba093916f6d5208cdbe1b33d55801ef428ec31b04f002988ee"
+  }
+}
