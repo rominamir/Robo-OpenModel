@@ -33,6 +33,10 @@ Only the two predetermined controls reached the separate evaluation panel. Both 
 
 A separate [color and instruction check](yellow-diagnostic.json) re-ran the eight development episodes exactly and varied two factors. With the tray absent, the pickup instruction gave mean closest gripper-site distances of 6.54 cm for yellow and 5.98 cm for dark blocks. Changing to the original tray instruction gave 18.00 and 18.49 cm. No variant succeeded. These 32 runs do not enter the comparison.
 
+[Restoring the tray](yellow-tray-diagnostic.json) for another 32 diagnostic episodes changed the result of the approach. The yellow block with the pickup instruction received gripper contact on 4/8 trials versus 0/8 without a tray. With the tray instruction and yellow block the mean closest distance fell from 18.00 to 7.60 cm. No block met the lift criterion in any of the four conditions. The effect of this extra object suggests dependence on scene context. These are repeated development placements. They cannot isolate a particular visual feature or establish success on new placements.
+
+Before another comparative run, verify a yellow-grasp checkpoint with repeatable baseline successes and failures, camera and joint calibration, and independent placements. Add signed jaw-to-block offsets at closure and contact timelines to the editor feedback. Without a working baseline, a failure to lift cannot establish that one model is a worse weight editor.
+
 ## Running the staged pipeline
 
 Follow [the SO-101 setup](so101-rollout.md) for the simulator revision, processors, offline caches, OSMesa and extra Python packages. Set YELLOW_SIM to the clean simulator checkout. The scripts rely on the staged alternative checkpoint, local frozen editor patches, two GPUs and the configured Astra subscription. From the repository root run
