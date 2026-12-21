@@ -32,7 +32,7 @@ def main():
             meta=json.loads((path/'arm.json').read_text())
             if name in result or meta['fake'] or plan['split']!='practice':raise ValueError(name)
             records=ev.load_episodes(name,'practice',out_root=d/'eval',plan=plan,require_complete=True)
-            if len(records)!=6 or any(r.get('fake') or r['adapter_sha256']!=meta['adapter_sha256'] for r in records):raise ValueError('invalid real episode coverage')
+            if len(records)!=len(IDS) or any(r.get('fake') or r['adapter_sha256']!=meta['adapter_sha256'] for r in records):raise ValueError('invalid real episode coverage')
             if {r['tier'] for r in records}!={'new','a','anchor'} or plan['episodes_sha256']!=receipt['plan_sha256']:raise ValueError('practice panel mismatch')
             pairs=sorted((r['episode_id'],r['episode_seed'],r['noise'],r['tier'],r['obs0_sha256'],r['instruction']) for r in records)
             ident=[meta['base_sha256'],plan['episodes_sha256'],pairs]
