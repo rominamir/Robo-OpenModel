@@ -1,4 +1,37 @@
-# OpenModel Robotics: directly improving an open weight-space editor
+# Robo-OpenModel
+
+Can one frozen Qwen checkpoint diagnose a robot failure, edit another network's weights and retain existing skills? The main intervention directly modifies pretrained Qwen weights without gradients. At deployment the robot editor runs locally with no teacher. The shifted and original conditions must both be reported, since a repair can break a previously working policy.
+
+## Current evidence
+
+**No promoted editor.** The controlled runs below find differences between model decisions. They do not establish that edited Qwen beats the original or a frontier model.
+
+| Study | Experiment | Finding |
+|---|---|---|
+| [Robosuite Lift](docs/simrepair-lift.md) | 384 fresh simulator evaluations of an independently trained policy under a perception shift | All three Qwen versions proposed no change. Astra and the analytical correction repaired 32/32 shifted cases but lost 32/32 nominal cases. |
+| [Lift decoding](docs/simrepair-reason.md) | 384 frozen-control replays on new seeds | Same tradeoff. Three reasoning-enabled calls failed to finish in 2,048 tokens. No simulator result is imputed for invalid calls. |
+| [ALTER operator choice](docs/operator-panel.md) | 30 fresh evaluations on six reused practice cases | A fixed solver and all Qwen versions scored 3/6. Direct Astra scored 6/6. |
+| [Recursive ALTER](docs/recursive-results.md) | Earlier 108 evaluations across two practice tasks | Self and frozen-parent edits coincided. No observed improvement transferred. |
+| [Self-WSP](docs/selfwsp.md) | Reduced Qwen3.5-0.8B search on GSM8K and MATH | One MATH edit passed the practice gate with no validation gain. Recursive and frozen continuations were rejected. |
+
+Read the [scientific review](docs/robot-editor-methods.md), [paper asset audit](docs/suite-assets.md) and [Self-WSP campaign scope](docs/selfwsp-stages.md). The Lift adaptation uses a separately trained policy. The full ALTER agent, exact SmolVLA, WISP and Targeted Repair experiments remain unverified.
+
+## Getting started
+
+Use Python 3.12. The checkout contains source, tests, configurations and selected compact evidence. Large checkpoints, third-party sources, private work directories and episode logs are excluded. Benchmark commands require separate environments and verified assets. Paths pointing to local artifacts in older experiment reports refer to the execution server.
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -e .
+.venv/bin/python -m unittest discover -s tests -v
+.venv/bin/python -m wsp.paper_selection
+.venv/bin/python scripts/suite_assets.py stage
+```
+
+Tests with optional dependencies may skip in the base environment. Follow the linked experiment pages for GPU and simulator requirements. Historical Qwen configs pin the execution server's checkpoint path. Prepare a separate local config when moving the models. Retain the registered files and their hashes for audit.
+
+## Original protocol and historical notes
+
 
 **Current user-approved study:** directly edit Qwen's pretrained weights without gradient training, then test whether the modified Qwen becomes a better robotics weight-space programmer. Compare **OpenAI Astra, unmodified Qwen and directly edited Qwen** using matched benchmark-native tools and budgets. Freeze the selected Qwen across new tasks. SFT/LoRA and preference training are comparison methods, not substitutes for this direct-edit arm.
 

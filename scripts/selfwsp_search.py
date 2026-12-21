@@ -17,6 +17,8 @@ def gains(old,new,n):
     return [sum(s['correct'] for s in new[j:j+n])-sum(s['correct'] for s in old[j:j+n]) for j in (0,n)]
 
 def run(args):
+    if args.random_budget and (args.interface!='shuffled' or args.frozen_author or args.start):
+        raise ValueError('standalone random uses the original checkpoint')
     d=args.out
     d.mkdir(exist_ok=False)
     ordered=args.interface=='ordered'
@@ -30,7 +32,7 @@ def run(args):
     val=rows[-validation:]
     random.Random(args.seed).shuffle(pool)
     save(d/'plan.json',dict(interface=args.interface,seed=args.seed,n=n,budgets=budgets,
-         validation=validation,limit=args.limit,batch=args.batch,paired_random=not ordered,
+         validation=validation,limit=args.limit,batch=args.batch,paired_random=not ordered and not args.random_budget,random_budget=args.random_budget,
          model={f.name:sha(f) for f in MODEL.iterdir() if f.is_file()},
          code={p.name:sha(p) for p in Path(__file__).parent.glob('selfwsp*.py')},dataset=args.dataset,validation_seed=11,
          frozen_author=args.frozen_author,start_sha256=sha(args.start) if args.start else None,
@@ -48,13 +50,13 @@ def run(args):
             raise ValueError('invalid starting displacement')
         restore(params,start)
     author=load()[0] if args.frozen_author else m
-    editor=Editor(author,t,params,args.seed,ordered)
+    editor=None if args.random_budget else Editor(author,t,params,args.seed,ordered)
     def score(part,seed): return solve(m,t,part,seed,args.limit,args.batch)
     val0=score(val,11)
     save(d/'baseline.json',val0)
     counts=[]
     history={}
-    for arm in (['self'] if ordered else ['self','random']):
+    for arm in (['random'] if args.random_budget else ['self'] if ordered else ['self','random']):
         restore(params,original)
         restore(params,start)
         records=[]
@@ -63,7 +65,7 @@ def run(args):
         history[arm]=[]
         best=None
         for idx,budget in enumerate(budgets):
-            if arm=='random': budget=counts[idx]
+            if arm=='random' and not args.random_budget: budget=counts[idx]
             part=pool[idx*2*n:(idx+1)*2*n]
             current=score(part,args.seed+idx+1)
             save(d/f'{arm}-{idx}-start.json',current)
@@ -78,6 +80,10 @@ def run(args):
                 try:
                     edits=(editor.propose(feedback,seed) if arm=='self' else
                            [random_edit(params,rng) for _ in range(1+int(rng.random()<.2))])
+                    if args.random_budget=='extended':
+                        for edit in edits:
+                            if edit['operation']=='scale':
+                                edit['value']=rng.choice([0,.2,-.2,.5,-.5,1,-1,2,-2,3,-3])
                     row['edits']=edits
                     key=json.dumps([{k:v for k,v in e.items() if k not in ('expression','direction') or
                         (k=='expression' and e['operation']=='expression') or (k=='direction' and e['operation']=='project')}
@@ -121,6 +127,7 @@ if __name__=='__main__':
     p.add_argument('out',type=Path)
     p.add_argument('--interface',choices=['ordered','shuffled'],default='shuffled')
     p.add_argument('--start',type=Path)
+    p.add_argument('--random-budget',choices=['fixed','extended'])
     p.add_argument('--frozen-author',action='store_true')
     p.add_argument('--dataset',choices=['gsm8k','math'],default='gsm8k')
     p.add_argument('--seed',type=int,default=11)

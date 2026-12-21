@@ -36,6 +36,9 @@ export CUDA_VISIBLE_DEVICES=1 OMP_NUM_THREADS=6
 "$py" scripts/paper_rounds.py artifacts/m-four train math continued4 --parents artifacts/m-shuffle/self.lock.json
 "$py" scripts/paper_rounds.py artifacts/m-twelve train math continued12 --parents artifacts/m-four/self.lock.json
 "$py" scripts/paper_rounds.py artifacts/g-frozen train gsm8k shuffled --frozen-author
+"$py" scripts/paper_rounds.py artifacts/g-random train gsm8k shuffled --random-budget extended
+"$py" scripts/paper_rounds.py artifacts/m-random train math shuffled --random-budget fixed
+"$py" scripts/paper_rounds.py artifacts/m-expanded train math shuffled --random-budget extended
 "$py" scripts/screen_single.py artifacts/g-screen
 "$py" scripts/screen_single.py artifacts/m-screen --dataset math
 ```

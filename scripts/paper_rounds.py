@@ -35,7 +35,7 @@ def selection(d,arm):
         parent=spec['sources'][i//(cfg['runs']//len(spec['sources']))]
         if (plan['seed']!=seed or plan['dataset']!=spec['dataset'] or
             plan['start_sha256']!=(parent['sha256'] if parent else None) or
-            plan['frozen_author']!=spec['frozen_author'] or plan['limit']!=32768 or
+            plan.get('random_budget')!=spec.get('random_budget') or plan['frozen_author']!=spec['frozen_author'] or plan['limit']!=32768 or
             plan['interface']!=('shuffled' if spec['stage']=='shuffled' else 'ordered') or
             any(plan[k]!=cfg[k] for k in ('budgets','n','validation'))):
             raise ValueError('incompatible run')
@@ -65,8 +65,10 @@ def verified(path):
     return lock
 
 
-def launch(d,dataset,stage,batch,parents,frozen):
+def launch(d,dataset,stage,batch,parents,frozen,random_budget=None):
     """Every stage has an independent directory. Cross-stage seeds are separated."""
+    if random_budget and (frozen or stage!='shuffled'):
+        raise ValueError('standalone random requires shuffled settings')
     settings=schedule(dataset)['stages']
     cfg=settings[stage]
     if stage.startswith('continued'):
@@ -91,7 +93,7 @@ def launch(d,dataset,stage,batch,parents,frozen):
     if stage in ('continued8','continued12'):
         spots=seeds[::4]
     save(d/'design.json',dict(dataset=dataset,stage=stage,settings=cfg,seeds=seeds,spot_checks=spots,
-                              sources=sources,frozen_author=frozen,batch=batch,driver=digest(__file__)))
+                              sources=sources,frozen_author=frozen,random_budget=random_budget,batch=batch,driver=digest(__file__)))
     runs=[]
     for i,seed in enumerate(seeds):
         path=d/f'run-{seed}'
@@ -101,11 +103,13 @@ def launch(d,dataset,stage,batch,parents,frozen):
              '--batch',str(batch),'--budgets',*map(str,cfg['budgets'])]
         if parent:
             cmd.extend(['--start',parent['path']])
+        if random_budget:
+            cmd.extend(['--random-budget',random_budget])
         if frozen:
             cmd.append('--frozen-author')
         subprocess.run(cmd,cwd=ROOT,check=True)
         runs.append(path)
-    for arm in (['self','random'] if stage=='shuffled' else ['self']):
+    for arm in (['random'] if random_budget else ['self','random'] if stage=='shuffled' else ['self']):
         save(d/(arm+'.lock.json'),selection(d,arm))
 
 
@@ -167,6 +171,7 @@ if __name__=='__main__':
     train.add_argument('dataset',choices=['gsm8k','math'])
     train.add_argument('stage',choices=['shuffled','ordered','continued4','continued8','continued12'])
     train.add_argument('--parents',type=Path)
+    train.add_argument('--random-budget',choices=['fixed','extended'])
     train.add_argument('--frozen-author',action='store_true')
     test=sub.add_parser('test')
     test.add_argument('lock',type=Path)
@@ -174,6 +179,6 @@ if __name__=='__main__':
     if args.batch<1:
         raise ValueError('batch must be positive')
     if args.action=='train':
-        launch(args.output.resolve(),args.dataset,args.stage,args.batch,args.parents,args.frozen_author)
+        launch(args.output.resolve(),args.dataset,args.stage,args.batch,args.parents,args.frozen_author,args.random_budget)
     else:
         evaluate(args.output.resolve(),args.lock,args.batch)
