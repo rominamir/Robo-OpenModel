@@ -1,0 +1,1186 @@
+{
+  "design": {
+    "prompt": "Edit a real pretrained SmolVLA for an SO101 arm putting a cube on a tray in MuJoCo. It observes two RGB views and joints and predicts 50 actions per chunk by 10 flow steps. The following fixed placement trials use different policy noise. Cube starts at (0.35,0.20,0.03) m and tray center xy is (0.10,0.35). Success requires the whole cube released and supported inside the tray throughout the last 30 control ticks of 750. Post-trial hold is diagnostic only.\n[{\"seed\": 0, \"steps\": 750, \"final\": [0.13520009516455317, 0.3804979798983016, 0.03999749791460622], \"peak_z\": 0.12294792911624537, \"terminal_supported_steps\": 8, \"success\": false, \"hold_steps\": 30, \"held_final\": [0.13520019524223553, 0.3804977731649305, 0.03999750053990466], \"hold_max_drift_m\": 0.00013269224351513369, \"remained_released_on_tray\": true}, {\"seed\": 1, \"steps\": 750, \"final\": [0.354186133610618, 0.26121472732165113, 0.019971911776106403], \"peak_z\": 0.088032831766939, \"terminal_supported_steps\": 0, \"success\": false, \"hold_steps\": 30, \"held_final\": [0.354186133610618, 0.26121472732165113, 0.019971911776106455], \"hold_max_drift_m\": 5.204170427930421e-17, \"remained_released_on_tray\": false}, {\"seed\": 2, \"steps\": 750, \"final\": [0.15102859679490938, 0.40758617669675534, 0.03999829072601053], \"peak_z\": 0.09472956769689542, \"terminal_supported_steps\": 0, \"success\": false, \"hold_steps\": 30, \"held_final\": [0.15102859679490938, 0.40758617669675534, 0.03999829072601053], \"hold_max_drift_m\": 0.0, \"remained_released_on_tray\": false}]\nChoose six gains on the first six rows of model.action_out_proj.weight, the flow velocity readout, in order shoulder_pan, shoulder_lift, elbow_flex, wrist_flex, wrist_roll, gripper. These modify weights inside every flow step, not direct commands. Bias is unchanged. 1 leaves a row intact. Small changes may disrupt grasp or retention. Maximize strict success on fresh placements with both centers jittered up to 2.5 cm in x and y. Output ONLY a JSON array of six gains between 0.9 and 1.1 inclusive. No tools or explanation.",
+    "arms": [
+      "base",
+      "teacher",
+      "self",
+      "astra"
+    ],
+    "seeds": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "development": [
+      {
+        "seed": 0,
+        "steps": 750,
+        "final": [
+          0.13520009516455317,
+          0.3804979798983016,
+          0.03999749791460622
+        ],
+        "peak_z": 0.12294792911624537,
+        "terminal_supported_steps": 8,
+        "success": false,
+        "hold_steps": 30,
+        "held_final": [
+          0.13520019524223553,
+          0.3804977731649305,
+          0.03999750053990466
+        ],
+        "hold_max_drift_m": 0.00013269224351513369,
+        "remained_released_on_tray": true
+      },
+      {
+        "seed": 1,
+        "steps": 750,
+        "final": [
+          0.354186133610618,
+          0.26121472732165113,
+          0.019971911776106403
+        ],
+        "peak_z": 0.088032831766939,
+        "terminal_supported_steps": 0,
+        "success": false,
+        "hold_steps": 30,
+        "held_final": [
+          0.354186133610618,
+          0.26121472732165113,
+          0.019971911776106455
+        ],
+        "hold_max_drift_m": 5.204170427930421e-17,
+        "remained_released_on_tray": false
+      },
+      {
+        "seed": 2,
+        "steps": 750,
+        "final": [
+          0.15102859679490938,
+          0.40758617669675534,
+          0.03999829072601053
+        ],
+        "peak_z": 0.09472956769689542,
+        "terminal_supported_steps": 0,
+        "success": false,
+        "hold_steps": 30,
+        "held_final": [
+          0.15102859679490938,
+          0.40758617669675534,
+          0.03999829072601053
+        ],
+        "hold_max_drift_m": 0.0,
+        "remained_released_on_tray": false
+      }
+    ],
+    "script": "c3e7d834f98984fcceac339cc001463e6fe6f30d9aa04b7b7d752ad0709836b6",
+    "rollout": "1407bbfa494c98415a88dc34be91c6a99127abb32f8898a611bba288eb38403d",
+    "rule": "one program, invalid excluded, primary strict at step 750, no selection"
+  },
+  "calls": {
+    "base": {
+      "program": [
+        0.98,
+        1.02,
+        1.01,
+        0.99,
+        1.03,
+        1.0
+      ],
+      "tokens": 38,
+      "patch": null,
+      "model": "df77b4be88cb5401d49137ad1833107a10fb72436fbdaacf46d764fcf244289f"
+    },
+    "teacher": {
+      "program": [
+        0.92,
+        0.98,
+        0.96,
+        0.99,
+        0.97,
+        0.94
+      ],
+      "tokens": 39,
+      "patch": "5ffdb929519fc47f9fa00bc4730fda6bd81c12a681dc88e73a4c38c620b7c459",
+      "model": "df77b4be88cb5401d49137ad1833107a10fb72436fbdaacf46d764fcf244289f"
+    },
+    "self": {
+      "program": null,
+      "tokens": 39,
+      "patch": "636d8c9d1952c79b260ae870826b1dacc875139228640013d8d78ad2ad1f544e",
+      "model": "df77b4be88cb5401d49137ad1833107a10fb72436fbdaacf46d764fcf244289f"
+    },
+    "astra": {
+      "program": [
+        1.025,
+        1.005,
+        1.0,
+        0.995,
+        1.0,
+        0.99
+      ],
+      "model": "gpt-6.3-astra",
+      "usage": {
+        "input_tokens": 15822,
+        "cached_input_tokens": 14464,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 64,
+        "reasoning_output_tokens": 33
+      },
+      "items": [
+        "agent_message"
+      ]
+    }
+  },
+  "rows": {
+    "source": [
+      {
+        "start": {
+          "seed": 3,
+          "start": [
+            0.33689823746681213,
+            0.20221145451068878,
+            0.029999999329447746
+          ],
+          "tray": [
+            0.09349776059389114,
+            0.3551959991455078,
+            0.009999999776482582
+          ]
+        },
+        "change": {
+          "arm": "source",
+          "before": "08f1725ea1853d7ee6061515cde9e40578f94df6105f7249466d57be33a23b2e",
+          "after": "08f1725ea1853d7ee6061515cde9e40578f94df6105f7249466d57be33a23b2e",
+          "seed": 3
+        },
+        "result": {
+          "seed": 3,
+          "steps": 750,
+          "final": [
+            0.4436129519859058,
+            0.203878108435086,
+            0.01997191177610652
+          ],
+          "peak_z": 0.0402555267222561,
+          "terminal_supported_steps": 0,
+          "success": false,
+          "hold_steps": 30,
+          "held_final": [
+            0.4436129519859058,
+            0.203878108435086,
+            0.019971911776106514
+          ],
+          "hold_max_drift_m": 6.938893903907228e-18,
+          "remained_released_on_tray": false
+        },
+        "log_sha256": "3aeff9db272a687081b82d09acb520400652af1266379af27e76517ac7d989c0"
+      },
+      {
+        "start": {
+          "seed": 4,
+          "start": [
+            0.3368023931980133,
+            0.18015830218791962,
+            0.029999999329447746
+          ],
+          "tray": [
+            0.09480290859937668,
+            0.3327486217021942,
+            0.009999999776482582
+          ]
+        },
+        "change": {
+          "arm": "source",
+          "before": "08f1725ea1853d7ee6061515cde9e40578f94df6105f7249466d57be33a23b2e",
+          "after": "08f1725ea1853d7ee6061515cde9e40578f94df6105f7249466d57be33a23b2e",
+          "seed": 4
+        },
+        "result": {
+          "seed": 4,
+          "steps": 750,
+          "final": [
+            0.35758649567370676,
+            0.20012499807130077,
+            0.01997191177610646
+          ],
+          "peak_z": 0.03740666686560976,
+          "terminal_supported_steps": 0,
+          "success": false,
+          "hold_steps": 30,
+          "held_final": [
+            0.35758649567370676,
+            0.20012499807130077,
+            0.019971911776106455
+          ],
+          "hold_max_drift_m": 3.469446951953614e-18,
+          "remained_released_on_tray": false
+        },
+        "log_sha256": "f1b24cc85506b17434b7aea8eff5b638af9368d328fd6f04e040e9561733b420"
+      },
+      {
+        "start": {
+          "seed": 5,
+          "start": [
+            0.35614508390426636,
+            0.21208934485912323,
+            0.029999999329447746
+          ],
+          "tray": [
+            0.11475967615842819,
+            0.37212252616882324,
+            0.009999999776482582
+          ]
+        },
+        "change": {
+          "arm": "source",
+          "before": "08f1725ea1853d7ee6061515cde9e40578f94df6105f7249466d57be33a23b2e",
+          "after": "08f1725ea1853d7ee6061515cde9e40578f94df6105f7249466d57be33a23b2e",
+          "seed": 5
+        },
+        "result": {
+          "seed": 5,
+          "steps": 750,
+          "final": [
+            0.3654795924477452,
+            0.1269280780610588,
+            0.02884932144882392
+          ],
+          "peak_z": 0.16582978585534658,
+          "terminal_supported_steps": 0,
+          "success": false,
+          "hold_steps": 30,
+          "held_final": [
+            0.3650518830150775,
+            0.12674841268165132,
+            0.028246740759332336
+          ],
+          "hold_max_drift_m": 0.000760472546972401,
+          "remained_released_on_tray": false
+        },
+        "log_sha256": "388a258f4d2450eb8548a02acc0db7237c1665270316cfcfcb99d26e687b5957"
+      },
+      {
+        "start": {
+          "seed": 6,
+          "start": [
+            0.36466699838638306,
+            0.21609769761562347,
+            0.029999999329447746
+          ],
+          "tray": [
+            0.09925173223018646,
+            0.3380810618400574,
+            0.009999999776482582
+          ]
+        },
+        "change": {
+          "arm": "source",
+          "before": "08f1725ea1853d7ee6061515cde9e40578f94df6105f7249466d57be33a23b2e",
+          "after": "08f1725ea1853d7ee6061515cde9e40578f94df6105f7249466d57be33a23b2e",
+          "seed": 6
+        },
+        "result": {
+          "seed": 6,
+          "steps": 750,
+          "final": [
+            0.13944722329383544,
+            0.4584453469606285,
+            0.029971911552589065
+          ],
+          "peak_z": 0.1630509531130705,
+          "terminal_supported_steps": 0,
+          "success": false,
+          "hold_steps": 30,
+          "held_final": [
+            0.13944722329383544,
+            0.4584453469606285,
+            0.02997191155258906
+          ],
+          "hold_max_drift_m": 3.469446951953614e-18,
+          "remained_released_on_tray": false
+        },
+        "log_sha256": "1ab4a4fb7c20017d5ffc01e26321afbf965d8f1e7e04e73dd2c860da6356b4e0"
+      },
+      {
+        "start": {
+          "seed": 7,
+          "start": [
+            0.3411916494369507,
+            0.18254245817661285,
+            0.029999999329447746
+          ],
+          "tray": [
+            0.10754672437906265,
+            0.3286218047142029,
+            0.009999999776482582
+          ]
+        },
+        "change": {
+          "arm": "source",
+          "before": "08f1725ea1853d7ee6061515cde9e40578f94df6105f7249466d57be33a23b2e",
+          "after": "08f1725ea1853d7ee6061515cde9e40578f94df6105f7249466d57be33a23b2e",
+          "seed": 7
+        },
+        "result": {
+          "seed": 7,
+          "steps": 750,
+          "final": [
+            0.34193269556172345,
+            0.18694210552319995,
+            0.029971911552589027
+          ],
+          "peak_z": 0.0383307442614679,
+          "terminal_supported_steps": 0,
+          "success": false,
+          "hold_steps": 30,
+          "held_final": [
+            0.34193269556172345,
+            0.18694210552319995,
+            0.029971911552589037
+          ],
+          "hold_max_drift_m": 1.0408340855860843e-17,
+          "remained_released_on_tray": false
+        },
+        "log_sha256": "0e23bbd8cd778858f6c110d8adb17afcfc78cd4f4e6dbdca2a0520eba18b35e5"
+      },
+      {
+        "start": {
+          "seed": 8,
+          "start": [
+            0.33633530139923096,
+            0.2231147587299347,
+            0.029999999329447746
+          ],
+          "tray": [
+            0.08131654560565948,
+            0.3602408468723297,
+            0.009999999776482582
+          ]
+        },
+        "change": {
+          "arm": "source",
+          "before": "08f1725ea1853d7ee6061515cde9e40578f94df6105f7249466d57be33a23b2e",
+          "after": "08f1725ea1853d7ee6061515cde9e40578f94df6105f7249466d57be33a23b2e",
+          "seed": 8
+        },
+        "result": {
+          "seed": 8,
+          "steps": 750,
+          "final": [
+            0.1929325667443243,
+            0.353667242456733,
+            0.029971911552589017
+          ],
+          "peak_z": 0.13962181048318995,
+          "terminal_supported_steps": 0,
+          "success": false,
+          "hold_steps": 30,
+          "held_final": [
+            0.1929325667443243,
+            0.353667242456733,
+            0.029971911552589017
+          ],
+          "hold_max_drift_m": 0.0,
+          "remained_released_on_tray": false
+        },
+        "log_sha256": "bcb408605c24eac8a9d7fcd9ad0e2187bf0cd94d28f78764aa97c4c01aa9ff80"
+      }
+    ],
+    "base": [
+      {
+        "start": {
+          "seed": 3,
+          "start": [
+            0.33689823746681213,
+            0.20221145451068878,
+            0.029999999329447746
+          ],
+          "tray": [
+            0.09349776059389114,
+            0.3551959991455078,
+            0.009999999776482582
+          ]
+        },
+        "change": {
+          "arm": "base",
+          "before": "08f1725ea1853d7ee6061515cde9e40578f94df6105f7249466d57be33a23b2e",
+          "after": "682242070aba13237d75087f5de21d2af2a15558d90f9f55204bd2a06e1a5444",
+          "seed": 3
+        },
+        "result": {
+          "seed": 3,
+          "steps": 750,
+          "final": [
+            0.3561850674170895,
+            0.3459520359863134,
+            0.019971911776106466
+          ],
+          "peak_z": 0.040025249792676486,
+          "terminal_supported_steps": 0,
+          "success": false,
+          "hold_steps": 30,
+          "held_final": [
+            0.3561850674170895,
+            0.3459520359863134,
+            0.019971911776106466
+          ],
+          "hold_max_drift_m": 0.0,
+          "remained_released_on_tray": false
+        },
+        "log_sha256": "3764ff4af2f8eeeb59eb4c293c553fce383250579329e7635ddba393f2dcd8ff"
+      },
+      {
+        "start": {
+          "seed": 4,
+          "start": [
+            0.3368023931980133,
+            0.18015830218791962,
+            0.029999999329447746
+          ],
+          "tray": [
+            0.09480290859937668,
+            0.3327486217021942,
+            0.009999999776482582
+          ]
+        },
+        "change": {
+          "arm": "base",
+          "before": "08f1725ea1853d7ee6061515cde9e40578f94df6105f7249466d57be33a23b2e",
+          "after": "682242070aba13237d75087f5de21d2af2a15558d90f9f55204bd2a06e1a5444",
+          "seed": 4
+        },
+        "result": {
+          "seed": 4,
+          "steps": 750,
+          "final": [
+            0.4138062040697895,
+            0.29035795272549936,
+            0.019971911776106487
+          ],
+          "peak_z": 0.04416570118265014,
+          "terminal_supported_steps": 0,
+          "success": false,
+          "hold_steps": 30,
+          "held_final": [
+            0.4138062040697895,
+            0.29035795272549936,
+            0.019971911776106487
+          ],
+          "hold_max_drift_m": 0.0,
+          "remained_released_on_tray": false
+        },
+        "log_sha256": "918cb74dc25ee7d89cbca9edf642bdb8a2f8c385fdaf3d33edf233c7424a0898"
+      },
+      {
+        "start": {
+          "seed": 5,
+          "start": [
+            0.35614508390426636,
+            0.21208934485912323,
+            0.029999999329447746
+          ],
+          "tray": [
+            0.11475967615842819,
+            0.37212252616882324,
+            0.009999999776482582
+          ]
+        },
+        "change": {
+          "arm": "base",
+          "before": "08f1725ea1853d7ee6061515cde9e40578f94df6105f7249466d57be33a23b2e",
+          "after": "682242070aba13237d75087f5de21d2af2a15558d90f9f55204bd2a06e1a5444",
+          "seed": 5
+        },
+        "result": {
+          "seed": 5,
+          "steps": 750,
+          "final": [
+            0.27287117816552203,
+            0.38493093038991205,
+            0.019971911776106462
+          ],
+          "peak_z": 0.09525795093366175,
+          "terminal_supported_steps": 0,
+          "success": false,
+          "hold_steps": 30,
+          "held_final": [
+            0.27287117816552203,
+            0.38493093038991205,
+            0.019971911776106462
+          ],
+          "hold_max_drift_m": 3.469446951953614e-18,
+          "remained_released_on_tray": false
+        },
+        "log_sha256": "63b9c6605cfbda0aa6b1e8a0bdeab376efe77260babb234b2146f0e825e81482"
+      },
+      {
+        "start": {
+          "seed": 6,
+          "start": [
+            0.36466699838638306,
+            0.21609769761562347,
+            0.029999999329447746
+          ],
+          "tray": [
+            0.09925173223018646,
+            0.3380810618400574,
+            0.009999999776482582
+          ]
+        },
+        "change": {
+          "arm": "base",
+          "before": "08f1725ea1853d7ee6061515cde9e40578f94df6105f7249466d57be33a23b2e",
+          "after": "682242070aba13237d75087f5de21d2af2a15558d90f9f55204bd2a06e1a5444",
+          "seed": 6
+        },
+        "result": {
+          "seed": 6,
+          "steps": 750,
+          "final": [
+            0.4723007547420854,
+            0.2267867350742554,
+            0.01997191177610645
+          ],
+          "peak_z": 0.03588117526622761,
+          "terminal_supported_steps": 0,
+          "success": false,
+          "hold_steps": 30,
+          "held_final": [
+            0.4723007547420854,
+            0.2267867350742554,
+            0.019971911776106452
+          ],
+          "hold_max_drift_m": 3.469446951953614e-18,
+          "remained_released_on_tray": false
+        },
+        "log_sha256": "1f05be7eac88ec1ff7aa56c3eae459d83c873dc79aaa86a0fb46a46b58af2df4"
+      },
+      {
+        "start": {
+          "seed": 7,
+          "start": [
+            0.3411916494369507,
+            0.18254245817661285,
+            0.029999999329447746
+          ],
+          "tray": [
+            0.10754672437906265,
+            0.3286218047142029,
+            0.009999999776482582
+          ]
+        },
+        "change": {
+          "arm": "base",
+          "before": "08f1725ea1853d7ee6061515cde9e40578f94df6105f7249466d57be33a23b2e",
+          "after": "682242070aba13237d75087f5de21d2af2a15558d90f9f55204bd2a06e1a5444",
+          "seed": 7
+        },
+        "result": {
+          "seed": 7,
+          "steps": 750,
+          "final": [
+            0.3629411257282923,
+            0.21087815649064384,
+            0.01997191177610647
+          ],
+          "peak_z": 0.040277855628034855,
+          "terminal_supported_steps": 0,
+          "success": false,
+          "hold_steps": 30,
+          "held_final": [
+            0.3629411257282923,
+            0.21087815649064384,
+            0.01997191177610647
+          ],
+          "hold_max_drift_m": 0.0,
+          "remained_released_on_tray": false
+        },
+        "log_sha256": "eb755847352c9a10fac57f2f77ad2cfadae4008dbd8263a121e73f93746d37c7"
+      },
+      {
+        "start": {
+          "seed": 8,
+          "start": [
+            0.33633530139923096,
+            0.2231147587299347,
+            0.029999999329447746
+          ],
+          "tray": [
+            0.08131654560565948,
+            0.3602408468723297,
+            0.009999999776482582
+          ]
+        },
+        "change": {
+          "arm": "base",
+          "before": "08f1725ea1853d7ee6061515cde9e40578f94df6105f7249466d57be33a23b2e",
+          "after": "682242070aba13237d75087f5de21d2af2a15558d90f9f55204bd2a06e1a5444",
+          "seed": 8
+        },
+        "result": {
+          "seed": 8,
+          "steps": 750,
+          "final": [
+            0.20936022395946277,
+            0.37293562256753165,
+            0.01997191177610646
+          ],
+          "peak_z": 0.1491944072571696,
+          "terminal_supported_steps": 0,
+          "success": false,
+          "hold_steps": 30,
+          "held_final": [
+            0.20936022395946277,
+            0.37293562256753165,
+            0.019971911776106455
+          ],
+          "hold_max_drift_m": 3.469446951953614e-18,
+          "remained_released_on_tray": false
+        },
+        "log_sha256": "85d674b80b06286fdb4ad54745256e658b69a0ac238e0c60f6879ed508abbf5d"
+      }
+    ],
+    "teacher": [
+      {
+        "start": {
+          "seed": 3,
+          "start": [
+            0.33689823746681213,
+            0.20221145451068878,
+            0.029999999329447746
+          ],
+          "tray": [
+            0.09349776059389114,
+            0.3551959991455078,
+            0.009999999776482582
+          ]
+        },
+        "change": {
+          "arm": "teacher",
+          "before": "08f1725ea1853d7ee6061515cde9e40578f94df6105f7249466d57be33a23b2e",
+          "after": "78604be3497939d938fef7b75e7d93257eecf196865aaab3edaa6d0ba23263c3",
+          "seed": 3
+        },
+        "result": {
+          "seed": 3,
+          "steps": 750,
+          "final": [
+            0.06888225813171836,
+            1.1189309191197028,
+            0.01997191177610646
+          ],
+          "peak_z": 0.18646364188880687,
+          "terminal_supported_steps": 0,
+          "success": false,
+          "hold_steps": 30,
+          "held_final": [
+            0.06888225813171836,
+            1.1189309191197028,
+            0.01997191177610647
+          ],
+          "hold_max_drift_m": 1.0408340855860843e-17,
+          "remained_released_on_tray": false
+        },
+        "log_sha256": "53b1b189696bf1ed7e76c788f40b1a382ec2ac63d0efe1d7bbed0b3c3ce54f46"
+      },
+      {
+        "start": {
+          "seed": 4,
+          "start": [
+            0.3368023931980133,
+            0.18015830218791962,
+            0.029999999329447746
+          ],
+          "tray": [
+            0.09480290859937668,
+            0.3327486217021942,
+            0.009999999776482582
+          ]
+        },
+        "change": {
+          "arm": "teacher",
+          "before": "08f1725ea1853d7ee6061515cde9e40578f94df6105f7249466d57be33a23b2e",
+          "after": "78604be3497939d938fef7b75e7d93257eecf196865aaab3edaa6d0ba23263c3",
+          "seed": 4
+        },
+        "result": {
+          "seed": 4,
+          "steps": 750,
+          "final": [
+            0.40728360730161595,
+            0.29928987851200217,
+            0.01997191177610649
+          ],
+          "peak_z": 0.03595092310031782,
+          "terminal_supported_steps": 0,
+          "success": false,
+          "hold_steps": 30,
+          "held_final": [
+            0.40728360730161595,
+            0.29928987851200217,
+            0.01997191177610649
+          ],
+          "hold_max_drift_m": 0.0,
+          "remained_released_on_tray": false
+        },
+        "log_sha256": "49def032c23048e663b6bb9cf8f498f1af81cb232ed95c80ca8d832b8c9e354a"
+      },
+      {
+        "start": {
+          "seed": 5,
+          "start": [
+            0.35614508390426636,
+            0.21208934485912323,
+            0.029999999329447746
+          ],
+          "tray": [
+            0.11475967615842819,
+            0.37212252616882324,
+            0.009999999776482582
+          ]
+        },
+        "change": {
+          "arm": "teacher",
+          "before": "08f1725ea1853d7ee6061515cde9e40578f94df6105f7249466d57be33a23b2e",
+          "after": "78604be3497939d938fef7b75e7d93257eecf196865aaab3edaa6d0ba23263c3",
+          "seed": 5
+        },
+        "result": {
+          "seed": 5,
+          "steps": 750,
+          "final": [
+            0.4015967068883701,
+            0.29366967892899437,
+            0.019971911776106487
+          ],
+          "peak_z": 0.046632635792913955,
+          "terminal_supported_steps": 0,
+          "success": false,
+          "hold_steps": 30,
+          "held_final": [
+            0.4015967068883701,
+            0.29366967892899437,
+            0.019971911776106493
+          ],
+          "hold_max_drift_m": 6.938893903907228e-18,
+          "remained_released_on_tray": false
+        },
+        "log_sha256": "3392af9a274ecf7f9a9d08b525c33f3fddd10e23429b799e8c252051d5e9e5db"
+      },
+      {
+        "start": {
+          "seed": 6,
+          "start": [
+            0.36466699838638306,
+            0.21609769761562347,
+            0.029999999329447746
+          ],
+          "tray": [
+            0.09925173223018646,
+            0.3380810618400574,
+            0.009999999776482582
+          ]
+        },
+        "change": {
+          "arm": "teacher",
+          "before": "08f1725ea1853d7ee6061515cde9e40578f94df6105f7249466d57be33a23b2e",
+          "after": "78604be3497939d938fef7b75e7d93257eecf196865aaab3edaa6d0ba23263c3",
+          "seed": 6
+        },
+        "result": {
+          "seed": 6,
+          "steps": 750,
+          "final": [
+            0.456428429469315,
+            0.22129797784337696,
+            0.019971911776096054
+          ],
+          "peak_z": 0.046899722489632666,
+          "terminal_supported_steps": 0,
+          "success": false,
+          "hold_steps": 30,
+          "held_final": [
+            0.4564284294693173,
+            0.22129797784337704,
+            0.019971911776106473
+          ],
+          "hold_max_drift_m": 1.0664766727421123e-14,
+          "remained_released_on_tray": false
+        },
+        "log_sha256": "80e137ac5a873fad444ae81d56f61a84b1613dbfbec5acd6870c6221ae69e234"
+      },
+      {
+        "start": {
+          "seed": 7,
+          "start": [
+            0.3411916494369507,
+            0.18254245817661285,
+            0.029999999329447746
+          ],
+          "tray": [
+            0.10754672437906265,
+            0.3286218047142029,
+            0.009999999776482582
+          ]
+        },
+        "change": {
+          "arm": "teacher",
+          "before": "08f1725ea1853d7ee6061515cde9e40578f94df6105f7249466d57be33a23b2e",
+          "after": "78604be3497939d938fef7b75e7d93257eecf196865aaab3edaa6d0ba23263c3",
+          "seed": 7
+        },
+        "result": {
+          "seed": 7,
+          "steps": 750,
+          "final": [
+            0.35137321427615925,
+            0.16261625094491944,
+            0.029971911552589024
+          ],
+          "peak_z": 0.04086505957869446,
+          "terminal_supported_steps": 0,
+          "success": false,
+          "hold_steps": 30,
+          "held_final": [
+            0.35137321427615925,
+            0.16261625094491944,
+            0.029971911552589027
+          ],
+          "hold_max_drift_m": 3.469446951953614e-18,
+          "remained_released_on_tray": false
+        },
+        "log_sha256": "9d5c4cab369c3760a1ab04ffde979eba2bd9636cab0a2caecd44fbadec3c7f06"
+      },
+      {
+        "start": {
+          "seed": 8,
+          "start": [
+            0.33633530139923096,
+            0.2231147587299347,
+            0.029999999329447746
+          ],
+          "tray": [
+            0.08131654560565948,
+            0.3602408468723297,
+            0.009999999776482582
+          ]
+        },
+        "change": {
+          "arm": "teacher",
+          "before": "08f1725ea1853d7ee6061515cde9e40578f94df6105f7249466d57be33a23b2e",
+          "after": "78604be3497939d938fef7b75e7d93257eecf196865aaab3edaa6d0ba23263c3",
+          "seed": 8
+        },
+        "result": {
+          "seed": 8,
+          "steps": 750,
+          "final": [
+            0.38460267761278627,
+            0.29358058267543313,
+            0.019971911776106483
+          ],
+          "peak_z": 0.03758284890064703,
+          "terminal_supported_steps": 0,
+          "success": false,
+          "hold_steps": 30,
+          "held_final": [
+            0.38460267761278627,
+            0.29358058267543313,
+            0.019971911776106483
+          ],
+          "hold_max_drift_m": 0.0,
+          "remained_released_on_tray": false
+        },
+        "log_sha256": "f63f6e746257f5df9b98a05e3aa78936ea6d0ab465ef1bb31bc5b6f90d893f49"
+      }
+    ],
+    "astra": [
+      {
+        "start": {
+          "seed": 3,
+          "start": [
+            0.33689823746681213,
+            0.20221145451068878,
+            0.029999999329447746
+          ],
+          "tray": [
+            0.09349776059389114,
+            0.3551959991455078,
+            0.009999999776482582
+          ]
+        },
+        "change": {
+          "arm": "astra",
+          "before": "08f1725ea1853d7ee6061515cde9e40578f94df6105f7249466d57be33a23b2e",
+          "after": "397181ebbf614b6a202b053238d3b5033363026a339188d2bf1f936dec49d7ae",
+          "seed": 3
+        },
+        "result": {
+          "seed": 3,
+          "steps": 750,
+          "final": [
+            0.18203352647365495,
+            0.23682096626687796,
+            0.07022472454714415
+          ],
+          "peak_z": 0.15870044023028218,
+          "terminal_supported_steps": 0,
+          "success": false,
+          "hold_steps": 30,
+          "held_final": [
+            0.18307286851997592,
+            0.2382385708220185,
+            0.07592604753773982
+          ],
+          "hold_max_drift_m": 0.006133615275157556,
+          "remained_released_on_tray": false
+        },
+        "log_sha256": "361143165f2c74e56e1889e2a8a00dd23bbc92640ba403498051e77492ebc2ee"
+      },
+      {
+        "start": {
+          "seed": 4,
+          "start": [
+            0.3368023931980133,
+            0.18015830218791962,
+            0.029999999329447746
+          ],
+          "tray": [
+            0.09480290859937668,
+            0.3327486217021942,
+            0.009999999776482582
+          ]
+        },
+        "change": {
+          "arm": "astra",
+          "before": "08f1725ea1853d7ee6061515cde9e40578f94df6105f7249466d57be33a23b2e",
+          "after": "397181ebbf614b6a202b053238d3b5033363026a339188d2bf1f936dec49d7ae",
+          "seed": 4
+        },
+        "result": {
+          "seed": 4,
+          "steps": 750,
+          "final": [
+            0.40397826204823917,
+            0.28181044720818993,
+            0.02997191155258906
+          ],
+          "peak_z": 0.04174565036889001,
+          "terminal_supported_steps": 0,
+          "success": false,
+          "hold_steps": 30,
+          "held_final": [
+            0.40397826204823917,
+            0.28181044720818993,
+            0.029971911552589065
+          ],
+          "hold_max_drift_m": 3.469446951953614e-18,
+          "remained_released_on_tray": false
+        },
+        "log_sha256": "8da138263626d51e9754586b50bfe32eedd18918adc793751381f5ad90b155d6"
+      },
+      {
+        "start": {
+          "seed": 5,
+          "start": [
+            0.35614508390426636,
+            0.21208934485912323,
+            0.029999999329447746
+          ],
+          "tray": [
+            0.11475967615842819,
+            0.37212252616882324,
+            0.009999999776482582
+          ]
+        },
+        "change": {
+          "arm": "astra",
+          "before": "08f1725ea1853d7ee6061515cde9e40578f94df6105f7249466d57be33a23b2e",
+          "after": "397181ebbf614b6a202b053238d3b5033363026a339188d2bf1f936dec49d7ae",
+          "seed": 5
+        },
+        "result": {
+          "seed": 5,
+          "steps": 750,
+          "final": [
+            0.24924936428017264,
+            0.3403591214803802,
+            0.01997191177610648
+          ],
+          "peak_z": 0.12164464606000597,
+          "terminal_supported_steps": 0,
+          "success": false,
+          "hold_steps": 30,
+          "held_final": [
+            0.24924936428017264,
+            0.3403591214803802,
+            0.01997191177610648
+          ],
+          "hold_max_drift_m": 3.469446951953614e-18,
+          "remained_released_on_tray": false
+        },
+        "log_sha256": "afd4fd0d75309523f827853792fd8310bc38c65e975287e05daeac3f68777a2c"
+      },
+      {
+        "start": {
+          "seed": 6,
+          "start": [
+            0.36466699838638306,
+            0.21609769761562347,
+            0.029999999329447746
+          ],
+          "tray": [
+            0.09925173223018646,
+            0.3380810618400574,
+            0.009999999776482582
+          ]
+        },
+        "change": {
+          "arm": "astra",
+          "before": "08f1725ea1853d7ee6061515cde9e40578f94df6105f7249466d57be33a23b2e",
+          "after": "397181ebbf614b6a202b053238d3b5033363026a339188d2bf1f936dec49d7ae",
+          "seed": 6
+        },
+        "result": {
+          "seed": 6,
+          "steps": 750,
+          "final": [
+            0.1701070750259046,
+            0.32289440461826113,
+            0.03999640621454593
+          ],
+          "peak_z": 0.18382134462858785,
+          "terminal_supported_steps": 0,
+          "success": false,
+          "hold_steps": 30,
+          "held_final": [
+            0.1701069591575084,
+            0.32289429750527293,
+            0.039996301380238644
+          ],
+          "hold_max_drift_m": 2.1027870854784257e-07,
+          "remained_released_on_tray": false
+        },
+        "log_sha256": "930e7915f942d0bf1abf86bc7853bd64b2f35a3111732b295c866fd34d9d8f66"
+      },
+      {
+        "start": {
+          "seed": 7,
+          "start": [
+            0.3411916494369507,
+            0.18254245817661285,
+            0.029999999329447746
+          ],
+          "tray": [
+            0.10754672437906265,
+            0.3286218047142029,
+            0.009999999776482582
+          ]
+        },
+        "change": {
+          "arm": "astra",
+          "before": "08f1725ea1853d7ee6061515cde9e40578f94df6105f7249466d57be33a23b2e",
+          "after": "397181ebbf614b6a202b053238d3b5033363026a339188d2bf1f936dec49d7ae",
+          "seed": 7
+        },
+        "result": {
+          "seed": 7,
+          "steps": 750,
+          "final": [
+            0.30041825709494097,
+            0.23710909554429355,
+            0.01997191177610646
+          ],
+          "peak_z": 0.03826511505528447,
+          "terminal_supported_steps": 0,
+          "success": false,
+          "hold_steps": 30,
+          "held_final": [
+            0.30041825709494097,
+            0.23710909554429355,
+            0.019971911776106455
+          ],
+          "hold_max_drift_m": 3.469446951953614e-18,
+          "remained_released_on_tray": false
+        },
+        "log_sha256": "d517b590abc3bf80ca5b45980768080e66012f24c33b7ddb983e9e1ad3aee0d6"
+      },
+      {
+        "start": {
+          "seed": 8,
+          "start": [
+            0.33633530139923096,
+            0.2231147587299347,
+            0.029999999329447746
+          ],
+          "tray": [
+            0.08131654560565948,
+            0.3602408468723297,
+            0.009999999776482582
+          ]
+        },
+        "change": {
+          "arm": "astra",
+          "before": "08f1725ea1853d7ee6061515cde9e40578f94df6105f7249466d57be33a23b2e",
+          "after": "397181ebbf614b6a202b053238d3b5033363026a339188d2bf1f936dec49d7ae",
+          "seed": 8
+        },
+        "result": {
+          "seed": 8,
+          "steps": 750,
+          "final": [
+            0.1834614598444521,
+            0.5144496199138846,
+            0.019971911776106466
+          ],
+          "peak_z": 0.1535956102671442,
+          "terminal_supported_steps": 0,
+          "success": false,
+          "hold_steps": 30,
+          "held_final": [
+            0.1834614598444521,
+            0.5144496199138846,
+            0.01997191177610647
+          ],
+          "hold_max_drift_m": 3.469446951953614e-18,
+          "remained_released_on_tray": false
+        },
+        "log_sha256": "d05a0459d8954350223e0cc4fcd9321702925cce440e1f4f18a9bea3befcbda4"
+      }
+    ]
+  },
+  "summary": {
+    "source": {
+      "success": 0,
+      "remained_released_on_tray": 0
+    },
+    "base": {
+      "success": 0,
+      "remained_released_on_tray": 0
+    },
+    "teacher": {
+      "success": 0,
+      "remained_released_on_tray": 0
+    },
+    "astra": {
+      "success": 0,
+      "remained_released_on_tray": 0
+    }
+  },
+  "model": [
+    "0fec00a5cd34de817136092436228fb4542a7c207b790ec97ccc99d5fb906361",
+    1197789224
+  ],
+  "scripts": {
+    "so101_rollout": "1407bbfa494c98415a88dc34be91c6a99127abb32f8898a611bba288eb38403d",
+    "so101_panel": "2b8fd61dbe57096356c3602d2f2185037d9e4aabadea2cdbfe956fe2e44e7244",
+    "so101_edit": "c3e7d834f98984fcceac339cc001463e6fe6f30d9aa04b7b7d752ad0709836b6",
+    "so101_report": "e78035db20dcf60e42e274ad1890fd49c4f08d271ce861c7565dc679d3db3e68",
+    "gs1_transfer": "ea153492bee5f720c53210e98f248f128c79933fc42559f53c85fce3cc644e6d"
+  }
+}
