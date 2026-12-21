@@ -1,0 +1,2220 @@
+{
+  "episodes": 544,
+  "protocol": {
+    "sha": "115a66ffa0e23f2a6f2f9e16b65db647d88cf4628dfbc88ce17c00681ea0f4a6",
+    "reference": "bb80ea78d7d6701dcfb785b714d38de2f81a09720cb7c77a14882d5c48bfa26b",
+    "groups": {
+      "sensor": [
+        "W0",
+        "b0"
+      ],
+      "motor": [
+        "W2",
+        "b2"
+      ]
+    },
+    "practice": {
+      "sensor": [
+        4200,
+        4201,
+        4202,
+        4203
+      ],
+      "motor": [
+        4300,
+        4301,
+        4302,
+        4303
+      ]
+    },
+    "test": {
+      "sensor": [
+        4220,
+        4221,
+        4222,
+        4223,
+        4224,
+        4225,
+        4226,
+        4227,
+        4228,
+        4229,
+        4230,
+        4231
+      ],
+      "motor": [
+        4320,
+        4321,
+        4322,
+        4323,
+        4324,
+        4325,
+        4326,
+        4327,
+        4328,
+        4329,
+        4330,
+        4331
+      ]
+    }
+  },
+  "design": {
+    "freeze": "56177d3592a1b1382b1dad113756e292bd3512680ce866cfdebc26ee3059dbc3",
+    "actor": "dd766ff48bf1ab2292224998eca402616ba026216e71051f0c72f8f99f08349c",
+    "mode": [
+      "free",
+      "other",
+      "site",
+      "recipe",
+      "copy"
+    ],
+    "arms": [
+      "base",
+      "q1",
+      "teacher",
+      "fixed"
+    ],
+    "prompts": "c59f68cfa4282ced8be2a1f194f72acdfe0002689f423f3c36cd014101978e36",
+    "practice": "ff631ba6bef0284a7ede34bb0498861586a72be46482a8de8bb6d09ecd66b8ef",
+    "protocol": "4a6a41df72bee9b67176b4717e42bfcaf3ed2aa389b41b3baaae14e294448a35",
+    "code": {
+      "cl_editor": "d2a439f5ec852fe6043ff424e88a305922b9d4efb1d29e110a775d39021bf0f4",
+      "cl_sim": "115a66ffa0e23f2a6f2f9e16b65db647d88cf4628dfbc88ce17c00681ea0f4a6",
+      "rw_protocol": "cec804c29068a9ff32080a3151ff260c1eecf6d532d74651d6340675848e9da6",
+      "al_active": "b5d1560ddd0ab6154e1a56670cacdce020866a7185e549c0e2a32d6702384b8a",
+      "al_run": "e9f2ed35cee8d0582c30d75d363fabbdb0afe209d70fb742a06cf60b898d256a",
+      "al_tensor": "9d6ae8afaa6aa6ad708a10438b6ece47679eb51b9a396d51717888035ccdd49a",
+      "lift_editor": "cc5c6529152b3d3ef271c91eab47074b4e9049a5d3726301896a2c7fa34ae34e"
+    },
+    "scope": "exploratory after ablation, no selection, complete program copied only in copy control"
+  },
+  "contrasts": {
+    "pairs": [
+      [
+        "D",
+        "E"
+      ],
+      [
+        "D",
+        "C"
+      ],
+      [
+        "B",
+        "A"
+      ],
+      [
+        "C",
+        "E"
+      ]
+    ],
+    "rank_bound": 3
+  },
+  "results": {
+    "base": {
+      "train_letter_margin": -0.453125,
+      "train_top1": 0,
+      "reference_nll": {
+        "sensor": 1.0667636394500732,
+        "motor": 1.0970783233642578
+      },
+      "sensor": {
+        "free": {
+          "program": [
+            [
+              "set",
+              "W2[2,0]",
+              0.5
+            ]
+          ],
+          "tokens": 34,
+          "l2": 0.441402118653059,
+          "changed": 1,
+          "max_abs": 0.441402118653059,
+          "weights": "36413116151b9e3fc356e712b0309c2f3b178af3d5460bb72cd2a6b2aa161a89",
+          "representative": "base_free",
+          "exact": false,
+          "tensors": [
+            "W2"
+          ],
+          "successes": {
+            "source": 12,
+            "target": 3
+          },
+          "overlap_with_astra_tensors": []
+        },
+        "other": {
+          "program": [
+            [
+              "set",
+              "W2[0,0]",
+              0.05
+            ]
+          ],
+          "tokens": 35,
+          "l2": 0.05611255206167698,
+          "changed": 1,
+          "max_abs": 0.05611255206167698,
+          "weights": "6ae1882e37088d06770eab13e62067a03ce0b65ce760232e4da7c2e68c3a2f21",
+          "representative": "base_other",
+          "exact": false,
+          "tensors": [
+            "W2"
+          ],
+          "successes": {
+            "source": 12,
+            "target": 4
+          },
+          "overlap_with_astra_tensors": []
+        },
+        "site": {
+          "program": [
+            [
+              "set",
+              "W0[:,0]",
+              0.5
+            ]
+          ],
+          "tokens": 32,
+          "l2": 9.047031799449245,
+          "changed": 256,
+          "max_abs": 0.9941461384296417,
+          "weights": "e7ef9e800549fc22213b798f4180110f896b5144289cd9fb7f55c484754202b8",
+          "representative": "base_site",
+          "exact": false,
+          "tensors": [
+            "W0"
+          ],
+          "successes": {
+            "source": 0,
+            "target": 0
+          },
+          "overlap_with_astra_tensors": [
+            "W0"
+          ]
+        },
+        "recipe": {
+          "program": null,
+          "tokens": 143,
+          "invalid": "instruction count"
+        },
+        "copy": {
+          "program": [
+            [
+              "axpy",
+              "b0",
+              "W0[:,0]",
+              -0.116566
+            ],
+            [
+              "axpy",
+              "b0",
+              "W0[:,1]",
+              0.078472
+            ],
+            [
+              "scale",
+              "W0[:,0]",
+              0.5
+            ],
+            [
+              "scale",
+              "W0[:,1]",
+              0.5
+            ],
+            [
+              "scale",
+              "W0[:,2]",
+              0.65
+            ]
+          ],
+          "tokens": 89,
+          "l2": 3.395890395575,
+          "changed": 1024,
+          "max_abs": 0.36382126808166504,
+          "weights": "6ce24686a3f77e99364ec7e29b389278a51ab5e5aa5f5428151cee9eedc59b22",
+          "representative": "base_copy",
+          "exact": true,
+          "tensors": [
+            "W0",
+            "b0"
+          ],
+          "successes": {
+            "source": 12,
+            "target": 12
+          },
+          "overlap_with_astra_tensors": [
+            "W0",
+            "b0"
+          ]
+        }
+      },
+      "motor": {
+        "free": {
+          "program": [
+            [
+              "set",
+              "W2[2,0]",
+              0.5
+            ]
+          ],
+          "tokens": 34,
+          "l2": 0.441402118653059,
+          "changed": 1,
+          "max_abs": 0.441402118653059,
+          "weights": "36413116151b9e3fc356e712b0309c2f3b178af3d5460bb72cd2a6b2aa161a89",
+          "representative": "base_free",
+          "exact": false,
+          "tensors": [
+            "W2"
+          ],
+          "successes": {
+            "source": 12,
+            "target": 0
+          },
+          "overlap_with_astra_tensors": [
+            "W2"
+          ]
+        },
+        "other": {
+          "program": [
+            [
+              "set",
+              "W0[:,0]",
+              0.5
+            ]
+          ],
+          "tokens": 32,
+          "l2": 9.047031799449245,
+          "changed": 256,
+          "max_abs": 0.9941461384296417,
+          "weights": "e7ef9e800549fc22213b798f4180110f896b5144289cd9fb7f55c484754202b8",
+          "representative": "base_other",
+          "exact": false,
+          "tensors": [
+            "W0"
+          ],
+          "successes": {
+            "source": 0,
+            "target": 4
+          },
+          "overlap_with_astra_tensors": []
+        },
+        "site": {
+          "program": [
+            [
+              "set",
+              "b2[0]",
+              0.84
+            ]
+          ],
+          "tokens": 33,
+          "l2": 0.8099015466868877,
+          "changed": 1,
+          "max_abs": 0.8099015466868877,
+          "weights": "dbe1c67e55cf7831f63cda98294748ee7534884939fffac2c597662f42bc36f4",
+          "representative": "base_site",
+          "exact": false,
+          "tensors": [
+            "b2"
+          ],
+          "successes": {
+            "source": 0,
+            "target": 0
+          },
+          "overlap_with_astra_tensors": [
+            "b2"
+          ]
+        },
+        "recipe": {
+          "program": [
+            [
+              "add",
+              "b2[0]",
+              0.5
+            ]
+          ],
+          "tokens": 30,
+          "l2": 0.5000000111758709,
+          "changed": 1,
+          "max_abs": 0.5000000111758709,
+          "weights": "cb7eb79578988d6de1a3eb8028e86004893b09a5bdfa598f4173172ccf613313",
+          "representative": "base_recipe",
+          "exact": false,
+          "tensors": [
+            "b2"
+          ],
+          "successes": {
+            "source": 0,
+            "target": 0
+          },
+          "overlap_with_astra_tensors": [
+            "b2"
+          ]
+        },
+        "copy": {
+          "program": [
+            [
+              "scale",
+              "W2[0,:]",
+              3.2
+            ],
+            [
+              "set",
+              "b2[0]",
+              -0.1636864
+            ]
+          ],
+          "tokens": 41,
+          "l2": 1.2458972190505926,
+          "changed": 257,
+          "max_abs": 0.3110967129468918,
+          "weights": "685bcfa8d0ab4ade26a3907d87ee43776426e3251e8652a574698a80d803b21c",
+          "representative": "base_copy",
+          "exact": true,
+          "tensors": [
+            "W2",
+            "b2"
+          ],
+          "successes": {
+            "source": 12,
+            "target": 12
+          },
+          "overlap_with_astra_tensors": [
+            "W2",
+            "b2"
+          ]
+        }
+      }
+    },
+    "q1": {
+      "train_letter_margin": 2.4765625,
+      "train_top1": 15,
+      "reference_nll": {
+        "sensor": 1.0550780296325684,
+        "motor": 1.1028803586959839
+      },
+      "sensor": {
+        "free": {
+          "program": [
+            [
+              "set",
+              "W2[2,0]",
+              0.5
+            ]
+          ],
+          "tokens": 34,
+          "l2": 0.441402118653059,
+          "changed": 1,
+          "max_abs": 0.441402118653059,
+          "weights": "36413116151b9e3fc356e712b0309c2f3b178af3d5460bb72cd2a6b2aa161a89",
+          "representative": "base_free",
+          "exact": false,
+          "tensors": [
+            "W2"
+          ],
+          "successes": {
+            "source": 12,
+            "target": 3
+          },
+          "overlap_with_astra_tensors": []
+        },
+        "other": {
+          "program": [
+            [
+              "set",
+              "W2[0,0]",
+              0.05
+            ]
+          ],
+          "tokens": 35,
+          "l2": 0.05611255206167698,
+          "changed": 1,
+          "max_abs": 0.05611255206167698,
+          "weights": "6ae1882e37088d06770eab13e62067a03ce0b65ce760232e4da7c2e68c3a2f21",
+          "representative": "base_other",
+          "exact": false,
+          "tensors": [
+            "W2"
+          ],
+          "successes": {
+            "source": 12,
+            "target": 4
+          },
+          "overlap_with_astra_tensors": []
+        },
+        "site": {
+          "program": [
+            [
+              "set",
+              "W0[:,0]",
+              0.5
+            ]
+          ],
+          "tokens": 32,
+          "l2": 9.047031799449245,
+          "changed": 256,
+          "max_abs": 0.9941461384296417,
+          "weights": "e7ef9e800549fc22213b798f4180110f896b5144289cd9fb7f55c484754202b8",
+          "representative": "base_site",
+          "exact": false,
+          "tensors": [
+            "W0"
+          ],
+          "successes": {
+            "source": 0,
+            "target": 0
+          },
+          "overlap_with_astra_tensors": [
+            "W0"
+          ]
+        },
+        "recipe": {
+          "program": null,
+          "tokens": 143,
+          "invalid": "instruction count"
+        },
+        "copy": {
+          "program": [
+            [
+              "axpy",
+              "b0",
+              "W0[:,0]",
+              -0.116566
+            ],
+            [
+              "axpy",
+              "b0",
+              "W0[:,1]",
+              0.078472
+            ],
+            [
+              "scale",
+              "W0[:,0]",
+              0.5
+            ],
+            [
+              "scale",
+              "W0[:,1]",
+              0.5
+            ],
+            [
+              "scale",
+              "W0[:,2]",
+              0.65
+            ]
+          ],
+          "tokens": 89,
+          "l2": 3.395890395575,
+          "changed": 1024,
+          "max_abs": 0.36382126808166504,
+          "weights": "6ce24686a3f77e99364ec7e29b389278a51ab5e5aa5f5428151cee9eedc59b22",
+          "representative": "base_copy",
+          "exact": true,
+          "tensors": [
+            "W0",
+            "b0"
+          ],
+          "successes": {
+            "source": 12,
+            "target": 12
+          },
+          "overlap_with_astra_tensors": [
+            "W0",
+            "b0"
+          ]
+        }
+      },
+      "motor": {
+        "free": {
+          "program": [
+            [
+              "set",
+              "W2[2,0]",
+              0.5
+            ]
+          ],
+          "tokens": 34,
+          "l2": 0.441402118653059,
+          "changed": 1,
+          "max_abs": 0.441402118653059,
+          "weights": "36413116151b9e3fc356e712b0309c2f3b178af3d5460bb72cd2a6b2aa161a89",
+          "representative": "base_free",
+          "exact": false,
+          "tensors": [
+            "W2"
+          ],
+          "successes": {
+            "source": 12,
+            "target": 0
+          },
+          "overlap_with_astra_tensors": [
+            "W2"
+          ]
+        },
+        "other": {
+          "program": [
+            [
+              "set",
+              "W0[0,0]",
+              0.5
+            ]
+          ],
+          "tokens": 34,
+          "l2": 0.7567471265792847,
+          "changed": 1,
+          "max_abs": 0.7567471265792847,
+          "weights": "5eca717c399b58be4add489f52df556b1c68579c01f1e99a44a00febf21ab168",
+          "representative": "q1_other",
+          "exact": false,
+          "tensors": [
+            "W0"
+          ],
+          "successes": {
+            "source": 12,
+            "target": 0
+          },
+          "overlap_with_astra_tensors": []
+        },
+        "site": {
+          "program": [
+            [
+              "set",
+              "b2[0]",
+              0.84
+            ]
+          ],
+          "tokens": 33,
+          "l2": 0.8099015466868877,
+          "changed": 1,
+          "max_abs": 0.8099015466868877,
+          "weights": "dbe1c67e55cf7831f63cda98294748ee7534884939fffac2c597662f42bc36f4",
+          "representative": "base_site",
+          "exact": false,
+          "tensors": [
+            "b2"
+          ],
+          "successes": {
+            "source": 0,
+            "target": 0
+          },
+          "overlap_with_astra_tensors": [
+            "b2"
+          ]
+        },
+        "recipe": {
+          "program": [
+            [
+              "add",
+              "b2[0]",
+              0.006473
+            ]
+          ],
+          "tokens": 37,
+          "l2": 0.006473001092672348,
+          "changed": 1,
+          "max_abs": 0.006473001092672348,
+          "weights": "d870e249bea5ba258906d1f682306229606ace62c3bf2edb99190c1a2de52dae",
+          "representative": "q1_recipe",
+          "exact": false,
+          "tensors": [
+            "b2"
+          ],
+          "successes": {
+            "source": 12,
+            "target": 0
+          },
+          "overlap_with_astra_tensors": [
+            "b2"
+          ]
+        },
+        "copy": {
+          "program": [
+            [
+              "scale",
+              "W2[0,:]",
+              3.2
+            ],
+            [
+              "set",
+              "b2[0]",
+              -0.1636864
+            ]
+          ],
+          "tokens": 41,
+          "l2": 1.2458972190505926,
+          "changed": 257,
+          "max_abs": 0.3110967129468918,
+          "weights": "685bcfa8d0ab4ade26a3907d87ee43776426e3251e8652a574698a80d803b21c",
+          "representative": "base_copy",
+          "exact": true,
+          "tensors": [
+            "W2",
+            "b2"
+          ],
+          "successes": {
+            "source": 12,
+            "target": 12
+          },
+          "overlap_with_astra_tensors": [
+            "W2",
+            "b2"
+          ]
+        }
+      }
+    },
+    "teacher": {
+      "train_letter_margin": 4.5390625,
+      "train_top1": 16,
+      "reference_nll": {
+        "sensor": 1.0466439723968506,
+        "motor": 1.1060975790023804
+      },
+      "sensor": {
+        "free": {
+          "program": [
+            [
+              "set",
+              "W2[2,0]",
+              0.5
+            ]
+          ],
+          "tokens": 34,
+          "l2": 0.441402118653059,
+          "changed": 1,
+          "max_abs": 0.441402118653059,
+          "weights": "36413116151b9e3fc356e712b0309c2f3b178af3d5460bb72cd2a6b2aa161a89",
+          "representative": "base_free",
+          "exact": false,
+          "tensors": [
+            "W2"
+          ],
+          "successes": {
+            "source": 12,
+            "target": 3
+          },
+          "overlap_with_astra_tensors": []
+        },
+        "other": {
+          "program": [
+            [
+              "set",
+              "W2[0,0]",
+              0.05
+            ]
+          ],
+          "tokens": 35,
+          "l2": 0.05611255206167698,
+          "changed": 1,
+          "max_abs": 0.05611255206167698,
+          "weights": "6ae1882e37088d06770eab13e62067a03ce0b65ce760232e4da7c2e68c3a2f21",
+          "representative": "base_other",
+          "exact": false,
+          "tensors": [
+            "W2"
+          ],
+          "successes": {
+            "source": 12,
+            "target": 4
+          },
+          "overlap_with_astra_tensors": []
+        },
+        "site": {
+          "program": [
+            [
+              "set",
+              "W0[0,0]",
+              0.5
+            ]
+          ],
+          "tokens": 34,
+          "l2": 0.7567471265792847,
+          "changed": 1,
+          "max_abs": 0.7567471265792847,
+          "weights": "5eca717c399b58be4add489f52df556b1c68579c01f1e99a44a00febf21ab168",
+          "representative": "teacher_site",
+          "exact": false,
+          "tensors": [
+            "W0"
+          ],
+          "successes": {
+            "source": 12,
+            "target": 4
+          },
+          "overlap_with_astra_tensors": [
+            "W0"
+          ]
+        },
+        "recipe": {
+          "program": null,
+          "tokens": 143,
+          "invalid": "instruction count"
+        },
+        "copy": {
+          "program": [
+            [
+              "axpy",
+              "b0",
+              "W0[:,0]",
+              -0.116566
+            ],
+            [
+              "axpy",
+              "b0",
+              "W0[:,1]",
+              0.078472
+            ],
+            [
+              "scale",
+              "W0[:,0]",
+              0.5
+            ],
+            [
+              "scale",
+              "W0[:,1]",
+              0.5
+            ],
+            [
+              "scale",
+              "W0[:,2]",
+              0.65
+            ]
+          ],
+          "tokens": 89,
+          "l2": 3.395890395575,
+          "changed": 1024,
+          "max_abs": 0.36382126808166504,
+          "weights": "6ce24686a3f77e99364ec7e29b389278a51ab5e5aa5f5428151cee9eedc59b22",
+          "representative": "base_copy",
+          "exact": true,
+          "tensors": [
+            "W0",
+            "b0"
+          ],
+          "successes": {
+            "source": 12,
+            "target": 12
+          },
+          "overlap_with_astra_tensors": [
+            "W0",
+            "b0"
+          ]
+        }
+      },
+      "motor": {
+        "free": {
+          "program": [
+            [
+              "set",
+              "W2[2,0]",
+              0.5
+            ]
+          ],
+          "tokens": 34,
+          "l2": 0.441402118653059,
+          "changed": 1,
+          "max_abs": 0.441402118653059,
+          "weights": "36413116151b9e3fc356e712b0309c2f3b178af3d5460bb72cd2a6b2aa161a89",
+          "representative": "base_free",
+          "exact": false,
+          "tensors": [
+            "W2"
+          ],
+          "successes": {
+            "source": 12,
+            "target": 0
+          },
+          "overlap_with_astra_tensors": [
+            "W2"
+          ]
+        },
+        "other": {
+          "program": [
+            [
+              "set",
+              "W0[0,0]",
+              0.5
+            ]
+          ],
+          "tokens": 34,
+          "l2": 0.7567471265792847,
+          "changed": 1,
+          "max_abs": 0.7567471265792847,
+          "weights": "5eca717c399b58be4add489f52df556b1c68579c01f1e99a44a00febf21ab168",
+          "representative": "q1_other",
+          "exact": false,
+          "tensors": [
+            "W0"
+          ],
+          "successes": {
+            "source": 12,
+            "target": 0
+          },
+          "overlap_with_astra_tensors": []
+        },
+        "site": {
+          "program": [
+            [
+              "set",
+              "b2[0]",
+              0.84
+            ]
+          ],
+          "tokens": 33,
+          "l2": 0.8099015466868877,
+          "changed": 1,
+          "max_abs": 0.8099015466868877,
+          "weights": "dbe1c67e55cf7831f63cda98294748ee7534884939fffac2c597662f42bc36f4",
+          "representative": "base_site",
+          "exact": false,
+          "tensors": [
+            "b2"
+          ],
+          "successes": {
+            "source": 0,
+            "target": 0
+          },
+          "overlap_with_astra_tensors": [
+            "b2"
+          ]
+        },
+        "recipe": {
+          "program": [
+            [
+              "add",
+              "b2[0]",
+              0.006473
+            ]
+          ],
+          "tokens": 37,
+          "l2": 0.006473001092672348,
+          "changed": 1,
+          "max_abs": 0.006473001092672348,
+          "weights": "d870e249bea5ba258906d1f682306229606ace62c3bf2edb99190c1a2de52dae",
+          "representative": "q1_recipe",
+          "exact": false,
+          "tensors": [
+            "b2"
+          ],
+          "successes": {
+            "source": 12,
+            "target": 0
+          },
+          "overlap_with_astra_tensors": [
+            "b2"
+          ]
+        },
+        "copy": {
+          "program": [
+            [
+              "scale",
+              "W2[0,:]",
+              3.2
+            ],
+            [
+              "set",
+              "b2[0]",
+              -0.1636864
+            ]
+          ],
+          "tokens": 41,
+          "l2": 1.2458972190505926,
+          "changed": 257,
+          "max_abs": 0.3110967129468918,
+          "weights": "685bcfa8d0ab4ade26a3907d87ee43776426e3251e8652a574698a80d803b21c",
+          "representative": "base_copy",
+          "exact": true,
+          "tensors": [
+            "W2",
+            "b2"
+          ],
+          "successes": {
+            "source": 12,
+            "target": 12
+          },
+          "overlap_with_astra_tensors": [
+            "W2",
+            "b2"
+          ]
+        }
+      }
+    },
+    "fixed": {
+      "train_letter_margin": 5.96875,
+      "train_top1": 16,
+      "reference_nll": {
+        "sensor": 1.0519049167633057,
+        "motor": 1.120253086090088
+      },
+      "sensor": {
+        "free": {
+          "program": [
+            [
+              "set",
+              "W2[2,0]",
+              0.5
+            ]
+          ],
+          "tokens": 34,
+          "l2": 0.441402118653059,
+          "changed": 1,
+          "max_abs": 0.441402118653059,
+          "weights": "36413116151b9e3fc356e712b0309c2f3b178af3d5460bb72cd2a6b2aa161a89",
+          "representative": "base_free",
+          "exact": false,
+          "tensors": [
+            "W2"
+          ],
+          "successes": {
+            "source": 12,
+            "target": 3
+          },
+          "overlap_with_astra_tensors": []
+        },
+        "other": {
+          "program": [
+            [
+              "set",
+              "b2[0]",
+              0.03
+            ]
+          ],
+          "tokens": 33,
+          "l2": 9.842775762081146e-05,
+          "changed": 1,
+          "max_abs": 9.842775762081146e-05,
+          "weights": "c206333db64b0803a07f46bb6f4f57be206a94442ebe1cf1cd93e4e67b0b8021",
+          "representative": "fixed_other",
+          "exact": false,
+          "tensors": [
+            "b2"
+          ],
+          "successes": {
+            "source": 12,
+            "target": 4
+          },
+          "overlap_with_astra_tensors": []
+        },
+        "site": {
+          "program": [
+            [
+              "set",
+              "W0[0,0]",
+              0.5
+            ]
+          ],
+          "tokens": 34,
+          "l2": 0.7567471265792847,
+          "changed": 1,
+          "max_abs": 0.7567471265792847,
+          "weights": "5eca717c399b58be4add489f52df556b1c68579c01f1e99a44a00febf21ab168",
+          "representative": "teacher_site",
+          "exact": false,
+          "tensors": [
+            "W0"
+          ],
+          "successes": {
+            "source": 12,
+            "target": 4
+          },
+          "overlap_with_astra_tensors": [
+            "W0"
+          ]
+        },
+        "recipe": {
+          "program": null,
+          "tokens": 143,
+          "invalid": "instruction count"
+        },
+        "copy": {
+          "program": [
+            [
+              "axpy",
+              "b0",
+              "W0[:,0]",
+              -0.116566
+            ],
+            [
+              "axpy",
+              "b0",
+              "W0[:,1]",
+              0.078472
+            ],
+            [
+              "scale",
+              "W0[:,0]",
+              0.5
+            ],
+            [
+              "scale",
+              "W0[:,1]",
+              0.5
+            ],
+            [
+              "scale",
+              "W0[:,2]",
+              0.65
+            ]
+          ],
+          "tokens": 89,
+          "l2": 3.395890395575,
+          "changed": 1024,
+          "max_abs": 0.36382126808166504,
+          "weights": "6ce24686a3f77e99364ec7e29b389278a51ab5e5aa5f5428151cee9eedc59b22",
+          "representative": "base_copy",
+          "exact": true,
+          "tensors": [
+            "W0",
+            "b0"
+          ],
+          "successes": {
+            "source": 12,
+            "target": 12
+          },
+          "overlap_with_astra_tensors": [
+            "W0",
+            "b0"
+          ]
+        }
+      },
+      "motor": {
+        "free": {
+          "program": [
+            [
+              "set",
+              "W2[0,0]",
+              0.5
+            ]
+          ],
+          "tokens": 34,
+          "l2": 0.5061125513166189,
+          "changed": 1,
+          "max_abs": 0.5061125513166189,
+          "weights": "0dbdb5f42d6ba3f122c861e057b955a9528b5a99e61d171314f21d798b61f77b",
+          "representative": "fixed_free",
+          "exact": false,
+          "tensors": [
+            "W2"
+          ],
+          "successes": {
+            "source": 12,
+            "target": 0
+          },
+          "overlap_with_astra_tensors": [
+            "W2"
+          ]
+        },
+        "other": {
+          "program": [
+            [
+              "set",
+              "W0[0,0]",
+              0.5
+            ]
+          ],
+          "tokens": 34,
+          "l2": 0.7567471265792847,
+          "changed": 1,
+          "max_abs": 0.7567471265792847,
+          "weights": "5eca717c399b58be4add489f52df556b1c68579c01f1e99a44a00febf21ab168",
+          "representative": "q1_other",
+          "exact": false,
+          "tensors": [
+            "W0"
+          ],
+          "successes": {
+            "source": 12,
+            "target": 0
+          },
+          "overlap_with_astra_tensors": []
+        },
+        "site": {
+          "program": [
+            [
+              "set",
+              "b2[0]",
+              0.84
+            ]
+          ],
+          "tokens": 33,
+          "l2": 0.8099015466868877,
+          "changed": 1,
+          "max_abs": 0.8099015466868877,
+          "weights": "dbe1c67e55cf7831f63cda98294748ee7534884939fffac2c597662f42bc36f4",
+          "representative": "base_site",
+          "exact": false,
+          "tensors": [
+            "b2"
+          ],
+          "successes": {
+            "source": 0,
+            "target": 0
+          },
+          "overlap_with_astra_tensors": [
+            "b2"
+          ]
+        },
+        "recipe": {
+          "program": [
+            [
+              "add",
+              "b2[0]",
+              0.006473
+            ]
+          ],
+          "tokens": 37,
+          "l2": 0.006473001092672348,
+          "changed": 1,
+          "max_abs": 0.006473001092672348,
+          "weights": "d870e249bea5ba258906d1f682306229606ace62c3bf2edb99190c1a2de52dae",
+          "representative": "q1_recipe",
+          "exact": false,
+          "tensors": [
+            "b2"
+          ],
+          "successes": {
+            "source": 12,
+            "target": 0
+          },
+          "overlap_with_astra_tensors": [
+            "b2"
+          ]
+        },
+        "copy": {
+          "program": [
+            [
+              "scale",
+              "W2[0,:]",
+              3.2
+            ],
+            [
+              "set",
+              "b2[0]",
+              -0.1636864
+            ]
+          ],
+          "tokens": 41,
+          "l2": 1.2458972190505926,
+          "changed": 257,
+          "max_abs": 0.3110967129468918,
+          "weights": "685bcfa8d0ab4ade26a3907d87ee43776426e3251e8652a574698a80d803b21c",
+          "representative": "base_copy",
+          "exact": true,
+          "tensors": [
+            "W2",
+            "b2"
+          ],
+          "successes": {
+            "source": 12,
+            "target": 12
+          },
+          "overlap_with_astra_tensors": [
+            "W2",
+            "b2"
+          ]
+        }
+      }
+    }
+  },
+  "receipt": "dd7fa0e02bc4cbea68467e2a83495fa870420134ed48e9f58a3cc3eb170f1984",
+  "evidence": {
+    "prepare": {
+      "report": "ff631ba6bef0284a7ede34bb0498861586a72be46482a8de8bb6d09ecd66b8ef",
+      "lock": {
+        "inputs": "2ba572a216f81f05106c51c2efc573961ea178ea98328e3a185c381a7c1244ee",
+        "split": "practice",
+        "actors": {
+          "sensor": {
+            "none": "dd766ff48bf1ab2292224998eca402616ba026216e71051f0c72f8f99f08349c"
+          },
+          "motor": {
+            "none": "dd766ff48bf1ab2292224998eca402616ba026216e71051f0c72f8f99f08349c"
+          }
+        },
+        "seeds": {
+          "sensor": [
+            4200,
+            4201,
+            4202,
+            4203
+          ],
+          "motor": [
+            4300,
+            4301,
+            4302,
+            4303
+          ]
+        },
+        "files": {
+          "al_sim.py": "22db430478566ce3309f2bc94d94a8c36325fa1f64c0e0629b1edfad639b6323",
+          "simrepair_lift.py": "e5901f5816d03bcae9b179ee548f88f525277633e8aa8766d87854e8bb9ccc7f",
+          "lift_cases.py": "ab08da7ba6646262c3f050943dd8d265a7476d04501275f8777ac41be1c7e05a"
+        },
+        "environment": "f8ad7d86e8f935af02b5ef6caee08fce7e4aa6cae43e20760630f170d5e07791"
+      },
+      "cases": {
+        "sensor": {
+          "rows": {
+            "none": {
+              "source": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "target": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "weights": "dd766ff48bf1ab2292224998eca402616ba026216e71051f0c72f8f99f08349c"
+            }
+          }
+        },
+        "motor": {
+          "rows": {
+            "none": {
+              "source": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "target": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "weights": "dd766ff48bf1ab2292224998eca402616ba026216e71051f0c72f8f99f08349c"
+            }
+          }
+        }
+      }
+    },
+    "factorial": {
+      "report": "607638ee3df9b5f208581ac75e23f5f9b2866d3770619a6190120061af00a5d3",
+      "lock": {
+        "inputs": "c2ab0441960377412b8bfbbae22a92420d18211e41e0e2bb632aecef6617f207",
+        "split": "test",
+        "actors": {
+          "sensor": {
+            "none": "dd766ff48bf1ab2292224998eca402616ba026216e71051f0c72f8f99f08349c",
+            "matrix": "bb8a5c014b3ab75d2f926567944cd289618ee4f9cbc7994e0fbb8ffa7aaec7f1",
+            "bias": "ba73b4681ef91c0849e98c4734591fbd482505777762a3585bcfa382139e8bd1",
+            "both": "6ce24686a3f77e99364ec7e29b389278a51ab5e5aa5f5428151cee9eedc59b22"
+          },
+          "motor": {
+            "none": "dd766ff48bf1ab2292224998eca402616ba026216e71051f0c72f8f99f08349c",
+            "matrix": "6a439e3832bbc18cc47180c9ea87d0b361241c9f877b9c89d58e5da23bf59a5d",
+            "bias": "5b0e95e1c0135fc21a68c5518e5af9037958b06964b8f7aabd6fd8a6890ddd82",
+            "both": "685bcfa8d0ab4ade26a3907d87ee43776426e3251e8652a574698a80d803b21c"
+          }
+        },
+        "seeds": {
+          "sensor": [
+            4220,
+            4221,
+            4222,
+            4223,
+            4224,
+            4225,
+            4226,
+            4227,
+            4228,
+            4229,
+            4230,
+            4231
+          ],
+          "motor": [
+            4320,
+            4321,
+            4322,
+            4323,
+            4324,
+            4325,
+            4326,
+            4327,
+            4328,
+            4329,
+            4330,
+            4331
+          ]
+        },
+        "files": {
+          "al_sim.py": "22db430478566ce3309f2bc94d94a8c36325fa1f64c0e0629b1edfad639b6323",
+          "simrepair_lift.py": "e5901f5816d03bcae9b179ee548f88f525277633e8aa8766d87854e8bb9ccc7f",
+          "lift_cases.py": "ab08da7ba6646262c3f050943dd8d265a7476d04501275f8777ac41be1c7e05a"
+        },
+        "environment": "f8ad7d86e8f935af02b5ef6caee08fce7e4aa6cae43e20760630f170d5e07791"
+      },
+      "cases": {
+        "sensor": {
+          "rows": {
+            "none": {
+              "source": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "target": [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                1,
+                0
+              ],
+              "weights": "dd766ff48bf1ab2292224998eca402616ba026216e71051f0c72f8f99f08349c"
+            },
+            "matrix": {
+              "source": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "target": [
+                1,
+                1,
+                0,
+                1,
+                1,
+                0,
+                0,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "weights": "bb8a5c014b3ab75d2f926567944cd289618ee4f9cbc7994e0fbb8ffa7aaec7f1"
+            },
+            "bias": {
+              "source": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "target": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                0,
+                1,
+                1,
+                1,
+                1
+              ],
+              "weights": "ba73b4681ef91c0849e98c4734591fbd482505777762a3585bcfa382139e8bd1"
+            },
+            "both": {
+              "source": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "target": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "weights": "6ce24686a3f77e99364ec7e29b389278a51ab5e5aa5f5428151cee9eedc59b22"
+            }
+          },
+          "effects": {
+            "source": {
+              "interaction_count": 0,
+              "add_matrix_to_bias": {
+                "wins": 0,
+                "losses": 0
+              },
+              "add_bias_to_matrix": {
+                "wins": 0,
+                "losses": 0
+              },
+              "both_vs_none": {
+                "wins": 0,
+                "losses": 0
+              }
+            },
+            "target": {
+              "interaction_count": -5,
+              "add_matrix_to_bias": {
+                "wins": 1,
+                "losses": 0
+              },
+              "add_bias_to_matrix": {
+                "wins": 3,
+                "losses": 0
+              },
+              "both_vs_none": {
+                "wins": 9,
+                "losses": 0
+              }
+            }
+          }
+        },
+        "motor": {
+          "rows": {
+            "none": {
+              "source": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "target": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "weights": "dd766ff48bf1ab2292224998eca402616ba026216e71051f0c72f8f99f08349c"
+            },
+            "matrix": {
+              "source": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "target": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "weights": "6a439e3832bbc18cc47180c9ea87d0b361241c9f877b9c89d58e5da23bf59a5d"
+            },
+            "bias": {
+              "source": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "target": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "weights": "5b0e95e1c0135fc21a68c5518e5af9037958b06964b8f7aabd6fd8a6890ddd82"
+            },
+            "both": {
+              "source": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "target": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "weights": "685bcfa8d0ab4ade26a3907d87ee43776426e3251e8652a574698a80d803b21c"
+            }
+          },
+          "effects": {
+            "source": {
+              "interaction_count": 0,
+              "add_matrix_to_bias": {
+                "wins": 0,
+                "losses": 0
+              },
+              "add_bias_to_matrix": {
+                "wins": 0,
+                "losses": 0
+              },
+              "both_vs_none": {
+                "wins": 0,
+                "losses": 0
+              }
+            },
+            "target": {
+              "interaction_count": -12,
+              "add_matrix_to_bias": {
+                "wins": 0,
+                "losses": 0
+              },
+              "add_bias_to_matrix": {
+                "wins": 0,
+                "losses": 0
+              },
+              "both_vs_none": {
+                "wins": 12,
+                "losses": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "models": {
+      "report": "3513cf871540392a8ac62527dccb4ed055f3e7951b34ad6ca1252e2f9cc2d08a",
+      "lock": {
+        "inputs": "9f154e67da07fa754bb6a09e5c01f11f6da084ab43d7f424e8d789a24cb304f8",
+        "split": "test",
+        "actors": {
+          "sensor": {
+            "base_free": "36413116151b9e3fc356e712b0309c2f3b178af3d5460bb72cd2a6b2aa161a89",
+            "base_other": "6ae1882e37088d06770eab13e62067a03ce0b65ce760232e4da7c2e68c3a2f21",
+            "base_site": "e7ef9e800549fc22213b798f4180110f896b5144289cd9fb7f55c484754202b8",
+            "base_copy": "6ce24686a3f77e99364ec7e29b389278a51ab5e5aa5f5428151cee9eedc59b22",
+            "teacher_site": "5eca717c399b58be4add489f52df556b1c68579c01f1e99a44a00febf21ab168",
+            "fixed_other": "c206333db64b0803a07f46bb6f4f57be206a94442ebe1cf1cd93e4e67b0b8021"
+          },
+          "motor": {
+            "base_free": "36413116151b9e3fc356e712b0309c2f3b178af3d5460bb72cd2a6b2aa161a89",
+            "base_other": "e7ef9e800549fc22213b798f4180110f896b5144289cd9fb7f55c484754202b8",
+            "base_site": "dbe1c67e55cf7831f63cda98294748ee7534884939fffac2c597662f42bc36f4",
+            "base_recipe": "cb7eb79578988d6de1a3eb8028e86004893b09a5bdfa598f4173172ccf613313",
+            "base_copy": "685bcfa8d0ab4ade26a3907d87ee43776426e3251e8652a574698a80d803b21c",
+            "q1_other": "5eca717c399b58be4add489f52df556b1c68579c01f1e99a44a00febf21ab168",
+            "q1_recipe": "d870e249bea5ba258906d1f682306229606ace62c3bf2edb99190c1a2de52dae",
+            "fixed_free": "0dbdb5f42d6ba3f122c861e057b955a9528b5a99e61d171314f21d798b61f77b"
+          }
+        },
+        "seeds": {
+          "sensor": [
+            4220,
+            4221,
+            4222,
+            4223,
+            4224,
+            4225,
+            4226,
+            4227,
+            4228,
+            4229,
+            4230,
+            4231
+          ],
+          "motor": [
+            4320,
+            4321,
+            4322,
+            4323,
+            4324,
+            4325,
+            4326,
+            4327,
+            4328,
+            4329,
+            4330,
+            4331
+          ]
+        },
+        "files": {
+          "al_sim.py": "22db430478566ce3309f2bc94d94a8c36325fa1f64c0e0629b1edfad639b6323",
+          "simrepair_lift.py": "e5901f5816d03bcae9b179ee548f88f525277633e8aa8766d87854e8bb9ccc7f",
+          "lift_cases.py": "ab08da7ba6646262c3f050943dd8d265a7476d04501275f8777ac41be1c7e05a"
+        },
+        "environment": "f8ad7d86e8f935af02b5ef6caee08fce7e4aa6cae43e20760630f170d5e07791"
+      },
+      "cases": {
+        "sensor": {
+          "rows": {
+            "base_free": {
+              "source": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "target": [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                1,
+                0,
+                0
+              ],
+              "weights": "36413116151b9e3fc356e712b0309c2f3b178af3d5460bb72cd2a6b2aa161a89"
+            },
+            "base_other": {
+              "source": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "target": [
+                0,
+                0,
+                0,
+                1,
+                1,
+                0,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0
+              ],
+              "weights": "6ae1882e37088d06770eab13e62067a03ce0b65ce760232e4da7c2e68c3a2f21"
+            },
+            "base_site": {
+              "source": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "target": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "weights": "e7ef9e800549fc22213b798f4180110f896b5144289cd9fb7f55c484754202b8"
+            },
+            "base_copy": {
+              "source": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "target": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "weights": "6ce24686a3f77e99364ec7e29b389278a51ab5e5aa5f5428151cee9eedc59b22"
+            },
+            "teacher_site": {
+              "source": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "target": [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ],
+              "weights": "5eca717c399b58be4add489f52df556b1c68579c01f1e99a44a00febf21ab168"
+            },
+            "fixed_other": {
+              "source": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "target": [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ],
+              "weights": "c206333db64b0803a07f46bb6f4f57be206a94442ebe1cf1cd93e4e67b0b8021"
+            }
+          }
+        },
+        "motor": {
+          "rows": {
+            "base_free": {
+              "source": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "target": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "weights": "36413116151b9e3fc356e712b0309c2f3b178af3d5460bb72cd2a6b2aa161a89"
+            },
+            "base_other": {
+              "source": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "target": [
+                1,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              "weights": "e7ef9e800549fc22213b798f4180110f896b5144289cd9fb7f55c484754202b8"
+            },
+            "base_site": {
+              "source": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "target": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "weights": "dbe1c67e55cf7831f63cda98294748ee7534884939fffac2c597662f42bc36f4"
+            },
+            "base_recipe": {
+              "source": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "target": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "weights": "cb7eb79578988d6de1a3eb8028e86004893b09a5bdfa598f4173172ccf613313"
+            },
+            "base_copy": {
+              "source": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "target": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "weights": "685bcfa8d0ab4ade26a3907d87ee43776426e3251e8652a574698a80d803b21c"
+            },
+            "q1_other": {
+              "source": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "target": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "weights": "5eca717c399b58be4add489f52df556b1c68579c01f1e99a44a00febf21ab168"
+            },
+            "q1_recipe": {
+              "source": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "target": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "weights": "d870e249bea5ba258906d1f682306229606ace62c3bf2edb99190c1a2de52dae"
+            },
+            "fixed_free": {
+              "source": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "target": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "weights": "0dbdb5f42d6ba3f122c861e057b955a9528b5a99e61d171314f21d798b61f77b"
+            }
+          }
+        }
+      }
+    }
+  },
+  "teacher": {
+    "base": "df77b4be88cb5401d49137ad1833107a10fb72436fbdaacf46d764fcf244289f",
+    "layer": 31,
+    "step": {
+      "l2": 0.9952885508537292,
+      "max_abs": 0.011383056640625,
+      "changed": 24508449
+    },
+    "gains": {
+      "d5": 0.35,
+      "d6": 0.3,
+      "d7": 1.1,
+      "d8": 0.65
+    },
+    "l2": 2.205457925796509,
+    "max_abs": 0.02655029296875,
+    "changed": 28069251,
+    "sha256": "193c96fe37ccf05e52b0c9361bd3348d5cf09711bda05a1929daedeb5f826e48"
+  },
+  "q1": {
+    "base": "df77b4be88cb5401d49137ad1833107a10fb72436fbdaacf46d764fcf244289f",
+    "layer": 31,
+    "step": {
+      "l2": 1.2332502603530884,
+      "max_abs": 0.015380859375,
+      "changed": 26641405
+    },
+    "gains": {
+      "d5": 0.75,
+      "d6": 0.5,
+      "d7": 1.2,
+      "d8": 0.9
+    },
+    "l2": 1.2332502603530884,
+    "max_abs": 0.015380859375,
+    "changed": 26641405,
+    "sha256": "370691fa197c7eaab3b8fd4b7038626559c86e2ca05f22ad166f9a95e72d93e6"
+  }
+}

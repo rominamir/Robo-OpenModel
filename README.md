@@ -4,6 +4,8 @@ Can one frozen Qwen checkpoint diagnose a robot failure, edit another network's 
 
 ## Current evidence
 
+[Which weight changes mattered?](docs/causal.md) Paired ablations isolate the effects of Astra’s robot repairs and compare Qwen with and without location hints. The Qwen update improved fitted letter choices but did not improve unhinted robot success.
+
 [Autonomous robot weight editing](docs/autonomous.md) tests whether each author can inspect tensors, write a numerical program and revise it using simulator feedback. The [ALTER experiments](docs/autoalter.md) test editing of real pi0.5 adapter factors. The Qwen interventions did not demonstrate a repair advantage.
 
 [Learning to Edit Robot Policies Through Recursive Weight-Space Programming](docs/rw-pilot.md) reports the two-generation pilot. Self and frozen-parent Qwen authored identical updates. No edited checkpoint passed the Lift development screen. A simple half correction won the Lift probe. [Frozen transfer to ALTER](docs/rw-transfer.md) used the same editors.
