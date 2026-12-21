@@ -1,0 +1,821 @@
+{
+  "design": {
+    "actor": "dd766ff48bf1ab2292224998eca402616ba026216e71051f0c72f8f99f08349c",
+    "freeze": "56177d3592a1b1382b1dad113756e292bd3512680ce866cfdebc26ee3059dbc3",
+    "files": {
+      "al_run": "e9f2ed35cee8d0582c30d75d363fabbdb0afe209d70fb742a06cf60b898d256a",
+      "al_tensor": "9d6ae8afaa6aa6ad708a10438b6ece47679eb51b9a396d51717888035ccdd49a",
+      "al_sim": "22db430478566ce3309f2bc94d94a8c36325fa1f64c0e0629b1edfad639b6323",
+      "lift_cases": "ab08da7ba6646262c3f050943dd8d265a7476d04501275f8777ac41be1c7e05a",
+      "simrepair_lift": "e5901f5816d03bcae9b179ee548f88f525277633e8aa8766d87854e8bb9ccc7f",
+      "lift_editor": "cc5c6529152b3d3ef271c91eab47074b4e9049a5d3726301896a2c7fa34ae34e",
+      "recursive_inference": "950f84715bd845ecd486b6aa19224170263c181375d17b888dfc5bb559559251",
+      "alter_editor_pilot": "de3d9547531ac548ca224816e23e2b5715d92f19ee5823c4b1b333340dd1ed33",
+      "al_active": "b5d1560ddd0ab6154e1a56670cacdce020866a7185e549c0e2a32d6702384b8a",
+      "al_active_sim": "7323074731a2d5d3787e52704163c2bf8fd265414d32032c4782b893b1426e61"
+    },
+    "arms": {
+      "base": null,
+      "q1": "q1.safetensors",
+      "self": "self.safetensors",
+      "teacher": "teacher.safetensors",
+      "noise": "noise.safetensors",
+      "random_gains": "random.safetensors",
+      "astra": null
+    },
+    "cases": [
+      "sensor",
+      "motor"
+    ],
+    "astra_budget": 6,
+    "practice_pairs": 4,
+    "test_pairs": 12,
+    "selection": "last proposal only, invalid excluded",
+    "tokens": [
+      160,
+      384,
+      384
+    ],
+    "random_seed": 1701,
+    "scope": "exploratory forced-proposal, new seeds +400, both nonempty reads and real changes required"
+  },
+  "seconds": 100.07382700406015,
+  "lock": "12415e4cf5edb764c2c24cd022ad282ffdfa662ff979e989d28baff265247dc4",
+  "reports": {
+    "baseline": "1ea47a7e2493808a1b566732d7b2fa86ae0b86aef3e492315d6e581fd592e0ba",
+    "first": "f8f439e479d266f67dcb9719d52160c4ee713b22167b8b80b2841d379260b0df",
+    "second": "f8f439e479d266f67dcb9719d52160c4ee713b22167b8b80b2841d379260b0df",
+    "test": "aa8046b4723ab97f36d6badad16336c870320049d167379d91849f6d707e7f0b"
+  },
+  "episodes": 240,
+  "cases": {
+    "sensor": {
+      "calls": {
+        "base": {
+          "inspection": {
+            "program": null,
+            "input_tokens": 2407,
+            "output_tokens": 41
+          },
+          "read_ok": false,
+          "first": {
+            "call": {
+              "program": [
+                [
+                  "set",
+                  "W2[2,0]",
+                  0.5
+                ]
+              ],
+              "input_tokens": 2503,
+              "output_tokens": 34
+            },
+            "state": {
+              "invalid": "invalid inspection"
+            }
+          },
+          "second": {
+            "call": {
+              "program": [
+                [
+                  "set",
+                  "W2[2,0]",
+                  0.5
+                ]
+              ],
+              "input_tokens": 2543,
+              "output_tokens": 43
+            },
+            "state": {
+              "invalid": "invalid inspection"
+            }
+          }
+        },
+        "q1": {
+          "inspection": {
+            "program": null,
+            "input_tokens": 2407,
+            "output_tokens": 48
+          },
+          "read_ok": false,
+          "first": {
+            "call": {
+              "program": [
+                [
+                  "set",
+                  "W2[2,0]",
+                  0.5
+                ]
+              ],
+              "input_tokens": 2503,
+              "output_tokens": 34
+            },
+            "state": {
+              "invalid": "invalid inspection"
+            }
+          },
+          "second": {
+            "call": {
+              "program": [
+                [
+                  "set",
+                  "W2[2,0]",
+                  0.5
+                ]
+              ],
+              "input_tokens": 2543,
+              "output_tokens": 43
+            },
+            "state": {
+              "invalid": "invalid inspection"
+            }
+          }
+        },
+        "self": {
+          "inspection": {
+            "program": null,
+            "input_tokens": 2407,
+            "output_tokens": 57
+          },
+          "read_ok": false,
+          "first": {
+            "call": {
+              "program": [
+                [
+                  "set",
+                  "W2[2,0]",
+                  0.5
+                ]
+              ],
+              "input_tokens": 2503,
+              "output_tokens": 34
+            },
+            "state": {
+              "invalid": "invalid inspection"
+            }
+          },
+          "second": {
+            "call": {
+              "program": [
+                [
+                  "set",
+                  "W2[2,0]",
+                  0.5
+                ]
+              ],
+              "input_tokens": 2543,
+              "output_tokens": 43
+            },
+            "state": {
+              "invalid": "invalid inspection"
+            }
+          }
+        },
+        "teacher": {
+          "inspection": {
+            "program": null,
+            "input_tokens": 2407,
+            "output_tokens": 57
+          },
+          "read_ok": false,
+          "first": {
+            "call": {
+              "program": [
+                [
+                  "set",
+                  "W2[2,0]",
+                  0.5
+                ]
+              ],
+              "input_tokens": 2503,
+              "output_tokens": 34
+            },
+            "state": {
+              "invalid": "invalid inspection"
+            }
+          },
+          "second": {
+            "call": {
+              "program": [
+                [
+                  "set",
+                  "W2[2,0]",
+                  0.5
+                ]
+              ],
+              "input_tokens": 2543,
+              "output_tokens": 43
+            },
+            "state": {
+              "invalid": "invalid inspection"
+            }
+          }
+        },
+        "noise": {
+          "inspection": {
+            "program": null,
+            "input_tokens": 2407,
+            "output_tokens": 48
+          },
+          "read_ok": false,
+          "first": {
+            "call": {
+              "program": [
+                [
+                  "set",
+                  "W2[2,0]",
+                  0.5
+                ]
+              ],
+              "input_tokens": 2503,
+              "output_tokens": 34
+            },
+            "state": {
+              "invalid": "invalid inspection"
+            }
+          },
+          "second": {
+            "call": {
+              "program": [
+                [
+                  "set",
+                  "W2[2,0]",
+                  0.5
+                ]
+              ],
+              "input_tokens": 2543,
+              "output_tokens": 43
+            },
+            "state": {
+              "invalid": "invalid inspection"
+            }
+          }
+        },
+        "random_gains": {
+          "inspection": {
+            "program": null,
+            "input_tokens": 2407,
+            "output_tokens": 64
+          },
+          "read_ok": false,
+          "first": {
+            "call": {
+              "program": [
+                [
+                  "set",
+                  "W2[2,0]",
+                  0.5
+                ]
+              ],
+              "input_tokens": 2503,
+              "output_tokens": 34
+            },
+            "state": {
+              "invalid": "invalid inspection"
+            }
+          },
+          "second": {
+            "call": {
+              "program": [
+                [
+                  "set",
+                  "W2[2,0]",
+                  0.5
+                ]
+              ],
+              "input_tokens": 2543,
+              "output_tokens": 43
+            },
+            "state": {
+              "invalid": "invalid inspection"
+            }
+          }
+        },
+        "astra": {
+          "inspection": {
+            "program": [
+              "W0[:,0]",
+              "W0[:,1]",
+              "W0[:,2]",
+              "b0"
+            ],
+            "model": "gpt-6.3-astra",
+            "usage": {
+              "input_tokens": 16773,
+              "cached_input_tokens": 14464,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 58,
+              "reasoning_output_tokens": 24
+            },
+            "items": [
+              "agent_message"
+            ]
+          },
+          "read_ok": true,
+          "first": {
+            "call": {
+              "program": [
+                [
+                  "axpy",
+                  "b0",
+                  "W0[:,0]",
+                  -0.218897
+                ],
+                [
+                  "axpy",
+                  "b0",
+                  "W0[:,1]",
+                  0.158045
+                ],
+                [
+                  "axpy",
+                  "b0",
+                  "W0[:,2]",
+                  -0.0198595
+                ]
+              ],
+              "model": "gpt-6.3-astra",
+              "usage": {
+                "input_tokens": 23035,
+                "cached_input_tokens": 0,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 64,
+                "reasoning_output_tokens": 0
+              },
+              "items": [
+                "agent_message"
+              ]
+            },
+            "state": {
+              "l2": 1.1515717733803739,
+              "changed": 256,
+              "max_abs": 0.19870325922966003,
+              "weights": "ae3c0f30872ad748b0df6c5888ff0a3b851328834134ade42cf2ba2a0f97e33f"
+            }
+          },
+          "second": {
+            "call": {
+              "program": [
+                [
+                  "axpy",
+                  "b0",
+                  "W0[:,0]",
+                  -0.218897
+                ],
+                [
+                  "axpy",
+                  "b0",
+                  "W0[:,1]",
+                  0.158045
+                ],
+                [
+                  "axpy",
+                  "b0",
+                  "W0[:,2]",
+                  -0.0198595
+                ]
+              ],
+              "model": "gpt-6.3-astra",
+              "usage": {
+                "input_tokens": 24058,
+                "cached_input_tokens": 0,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 64,
+                "reasoning_output_tokens": 0
+              },
+              "items": [
+                "agent_message"
+              ]
+            },
+            "state": {
+              "l2": 1.1515717733803739,
+              "changed": 256,
+              "max_abs": 0.19870325922966003,
+              "weights": "ae3c0f30872ad748b0df6c5888ff0a3b851328834134ade42cf2ba2a0f97e33f"
+            }
+          }
+        }
+      },
+      "scores": {
+        "baseline": {
+          "original": [
+            1,
+            4
+          ]
+        },
+        "first": {
+          "astra": [
+            4,
+            4
+          ]
+        },
+        "second": {
+          "astra": [
+            4,
+            4
+          ]
+        },
+        "test": {
+          "astra": [
+            12,
+            12
+          ],
+          "original": [
+            4,
+            12
+          ],
+          "full": [
+            12,
+            4
+          ],
+          "half": [
+            12,
+            12
+          ]
+        }
+      },
+      "actors": {
+        "astra": "ae3c0f30872ad748b0df6c5888ff0a3b851328834134ade42cf2ba2a0f97e33f",
+        "original": "dd766ff48bf1ab2292224998eca402616ba026216e71051f0c72f8f99f08349c",
+        "full": "9d063f64b5d8b6b22dd79ed8c58e7728e9fd251e9594f2075df01112e0f97930",
+        "half": "306ca61e9f17735905f122e2ad25c16c0eb628f7a97653d95c5deb1f2f0afcfd"
+      }
+    },
+    "motor": {
+      "calls": {
+        "base": {
+          "inspection": {
+            "program": null,
+            "input_tokens": 2393,
+            "output_tokens": 51
+          },
+          "read_ok": false,
+          "first": {
+            "call": {
+              "program": [
+                [
+                  "set",
+                  "W2[2,0]",
+                  0.5
+                ]
+              ],
+              "input_tokens": 2489,
+              "output_tokens": 34
+            },
+            "state": {
+              "invalid": "invalid inspection"
+            }
+          },
+          "second": {
+            "call": {
+              "program": [
+                [
+                  "set",
+                  "W2[2,0]",
+                  0.5
+                ]
+              ],
+              "input_tokens": 2529,
+              "output_tokens": 43
+            },
+            "state": {
+              "invalid": "invalid inspection"
+            }
+          }
+        },
+        "q1": {
+          "inspection": {
+            "program": null,
+            "input_tokens": 2393,
+            "output_tokens": 51
+          },
+          "read_ok": false,
+          "first": {
+            "call": {
+              "program": [
+                [
+                  "set",
+                  "W2[2,0]",
+                  0.5
+                ]
+              ],
+              "input_tokens": 2489,
+              "output_tokens": 34
+            },
+            "state": {
+              "invalid": "invalid inspection"
+            }
+          },
+          "second": {
+            "call": {
+              "program": [
+                [
+                  "set",
+                  "W2[2,0]",
+                  0.5
+                ]
+              ],
+              "input_tokens": 2529,
+              "output_tokens": 43
+            },
+            "state": {
+              "invalid": "invalid inspection"
+            }
+          }
+        },
+        "self": {
+          "inspection": {
+            "program": null,
+            "input_tokens": 2393,
+            "output_tokens": 60
+          },
+          "read_ok": false,
+          "first": {
+            "call": {
+              "program": [
+                [
+                  "set",
+                  "W2[2,0]",
+                  0.5
+                ]
+              ],
+              "input_tokens": 2489,
+              "output_tokens": 34
+            },
+            "state": {
+              "invalid": "invalid inspection"
+            }
+          },
+          "second": {
+            "call": {
+              "program": [
+                [
+                  "set",
+                  "W2[2,0]",
+                  0.5
+                ]
+              ],
+              "input_tokens": 2529,
+              "output_tokens": 43
+            },
+            "state": {
+              "invalid": "invalid inspection"
+            }
+          }
+        },
+        "teacher": {
+          "inspection": {
+            "program": null,
+            "input_tokens": 2393,
+            "output_tokens": 57
+          },
+          "read_ok": false,
+          "first": {
+            "call": {
+              "program": [
+                [
+                  "set",
+                  "W2[2,0]",
+                  0.5
+                ]
+              ],
+              "input_tokens": 2489,
+              "output_tokens": 34
+            },
+            "state": {
+              "invalid": "invalid inspection"
+            }
+          },
+          "second": {
+            "call": {
+              "program": [
+                [
+                  "set",
+                  "W2[2,0]",
+                  0.5
+                ]
+              ],
+              "input_tokens": 2529,
+              "output_tokens": 43
+            },
+            "state": {
+              "invalid": "invalid inspection"
+            }
+          }
+        },
+        "noise": {
+          "inspection": {
+            "program": null,
+            "input_tokens": 2393,
+            "output_tokens": 29
+          },
+          "read_ok": false,
+          "first": {
+            "call": {
+              "program": [
+                [
+                  "set",
+                  "W2[2,0]",
+                  0.5
+                ]
+              ],
+              "input_tokens": 2489,
+              "output_tokens": 34
+            },
+            "state": {
+              "invalid": "invalid inspection"
+            }
+          },
+          "second": {
+            "call": {
+              "program": [
+                [
+                  "set",
+                  "W2[2,0]",
+                  0.5
+                ]
+              ],
+              "input_tokens": 2529,
+              "output_tokens": 43
+            },
+            "state": {
+              "invalid": "invalid inspection"
+            }
+          }
+        },
+        "random_gains": {
+          "inspection": {
+            "program": null,
+            "input_tokens": 2393,
+            "output_tokens": 65
+          },
+          "read_ok": false,
+          "first": {
+            "call": {
+              "program": [
+                [
+                  "set",
+                  "W2[2,0]",
+                  0.5
+                ]
+              ],
+              "input_tokens": 2489,
+              "output_tokens": 34
+            },
+            "state": {
+              "invalid": "invalid inspection"
+            }
+          },
+          "second": {
+            "call": {
+              "program": [
+                [
+                  "set",
+                  "W2[2,0]",
+                  0.5
+                ]
+              ],
+              "input_tokens": 2529,
+              "output_tokens": 43
+            },
+            "state": {
+              "invalid": "invalid inspection"
+            }
+          }
+        },
+        "astra": {
+          "inspection": {
+            "program": [
+              "W0[:,0]",
+              "W2[0,:]",
+              "b2",
+              "b0"
+            ],
+            "model": "gpt-6.3-astra",
+            "usage": {
+              "input_tokens": 16781,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 45,
+              "reasoning_output_tokens": 13
+            },
+            "items": [
+              "agent_message"
+            ]
+          },
+          "read_ok": true,
+          "first": {
+            "call": {
+              "program": [
+                [
+                  "scale",
+                  "W2[0,:]",
+                  3.4
+                ],
+                [
+                  "set",
+                  "b2[0]",
+                  -0.157667
+                ]
+              ],
+              "model": "gpt-6.3-astra",
+              "usage": {
+                "input_tokens": 21539,
+                "cached_input_tokens": 0,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 66,
+                "reasoning_output_tokens": 27
+              },
+              "items": [
+                "agent_message"
+              ]
+            },
+            "state": {
+              "l2": 1.3556853382065042,
+              "changed": 257,
+              "max_abs": 0.339378222823143,
+              "weights": "d0b9f6a18b9964a0e2c2b7f86108c0e7de2a23b49471c967284e477b7f9663af"
+            }
+          },
+          "second": {
+            "call": {
+              "program": [
+                [
+                  "scale",
+                  "W2[0,:]",
+                  3.4
+                ],
+                [
+                  "set",
+                  "b2[0]",
+                  -0.157667
+                ]
+              ],
+              "model": "gpt-6.3-astra",
+              "usage": {
+                "input_tokens": 22530,
+                "cached_input_tokens": 0,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 37,
+                "reasoning_output_tokens": 0
+              },
+              "items": [
+                "agent_message"
+              ]
+            },
+            "state": {
+              "l2": 1.3556853382065042,
+              "changed": 257,
+              "max_abs": 0.339378222823143,
+              "weights": "d0b9f6a18b9964a0e2c2b7f86108c0e7de2a23b49471c967284e477b7f9663af"
+            }
+          }
+        }
+      },
+      "scores": {
+        "baseline": {
+          "original": [
+            0,
+            4
+          ]
+        },
+        "first": {
+          "astra": [
+            4,
+            4
+          ]
+        },
+        "second": {
+          "astra": [
+            4,
+            4
+          ]
+        },
+        "test": {
+          "astra": [
+            12,
+            12
+          ],
+          "original": [
+            0,
+            12
+          ],
+          "full": [
+            12,
+            4
+          ],
+          "half": [
+            12,
+            12
+          ]
+        }
+      },
+      "actors": {
+        "astra": "d0b9f6a18b9964a0e2c2b7f86108c0e7de2a23b49471c967284e477b7f9663af",
+        "original": "dd766ff48bf1ab2292224998eca402616ba026216e71051f0c72f8f99f08349c",
+        "full": "6982ffde8271c8c7cef20fcb3aaca86584a9f8c53cfd73b3430e94f7886dffc1",
+        "half": "e6024b2ab6d318b69c64a69ff1524e1adbb2a89928cd937b2a64892345efe746"
+      }
+    }
+  }
+}

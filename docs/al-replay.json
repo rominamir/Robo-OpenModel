@@ -1,0 +1,12 @@
+{
+  "sensor": {
+    "tokens": 41,
+    "structure": "invalid JSON",
+    "parsed": null
+  },
+  "motor": {
+    "tokens": 51,
+    "structure": "invalid JSON",
+    "parsed": null
+  }
+}

@@ -28,4 +28,6 @@ class Programs(unittest.TestCase):
             with self.assertRaises(ValueError):
                 compile_patch(self.weights,[op])
         self.assertIsNone(parse('import os',False))
+        self.assertIsNone(parse("[1e999]",False))
+        self.assertIsNone(parse("[NaN]",False))
         self.assertEqual(compile_patch(self.weights,[])[1]['changed'],0)
