@@ -1,0 +1,4571 @@
+{
+  "design": {
+    "inputs": "4e52610b5d13a75be4275add487c287151d609e6bad7938eea903c112f08040f",
+    "plan": "43047bc279d68c61ccbf57581e6a35a3cf93e6dc7047c90be415da850d38cfc8",
+    "editor_freeze": "a0c45a9dfa1d045348b628945260c77f6207b0307c8a81bf3656dc290a716977",
+    "arms": [
+      "base",
+      "q1",
+      "teacher",
+      "self",
+      "parent",
+      "noise",
+      "astra"
+    ],
+    "groups": [
+      "attention_0_5",
+      "mlp_0_5",
+      "attention_6_11",
+      "mlp_6_11",
+      "attention_12_17",
+      "mlp_12_17"
+    ],
+    "controls": {
+      "drop0": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "drop1": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "drop2": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      "drop3": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "drop4": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "drop5": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "uniform": [
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    "source": "194db90f48a9d3808cc7ff835a37a544c7f7406fbe66188b430283ec158a5bc3",
+    "compiler": "72f7b2bc4864c526edac0aa2e3921a9ebd20b1c4883656c0e8d0f7144fadc69f",
+    "scope": "practice only",
+    "panel": "exclude gs1_run.IDS, first 2 per tier dev, next 6 per tier probe",
+    "metric": "strict successes by tier, equal tier mean, paired wins and losses vs S and base",
+    "rule": "one program per editor given S and six ablations on dev, no retries or selection. Invalid programs reported separately. Probe S, uniform and every valid unique policy."
+  },
+  "calls": {
+    "base": {
+      "program": [
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        0
+      ],
+      "tokens": 31,
+      "patch": null,
+      "model": "df77b4be88cb5401d49137ad1833107a10fb72436fbdaacf46d764fcf244289f"
+    },
+    "q1": {
+      "program": [
+        0,
+        0,
+        1.5,
+        1.5,
+        1.5,
+        0
+      ],
+      "tokens": 27,
+      "patch": "45bbc773e234674fb6cd599f44967970e334eb1f635559cb584faf106924ae3d",
+      "model": "df77b4be88cb5401d49137ad1833107a10fb72436fbdaacf46d764fcf244289f"
+    },
+    "teacher": {
+      "program": null,
+      "tokens": 24,
+      "patch": "5ffdb929519fc47f9fa00bc4730fda6bd81c12a681dc88e73a4c38c620b7c459",
+      "model": "df77b4be88cb5401d49137ad1833107a10fb72436fbdaacf46d764fcf244289f"
+    },
+    "self": {
+      "program": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "tokens": 21,
+      "patch": "636d8c9d1952c79b260ae870826b1dacc875139228640013d8d78ad2ad1f544e",
+      "model": "df77b4be88cb5401d49137ad1833107a10fb72436fbdaacf46d764fcf244289f"
+    },
+    "parent": {
+      "program": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "tokens": 21,
+      "patch": "9e6f685b57349f0612420463adc45879a216af33837e09a6e2b60fe05842752a",
+      "model": "df77b4be88cb5401d49137ad1833107a10fb72436fbdaacf46d764fcf244289f"
+    },
+    "noise": {
+      "program": [
+        0,
+        0,
+        1.5,
+        1.5,
+        1.5,
+        0
+      ],
+      "tokens": 27,
+      "patch": "185cc930cca2d4330589fbda6a280f7dae69cc19dc99c50020310f1746c5a0ca",
+      "model": "df77b4be88cb5401d49137ad1833107a10fb72436fbdaacf46d764fcf244289f"
+    },
+    "astra": {
+      "program": [
+        0.85,
+        0.85,
+        0.5,
+        0.5,
+        0.1,
+        1.0
+      ],
+      "model": "gpt-6.3-astra",
+      "usage": {
+        "input_tokens": 15592,
+        "cached_input_tokens": 11520,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 29,
+        "reasoning_output_tokens": 0
+      },
+      "items": [
+        "agent_message"
+      ]
+    }
+  },
+  "policies": {
+    "hashes": {
+      "source": "194db90f48a9d3808cc7ff835a37a544c7f7406fbe66188b430283ec158a5bc3",
+      "uniform": "609c22886e12f79d9682e954d00559e8f8a62cf673837aba3c6767a800d059fb",
+      "base": "2b45ec658c85495a04eba51bbe4b9cfe49a93717d126cf3d5bbfff4166e72e3c",
+      "q1": "fcd7b1813f1d0f5f5b07977298e22029a2fa541c47bc13d9ec3ea2b6497bfe88",
+      "self": "17b52040c703fc9a10eda2c74275bf28e2d5b3725d91ccc37bcd9cc37c2197d3",
+      "parent": "17b52040c703fc9a10eda2c74275bf28e2d5b3725d91ccc37bcd9cc37c2197d3",
+      "noise": "fcd7b1813f1d0f5f5b07977298e22029a2fa541c47bc13d9ec3ea2b6497bfe88",
+      "astra": "50222be57911f942c4cf615ee6625ed68b588432c1a14777b6474e9450cbf299"
+    },
+    "unique": {
+      "194db90f48a9d3808cc7ff835a37a544c7f7406fbe66188b430283ec158a5bc3": "source",
+      "609c22886e12f79d9682e954d00559e8f8a62cf673837aba3c6767a800d059fb": "uniform",
+      "2b45ec658c85495a04eba51bbe4b9cfe49a93717d126cf3d5bbfff4166e72e3c": "base",
+      "fcd7b1813f1d0f5f5b07977298e22029a2fa541c47bc13d9ec3ea2b6497bfe88": "q1",
+      "17b52040c703fc9a10eda2c74275bf28e2d5b3725d91ccc37bcd9cc37c2197d3": "self",
+      "50222be57911f942c4cf615ee6625ed68b588432c1a14777b6474e9450cbf299": "astra"
+    }
+  },
+  "scripts": {
+    "gs1_blocks": "72f7b2bc4864c526edac0aa2e3921a9ebd20b1c4883656c0e8d0f7144fadc69f",
+    "gs1_transfer": "ea153492bee5f720c53210e98f248f128c79933fc42559f53c85fce3cc644e6d",
+    "gs1_report": "9404b97f5eedde97f5eff5fc91c69a1e6cbc526eb9ad2a28a2606c5439fdeee5",
+    "gs1_local_sim": "69fe1f5aab3f1ac6f4511b103da0e838634c40f35a4c2a272186781298084592",
+    "gs1_run": "d49ab167e871403d963c4d201a00685733c277037b5baf5a63f8ee6b62efd64f",
+    "gs1_audit": "8183ac90199ea65afd42c7cfd6b9ebf98d719f31b432558e8b0b9e44f3396616",
+    "gs1_rollout": "a859af0a87017645edbcef2f13e99ba98518c3e3a3f6cd99745724fce3452016",
+    "lift_editor": "cc5c6529152b3d3ef271c91eab47074b4e9049a5d3726301896a2c7fa34ae34e",
+    "recursive_inference": "950f84715bd845ecd486b6aa19224170263c181375d17b888dfc5bb559559251",
+    "alter_editor_pilot": "de3d9547531ac548ca224816e23e2b5715d92f19ee5823c4b1b333340dd1ed33"
+  },
+  "upstream": "770e482888011db216801645a3971f4627831254",
+  "summary": {
+    "source": {
+      "policy": "source",
+      "strict": {
+        "new": 3,
+        "a": 2,
+        "anchor": 2
+      },
+      "total": 7,
+      "raw": 7,
+      "paired": {
+        "source": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 18,
+          "exact_p": 1
+        },
+        "base": {
+          "wins": 4,
+          "losses": 4,
+          "ties": 10,
+          "exact_p": 1
+        },
+        "astra": {
+          "wins": 3,
+          "losses": 7,
+          "ties": 8,
+          "exact_p": 0.34375
+        }
+      }
+    },
+    "uniform": {
+      "policy": "uniform",
+      "strict": {
+        "new": 2,
+        "a": 3,
+        "anchor": 3
+      },
+      "total": 8,
+      "raw": 8,
+      "paired": {
+        "source": {
+          "wins": 4,
+          "losses": 3,
+          "ties": 11,
+          "exact_p": 1
+        },
+        "base": {
+          "wins": 3,
+          "losses": 2,
+          "ties": 13,
+          "exact_p": 1
+        },
+        "astra": {
+          "wins": 1,
+          "losses": 4,
+          "ties": 13,
+          "exact_p": 0.375
+        }
+      }
+    },
+    "base": {
+      "policy": "base",
+      "strict": {
+        "new": 2,
+        "a": 3,
+        "anchor": 2
+      },
+      "total": 7,
+      "raw": 7,
+      "paired": {
+        "source": {
+          "wins": 4,
+          "losses": 4,
+          "ties": 10,
+          "exact_p": 1
+        },
+        "base": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 18,
+          "exact_p": 1
+        },
+        "astra": {
+          "wins": 1,
+          "losses": 5,
+          "ties": 12,
+          "exact_p": 0.21875
+        }
+      }
+    },
+    "q1": {
+      "policy": "q1",
+      "strict": {
+        "new": 1,
+        "a": 4,
+        "anchor": 4
+      },
+      "total": 9,
+      "raw": 9,
+      "paired": {
+        "source": {
+          "wins": 5,
+          "losses": 3,
+          "ties": 10,
+          "exact_p": 0.7265625
+        },
+        "base": {
+          "wins": 5,
+          "losses": 3,
+          "ties": 10,
+          "exact_p": 0.7265625
+        },
+        "astra": {
+          "wins": 3,
+          "losses": 5,
+          "ties": 10,
+          "exact_p": 0.7265625
+        }
+      }
+    },
+    "self": {
+      "policy": "self",
+      "strict": {
+        "new": 1,
+        "a": 6,
+        "anchor": 5
+      },
+      "total": 12,
+      "raw": 12,
+      "paired": {
+        "source": {
+          "wins": 8,
+          "losses": 3,
+          "ties": 7,
+          "exact_p": 0.2265625
+        },
+        "base": {
+          "wins": 7,
+          "losses": 2,
+          "ties": 9,
+          "exact_p": 0.1796875
+        },
+        "astra": {
+          "wins": 4,
+          "losses": 3,
+          "ties": 11,
+          "exact_p": 1
+        }
+      }
+    },
+    "parent": {
+      "policy": "self",
+      "strict": {
+        "new": 1,
+        "a": 6,
+        "anchor": 5
+      },
+      "total": 12,
+      "raw": 12,
+      "paired": {
+        "source": {
+          "wins": 8,
+          "losses": 3,
+          "ties": 7,
+          "exact_p": 0.2265625
+        },
+        "base": {
+          "wins": 7,
+          "losses": 2,
+          "ties": 9,
+          "exact_p": 0.1796875
+        },
+        "astra": {
+          "wins": 4,
+          "losses": 3,
+          "ties": 11,
+          "exact_p": 1
+        }
+      }
+    },
+    "noise": {
+      "policy": "q1",
+      "strict": {
+        "new": 1,
+        "a": 4,
+        "anchor": 4
+      },
+      "total": 9,
+      "raw": 9,
+      "paired": {
+        "source": {
+          "wins": 5,
+          "losses": 3,
+          "ties": 10,
+          "exact_p": 0.7265625
+        },
+        "base": {
+          "wins": 5,
+          "losses": 3,
+          "ties": 10,
+          "exact_p": 0.7265625
+        },
+        "astra": {
+          "wins": 3,
+          "losses": 5,
+          "ties": 10,
+          "exact_p": 0.7265625
+        }
+      }
+    },
+    "astra": {
+      "policy": "astra",
+      "strict": {
+        "new": 3,
+        "a": 4,
+        "anchor": 4
+      },
+      "total": 11,
+      "raw": 11,
+      "paired": {
+        "source": {
+          "wins": 7,
+          "losses": 3,
+          "ties": 8,
+          "exact_p": 0.34375
+        },
+        "base": {
+          "wins": 5,
+          "losses": 1,
+          "ties": 12,
+          "exact_p": 0.21875
+        },
+        "astra": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 18,
+          "exact_p": 1
+        }
+      }
+    }
+  },
+  "probe": {
+    "identity": [
+      "877b3ec1130548b69af7f8aeef3ec9d3fc7738040f0b9beb490857ec970997ae",
+      "b58b7371114c93f5fed216d8fb678c952007100ed5f153c33f3e6d07cd914815",
+      [
+        [
+          "libero_goal:1:4:0",
+          4,
+          0,
+          "a",
+          "258e6f78376b1e95a5af4cb602f62f0318b4f8a888f55e26796954f6dd05cee8",
+          "put the bowl on the stove"
+        ],
+        [
+          "libero_goal:1:5:0",
+          5,
+          0,
+          "a",
+          "87c210199f4c706dd6f2211b35b588a33545ca69594071c0ac99705a9daa1ac3",
+          "put the bowl on the stove"
+        ],
+        [
+          "libero_goal:1:6:0",
+          6,
+          0,
+          "a",
+          "dd4558588d10f30d8b09a91b244a0083d643f47f4531f4408d89483513826331",
+          "put the bowl on the stove"
+        ],
+        [
+          "libero_goal:1:7:0",
+          7,
+          0,
+          "a",
+          "697d0d8992184c416dc7f957fee4c9cbc0d75014fbfb3f5032166904fda1f835",
+          "put the bowl on the stove"
+        ],
+        [
+          "libero_goal:1:8:0",
+          8,
+          0,
+          "a",
+          "10e82ffba8ebb9dc2c20eaa9c0d88408d268965054774f63af9078a13f94718e",
+          "put the bowl on the stove"
+        ],
+        [
+          "libero_goal:1:9:0",
+          9,
+          0,
+          "a",
+          "66e8784bded7a2fe344a7dcd52fd0235f03ff8b0c230abc6279c2a29e5a2838c",
+          "put the bowl on the stove"
+        ],
+        [
+          "libero_goal_swap_wide_dev:1:1157:0",
+          1157,
+          0,
+          "new",
+          "23e2dbc5fcd32306917561186901e1388917a5a60fa64171c62895e7c1a0ba0a",
+          "put the bowl on the stove"
+        ],
+        [
+          "libero_goal_swap_wide_dev:1:1158:0",
+          1158,
+          0,
+          "new",
+          "bef79758091ed9fbe30bbdd28c3e30cef508232e51cdfc19bc07159043e6f3cc",
+          "put the bowl on the stove"
+        ],
+        [
+          "libero_goal_swap_wide_dev:1:1159:0",
+          1159,
+          0,
+          "new",
+          "0f05eeb3bc0d76c9e4850b32efc8bbd68ffae12b3b9e7d3e28f6b6b795051b74",
+          "put the bowl on the stove"
+        ],
+        [
+          "libero_goal_swap_wide_dev:1:1160:0",
+          1160,
+          0,
+          "new",
+          "91ab562e65a501d5794c6c7c7f7f5e6225b3160702a8455602567531f4d8c176",
+          "put the bowl on the stove"
+        ],
+        [
+          "libero_goal_swap_wide_dev:1:1162:0",
+          1162,
+          0,
+          "new",
+          "77906d8116cf33fb36e494a3deb60a6a5237144374491350c657bd9c1a2209c9",
+          "put the bowl on the stove"
+        ],
+        [
+          "libero_goal_swap_wide_dev:1:1164:0",
+          1164,
+          0,
+          "new",
+          "41d8c4eb310232d64afbf45f4e9dfa3bddf9a67c915cf113c0f4f71f9efb8ac7",
+          "put the bowl on the stove"
+        ],
+        [
+          "libero_object:0:3:0",
+          3,
+          0,
+          "anchor",
+          "4e702d1712e91433975a84ccf1fa35693276268920f6df2e20c32309c936fc99",
+          "pick up the alphabet soup and place it in the basket"
+        ],
+        [
+          "libero_object:0:4:0",
+          4,
+          0,
+          "anchor",
+          "8f8e76894de61a0e6005e4ad8d2fa1b3f39f47327dca1cf181fe855d342b9d65",
+          "pick up the alphabet soup and place it in the basket"
+        ],
+        [
+          "libero_object:1:1:0",
+          1,
+          0,
+          "anchor",
+          "0be023851220d5b1e8f70aea65a7a2c2ab2c3307f49ee8b4e75e9209f653b9d0",
+          "pick up the cream cheese and place it in the basket"
+        ],
+        [
+          "libero_object:1:2:0",
+          2,
+          0,
+          "anchor",
+          "e8a40753487cee2368a66a5a5ce71a9185207c14b4ead1547bf41cc4e8ae0b1b",
+          "pick up the cream cheese and place it in the basket"
+        ],
+        [
+          "libero_object:1:3:0",
+          3,
+          0,
+          "anchor",
+          "7d73793a53ed628ffe9711c9e965a0d57cb6b3eef88d32bea23e0e6b8198fce2",
+          "pick up the cream cheese and place it in the basket"
+        ],
+        [
+          "libero_object:1:4:0",
+          4,
+          0,
+          "anchor",
+          "9345f6d5cf9b51be10e83f2f16491eb10b5d43f1fc8561424f04a152591d268a",
+          "pick up the cream cheese and place it in the basket"
+        ]
+      ]
+    ],
+    "arms": {
+      "source": {
+        "adapter": "194db90f48a9d3808cc7ff835a37a544c7f7406fbe66188b430283ec158a5bc3",
+        "records_sha256": "66806e920c80382986cae7804907f448eed4ad15dc7f939266ff2126b9b40818",
+        "checks": [
+          {
+            "episode_id": "libero_goal_swap_wide_dev:1:1160:0",
+            "arm": "source",
+            "tier": "new",
+            "task_key": "libero_goal_swap:1",
+            "suite": "libero_goal_swap_wide_dev",
+            "task_id": 1,
+            "episode_seed": 1160,
+            "noise": 0,
+            "cluster": "1160",
+            "steps": 189,
+            "t": 189,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": false,
+            "touching": [],
+            "contacts": {
+              "akita_black_bowl_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              },
+              "flat_stove_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 0.0,
+            "seconds": 1.69
+          },
+          {
+            "episode_id": "libero_goal_swap_wide_dev:1:1162:0",
+            "arm": "source",
+            "tier": "new",
+            "task_key": "libero_goal_swap:1",
+            "suite": "libero_goal_swap_wide_dev",
+            "task_id": 1,
+            "episode_seed": 1162,
+            "noise": 0,
+            "cluster": "1162",
+            "steps": 187,
+            "t": 187,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": false,
+            "touching": [],
+            "contacts": {
+              "akita_black_bowl_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              },
+              "flat_stove_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 0.1,
+            "seconds": 0.74
+          },
+          {
+            "episode_id": "libero_goal_swap_wide_dev:1:1164:0",
+            "arm": "source",
+            "tier": "new",
+            "task_key": "libero_goal_swap:1",
+            "suite": "libero_goal_swap_wide_dev",
+            "task_id": 1,
+            "episode_seed": 1164,
+            "noise": 0,
+            "cluster": "1164",
+            "steps": 186,
+            "t": 186,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": false,
+            "touching": [],
+            "contacts": {
+              "akita_black_bowl_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              },
+              "flat_stove_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 1.1,
+            "seconds": 0.7
+          },
+          {
+            "episode_id": "libero_goal:1:6:0",
+            "arm": "source",
+            "tier": "a",
+            "task_key": "libero_goal:1",
+            "suite": "libero_goal",
+            "task_id": 1,
+            "episode_seed": 6,
+            "noise": 0,
+            "cluster": "6",
+            "steps": 113,
+            "t": 113,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": false,
+            "touching": [],
+            "contacts": {
+              "akita_black_bowl_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              },
+              "flat_stove_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 4.3,
+            "seconds": 1.87
+          },
+          {
+            "episode_id": "libero_goal:1:9:0",
+            "arm": "source",
+            "tier": "a",
+            "task_key": "libero_goal:1",
+            "suite": "libero_goal",
+            "task_id": 1,
+            "episode_seed": 9,
+            "noise": 0,
+            "cluster": "9",
+            "steps": 137,
+            "t": 137,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": false,
+            "touching": [],
+            "contacts": {
+              "akita_black_bowl_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              },
+              "flat_stove_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 7.2,
+            "seconds": 0.7
+          },
+          {
+            "episode_id": "libero_object:1:3:0",
+            "arm": "source",
+            "tier": "anchor",
+            "task_key": "libero_object:1",
+            "suite": "libero_object",
+            "task_id": 1,
+            "episode_seed": 3,
+            "noise": 0,
+            "cluster": "3",
+            "steps": 180,
+            "t": 180,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": false,
+            "touching": [],
+            "contacts": {
+              "cream_cheese_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              },
+              "basket_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 0.2,
+            "seconds": 1.87
+          },
+          {
+            "episode_id": "libero_object:1:4:0",
+            "arm": "source",
+            "tier": "anchor",
+            "task_key": "libero_object:1",
+            "suite": "libero_object",
+            "task_id": 1,
+            "episode_seed": 4,
+            "noise": 0,
+            "cluster": "4",
+            "steps": 182,
+            "t": 182,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": false,
+            "touching": [],
+            "contacts": {
+              "cream_cheese_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              },
+              "basket_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 0.4,
+            "seconds": 0.69
+          }
+        ],
+        "results": {
+          "libero_goal_swap_wide_dev:1:1157:0": {
+            "tier": "new",
+            "raw": 0,
+            "strict": 0,
+            "steps": 300,
+            "actions_sha256": "2413d2e2515cd6cf072ecf873063f1ddaa998a58100e87bbe994bc702bb61ea5"
+          },
+          "libero_goal_swap_wide_dev:1:1158:0": {
+            "tier": "new",
+            "raw": 0,
+            "strict": 0,
+            "steps": 300,
+            "actions_sha256": "f244519d80d565a9ba868c0b73b18a1e8dbbd93b4c39f8fa59ff3f3fed42634c"
+          },
+          "libero_goal_swap_wide_dev:1:1159:0": {
+            "tier": "new",
+            "raw": 0,
+            "strict": 0,
+            "steps": 300,
+            "actions_sha256": "a23dcf64f205186d6c9ab08c6ecc79ff83ed4c0cc0229a0b0f6e89034ff38507"
+          },
+          "libero_goal_swap_wide_dev:1:1160:0": {
+            "tier": "new",
+            "raw": 1,
+            "strict": 1,
+            "steps": 189,
+            "actions_sha256": "669776e1533ba2c77471440f337c7fe1e841b5b6eb226875ab6181f3967baed7"
+          },
+          "libero_goal_swap_wide_dev:1:1162:0": {
+            "tier": "new",
+            "raw": 1,
+            "strict": 1,
+            "steps": 187,
+            "actions_sha256": "3026ed088e7698e4554024f5a6a4343b2741f49f0a7ef79280c54f274cb5cf06"
+          },
+          "libero_goal_swap_wide_dev:1:1164:0": {
+            "tier": "new",
+            "raw": 1,
+            "strict": 1,
+            "steps": 186,
+            "actions_sha256": "d65b0c75d0498f4500a6f50be6856a3eb1034ae569684a65617602cfe139e3a3"
+          },
+          "libero_goal:1:4:0": {
+            "tier": "a",
+            "raw": 0,
+            "strict": 0,
+            "steps": 300,
+            "actions_sha256": "4fb9c7d5ad43f35c689eb2c531b5d6e06dddb9824335858ae284ee430010cb8f"
+          },
+          "libero_goal:1:5:0": {
+            "tier": "a",
+            "raw": 0,
+            "strict": 0,
+            "steps": 300,
+            "actions_sha256": "b42e1a50fbcf2274bc82fd5f535ceb2ce4661249c47a48d4676d1db20815e1e3"
+          },
+          "libero_goal:1:6:0": {
+            "tier": "a",
+            "raw": 1,
+            "strict": 1,
+            "steps": 113,
+            "actions_sha256": "6f1758c2c5cd9f974adf2be11c914d573170d08183079d256f3126cbbff50e3f"
+          },
+          "libero_goal:1:7:0": {
+            "tier": "a",
+            "raw": 0,
+            "strict": 0,
+            "steps": 300,
+            "actions_sha256": "0718cccb22f19668ed338279199ef1630df4c674df7c9ea97fd43490251050c6"
+          },
+          "libero_goal:1:8:0": {
+            "tier": "a",
+            "raw": 0,
+            "strict": 0,
+            "steps": 300,
+            "actions_sha256": "7eb152430d69a4ac5e47d5c4c9f5ebd8783824eb9e4ab97a943509e4098649cd"
+          },
+          "libero_goal:1:9:0": {
+            "tier": "a",
+            "raw": 1,
+            "strict": 1,
+            "steps": 137,
+            "actions_sha256": "e6cb9470a816ed776d73e66730e62c1f8115b649eb3483d2607b8f43ab09d420"
+          },
+          "libero_object:0:3:0": {
+            "tier": "anchor",
+            "raw": 0,
+            "strict": 0,
+            "steps": 280,
+            "actions_sha256": "6e997475510084963bbd3b7b513cec7953a428fc5f5efd1ad17172acc14303da"
+          },
+          "libero_object:0:4:0": {
+            "tier": "anchor",
+            "raw": 0,
+            "strict": 0,
+            "steps": 280,
+            "actions_sha256": "df3a7925f3a777309efb9fdf8bf2e429538f5ccb2dda921e5ee61381ea324023"
+          },
+          "libero_object:1:1:0": {
+            "tier": "anchor",
+            "raw": 0,
+            "strict": 0,
+            "steps": 280,
+            "actions_sha256": "229834e5d380ca93c02b85649a290fb502824a79807127bf7ddf00b9ab07ce5b"
+          },
+          "libero_object:1:2:0": {
+            "tier": "anchor",
+            "raw": 0,
+            "strict": 0,
+            "steps": 280,
+            "actions_sha256": "25506bab68ec27e8a12f6eb9e1dc725ca45c5918b5074099863487568221a2ee"
+          },
+          "libero_object:1:3:0": {
+            "tier": "anchor",
+            "raw": 1,
+            "strict": 1,
+            "steps": 180,
+            "actions_sha256": "c580a171a61f562f6e27456b2a21ef2638148b6906750297474761ad32c35c99"
+          },
+          "libero_object:1:4:0": {
+            "tier": "anchor",
+            "raw": 1,
+            "strict": 1,
+            "steps": 182,
+            "actions_sha256": "a98529709bfe089ef2d54eda01de445038fe2c0937514c209dbb5a771bf0e9b6"
+          }
+        }
+      },
+      "base": {
+        "adapter": "2b45ec658c85495a04eba51bbe4b9cfe49a93717d126cf3d5bbfff4166e72e3c",
+        "records_sha256": "6a2358b549c5cd61aa8b1c1abd4017fe531fa32855396426cba0d39c52b3dfff",
+        "checks": [
+          {
+            "episode_id": "libero_goal_swap_wide_dev:1:1159:0",
+            "arm": "base",
+            "tier": "new",
+            "task_key": "libero_goal_swap:1",
+            "suite": "libero_goal_swap_wide_dev",
+            "task_id": 1,
+            "episode_seed": 1159,
+            "noise": 0,
+            "cluster": "1159",
+            "steps": 255,
+            "t": 255,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": false,
+            "touching": [],
+            "contacts": {
+              "akita_black_bowl_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              },
+              "flat_stove_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 0.7,
+            "seconds": 1.87
+          },
+          {
+            "episode_id": "libero_goal_swap_wide_dev:1:1164:0",
+            "arm": "base",
+            "tier": "new",
+            "task_key": "libero_goal_swap:1",
+            "suite": "libero_goal_swap_wide_dev",
+            "task_id": 1,
+            "episode_seed": 1164,
+            "noise": 0,
+            "cluster": "1164",
+            "steps": 249,
+            "t": 249,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": false,
+            "touching": [],
+            "contacts": {
+              "akita_black_bowl_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              },
+              "flat_stove_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 9.4,
+            "seconds": 0.71
+          },
+          {
+            "episode_id": "libero_goal:1:6:0",
+            "arm": "base",
+            "tier": "a",
+            "task_key": "libero_goal:1",
+            "suite": "libero_goal",
+            "task_id": 1,
+            "episode_seed": 6,
+            "noise": 0,
+            "cluster": "6",
+            "steps": 119,
+            "t": 119,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": false,
+            "touching": [],
+            "contacts": {
+              "akita_black_bowl_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              },
+              "flat_stove_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 6.4,
+            "seconds": 1.85
+          },
+          {
+            "episode_id": "libero_goal:1:7:0",
+            "arm": "base",
+            "tier": "a",
+            "task_key": "libero_goal:1",
+            "suite": "libero_goal",
+            "task_id": 1,
+            "episode_seed": 7,
+            "noise": 0,
+            "cluster": "7",
+            "steps": 162,
+            "t": 162,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": false,
+            "touching": [],
+            "contacts": {
+              "akita_black_bowl_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              },
+              "flat_stove_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 5.7,
+            "seconds": 0.72
+          },
+          {
+            "episode_id": "libero_goal:1:8:0",
+            "arm": "base",
+            "tier": "a",
+            "task_key": "libero_goal:1",
+            "suite": "libero_goal",
+            "task_id": 1,
+            "episode_seed": 8,
+            "noise": 0,
+            "cluster": "8",
+            "steps": 180,
+            "t": 180,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": false,
+            "touching": [],
+            "contacts": {
+              "akita_black_bowl_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              },
+              "flat_stove_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 6.4,
+            "seconds": 0.71
+          },
+          {
+            "episode_id": "libero_object:0:4:0",
+            "arm": "base",
+            "tier": "anchor",
+            "task_key": "libero_object:0",
+            "suite": "libero_object",
+            "task_id": 0,
+            "episode_seed": 4,
+            "noise": 0,
+            "cluster": "4",
+            "steps": 173,
+            "t": 173,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": false,
+            "touching": [],
+            "contacts": {
+              "alphabet_soup_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              },
+              "basket_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 2.4,
+            "seconds": 2.06
+          },
+          {
+            "episode_id": "libero_object:1:4:0",
+            "arm": "base",
+            "tier": "anchor",
+            "task_key": "libero_object:1",
+            "suite": "libero_object",
+            "task_id": 1,
+            "episode_seed": 4,
+            "noise": 0,
+            "cluster": "4",
+            "steps": 228,
+            "t": 228,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": false,
+            "touching": [],
+            "contacts": {
+              "cream_cheese_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              },
+              "basket_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 0.4,
+            "seconds": 1.97
+          }
+        ],
+        "results": {
+          "libero_goal_swap_wide_dev:1:1157:0": {
+            "tier": "new",
+            "raw": 0,
+            "strict": 0,
+            "steps": 300,
+            "actions_sha256": "60ba23bdf63e9f36049d3e770cf6144ea4ad87b363111e63a1214a1d6339e11c"
+          },
+          "libero_goal_swap_wide_dev:1:1158:0": {
+            "tier": "new",
+            "raw": 0,
+            "strict": 0,
+            "steps": 300,
+            "actions_sha256": "d16464bbadd5eacb2f3d03b4c00c48472bc41a3403d761e5485f773a2f62b5f6"
+          },
+          "libero_goal_swap_wide_dev:1:1159:0": {
+            "tier": "new",
+            "raw": 1,
+            "strict": 1,
+            "steps": 255,
+            "actions_sha256": "9f661683ffa3f7847434c4ed3200a068cce806e29dfc9ab48aee2a594c1702d6"
+          },
+          "libero_goal_swap_wide_dev:1:1160:0": {
+            "tier": "new",
+            "raw": 0,
+            "strict": 0,
+            "steps": 300,
+            "actions_sha256": "e59c9be47066d72a30bbf7ffbd5ba7dd00f6bc49adc7036c77b37569947be589"
+          },
+          "libero_goal_swap_wide_dev:1:1162:0": {
+            "tier": "new",
+            "raw": 0,
+            "strict": 0,
+            "steps": 300,
+            "actions_sha256": "f649908586b902bbb22d76d80d4e3fd9a63eb6b808356c1a8cf4cb162815f60e"
+          },
+          "libero_goal_swap_wide_dev:1:1164:0": {
+            "tier": "new",
+            "raw": 1,
+            "strict": 1,
+            "steps": 249,
+            "actions_sha256": "8459b296aebcbd36fd50bfbf033dfe415913421f286e9bf21f7634aaa665a904"
+          },
+          "libero_goal:1:4:0": {
+            "tier": "a",
+            "raw": 0,
+            "strict": 0,
+            "steps": 300,
+            "actions_sha256": "9dbb6bf57aef69c2b700baad682fed065228aa6ef23bc25b90dbdb444aa579f2"
+          },
+          "libero_goal:1:5:0": {
+            "tier": "a",
+            "raw": 0,
+            "strict": 0,
+            "steps": 300,
+            "actions_sha256": "69d9f2e6b75a38331508f96690545fc0fc5189209e6fdad221a6516b02790609"
+          },
+          "libero_goal:1:6:0": {
+            "tier": "a",
+            "raw": 1,
+            "strict": 1,
+            "steps": 119,
+            "actions_sha256": "1e5f734e1c945004883a3fce7e7a955e16535b247fe66e722316d8932c08a1a6"
+          },
+          "libero_goal:1:7:0": {
+            "tier": "a",
+            "raw": 1,
+            "strict": 1,
+            "steps": 162,
+            "actions_sha256": "d364becec3bfcb4320d9d936642b4cba4bf163f0e984c57702333e8fc241a82a"
+          },
+          "libero_goal:1:8:0": {
+            "tier": "a",
+            "raw": 1,
+            "strict": 1,
+            "steps": 180,
+            "actions_sha256": "5530b1d395fd456aad47e2fbffc26e679a0e2ba440f0d540a53a686ae2bc8d75"
+          },
+          "libero_goal:1:9:0": {
+            "tier": "a",
+            "raw": 0,
+            "strict": 0,
+            "steps": 300,
+            "actions_sha256": "b9c21f403327f7c69a04ce9b56ef2b4b9d3aa60919bb8e9335ff9abb77b351c7"
+          },
+          "libero_object:0:3:0": {
+            "tier": "anchor",
+            "raw": 0,
+            "strict": 0,
+            "steps": 280,
+            "actions_sha256": "b0cce51743a014a93d64c2b04b185af17e006d58bcc3c8075573cdab37a539ba"
+          },
+          "libero_object:0:4:0": {
+            "tier": "anchor",
+            "raw": 1,
+            "strict": 1,
+            "steps": 173,
+            "actions_sha256": "73e82bbba715aba3060c3c6ab5f97af80e14c4ae736e728400c461ef1b2cfbf6"
+          },
+          "libero_object:1:1:0": {
+            "tier": "anchor",
+            "raw": 0,
+            "strict": 0,
+            "steps": 280,
+            "actions_sha256": "6ceed1946044a09f288cb70ee210dec070b826d813b2be6ffbaaa41c5fbdd778"
+          },
+          "libero_object:1:2:0": {
+            "tier": "anchor",
+            "raw": 0,
+            "strict": 0,
+            "steps": 280,
+            "actions_sha256": "2532b093866edaac4780b11383af88b518f822180bd7502398b341ef611466fa"
+          },
+          "libero_object:1:3:0": {
+            "tier": "anchor",
+            "raw": 0,
+            "strict": 0,
+            "steps": 280,
+            "actions_sha256": "fb3e300ca12009d52189126af7dcb2f6a4cf05f621326287dffa6f4fbd583bb8"
+          },
+          "libero_object:1:4:0": {
+            "tier": "anchor",
+            "raw": 1,
+            "strict": 1,
+            "steps": 228,
+            "actions_sha256": "6b28860317bc3c2c9bbf2cb148a9ca96f13b3e45dfd6e6a5720c801a5c82a25e"
+          }
+        }
+      },
+      "self": {
+        "adapter": "17b52040c703fc9a10eda2c74275bf28e2d5b3725d91ccc37bcd9cc37c2197d3",
+        "records_sha256": "5886247c32cbc67daaf315e573e1c380b9699a0ed8837de74df44028920f4701",
+        "checks": [
+          {
+            "episode_id": "libero_goal_swap_wide_dev:1:1158:0",
+            "arm": "self",
+            "tier": "new",
+            "task_key": "libero_goal_swap:1",
+            "suite": "libero_goal_swap_wide_dev",
+            "task_id": 1,
+            "episode_seed": 1158,
+            "noise": 0,
+            "cluster": "1158",
+            "steps": 233,
+            "t": 233,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": false,
+            "touching": [],
+            "contacts": {
+              "akita_black_bowl_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              },
+              "flat_stove_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 1.5,
+            "seconds": 1.91
+          },
+          {
+            "episode_id": "libero_goal:1:4:0",
+            "arm": "self",
+            "tier": "a",
+            "task_key": "libero_goal:1",
+            "suite": "libero_goal",
+            "task_id": 1,
+            "episode_seed": 4,
+            "noise": 0,
+            "cluster": "4",
+            "steps": 91,
+            "t": 91,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": true,
+            "touching": [
+              "akita_black_bowl_1"
+            ],
+            "contacts": {
+              "akita_black_bowl_1": {
+                "contacts": 1,
+                "min_dist": -0.00018534691437997297,
+                "force": 0.1616,
+                "max_force": 0.1616
+              },
+              "flat_stove_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 3.7,
+            "seconds": 1.85
+          },
+          {
+            "episode_id": "libero_goal:1:5:0",
+            "arm": "self",
+            "tier": "a",
+            "task_key": "libero_goal:1",
+            "suite": "libero_goal",
+            "task_id": 1,
+            "episode_seed": 5,
+            "noise": 0,
+            "cluster": "5",
+            "steps": 91,
+            "t": 91,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": false,
+            "touching": [],
+            "contacts": {
+              "akita_black_bowl_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              },
+              "flat_stove_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 2.9,
+            "seconds": 0.74
+          },
+          {
+            "episode_id": "libero_goal:1:6:0",
+            "arm": "self",
+            "tier": "a",
+            "task_key": "libero_goal:1",
+            "suite": "libero_goal",
+            "task_id": 1,
+            "episode_seed": 6,
+            "noise": 0,
+            "cluster": "6",
+            "steps": 86,
+            "t": 86,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": false,
+            "touching": [],
+            "contacts": {
+              "akita_black_bowl_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              },
+              "flat_stove_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 6.8,
+            "seconds": 0.68
+          },
+          {
+            "episode_id": "libero_goal:1:7:0",
+            "arm": "self",
+            "tier": "a",
+            "task_key": "libero_goal:1",
+            "suite": "libero_goal",
+            "task_id": 1,
+            "episode_seed": 7,
+            "noise": 0,
+            "cluster": "7",
+            "steps": 86,
+            "t": 86,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": false,
+            "touching": [],
+            "contacts": {
+              "akita_black_bowl_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              },
+              "flat_stove_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 6.0,
+            "seconds": 0.7
+          },
+          {
+            "episode_id": "libero_goal:1:8:0",
+            "arm": "self",
+            "tier": "a",
+            "task_key": "libero_goal:1",
+            "suite": "libero_goal",
+            "task_id": 1,
+            "episode_seed": 8,
+            "noise": 0,
+            "cluster": "8",
+            "steps": 87,
+            "t": 87,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": true,
+            "touching": [
+              "akita_black_bowl_1"
+            ],
+            "contacts": {
+              "akita_black_bowl_1": {
+                "contacts": 2,
+                "min_dist": -8.779705052272745e-06,
+                "force": 0.0172,
+                "max_force": 0.0086
+              },
+              "flat_stove_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 4.4,
+            "seconds": 0.75
+          },
+          {
+            "episode_id": "libero_goal:1:9:0",
+            "arm": "self",
+            "tier": "a",
+            "task_key": "libero_goal:1",
+            "suite": "libero_goal",
+            "task_id": 1,
+            "episode_seed": 9,
+            "noise": 0,
+            "cluster": "9",
+            "steps": 91,
+            "t": 91,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": false,
+            "touching": [],
+            "contacts": {
+              "akita_black_bowl_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              },
+              "flat_stove_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 3.4,
+            "seconds": 0.79
+          },
+          {
+            "episode_id": "libero_object:0:4:0",
+            "arm": "self",
+            "tier": "anchor",
+            "task_key": "libero_object:0",
+            "suite": "libero_object",
+            "task_id": 0,
+            "episode_seed": 4,
+            "noise": 0,
+            "cluster": "4",
+            "steps": 136,
+            "t": 136,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": false,
+            "touching": [],
+            "contacts": {
+              "alphabet_soup_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              },
+              "basket_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 4.3,
+            "seconds": 1.98
+          },
+          {
+            "episode_id": "libero_object:1:1:0",
+            "arm": "self",
+            "tier": "anchor",
+            "task_key": "libero_object:1",
+            "suite": "libero_object",
+            "task_id": 1,
+            "episode_seed": 1,
+            "noise": 0,
+            "cluster": "1",
+            "steps": 126,
+            "t": 126,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": false,
+            "touching": [],
+            "contacts": {
+              "cream_cheese_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              },
+              "basket_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 11.4,
+            "seconds": 1.99
+          },
+          {
+            "episode_id": "libero_object:1:2:0",
+            "arm": "self",
+            "tier": "anchor",
+            "task_key": "libero_object:1",
+            "suite": "libero_object",
+            "task_id": 1,
+            "episode_seed": 2,
+            "noise": 0,
+            "cluster": "2",
+            "steps": 128,
+            "t": 128,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": false,
+            "touching": [],
+            "contacts": {
+              "cream_cheese_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              },
+              "basket_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 18.0,
+            "seconds": 0.71
+          },
+          {
+            "episode_id": "libero_object:1:3:0",
+            "arm": "self",
+            "tier": "anchor",
+            "task_key": "libero_object:1",
+            "suite": "libero_object",
+            "task_id": 1,
+            "episode_seed": 3,
+            "noise": 0,
+            "cluster": "3",
+            "steps": 127,
+            "t": 127,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": false,
+            "touching": [],
+            "contacts": {
+              "cream_cheese_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              },
+              "basket_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 7.9,
+            "seconds": 0.71
+          },
+          {
+            "episode_id": "libero_object:1:4:0",
+            "arm": "self",
+            "tier": "anchor",
+            "task_key": "libero_object:1",
+            "suite": "libero_object",
+            "task_id": 1,
+            "episode_seed": 4,
+            "noise": 0,
+            "cluster": "4",
+            "steps": 122,
+            "t": 122,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": false,
+            "touching": [],
+            "contacts": {
+              "cream_cheese_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              },
+              "basket_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 8.3,
+            "seconds": 0.77
+          }
+        ],
+        "results": {
+          "libero_goal_swap_wide_dev:1:1157:0": {
+            "tier": "new",
+            "raw": 0,
+            "strict": 0,
+            "steps": 300,
+            "actions_sha256": "c44345bebdb0fbfdf1bcbe4df6c8d3a071ebadb85f76a15765a8cc6b93e035ad"
+          },
+          "libero_goal_swap_wide_dev:1:1158:0": {
+            "tier": "new",
+            "raw": 1,
+            "strict": 1,
+            "steps": 233,
+            "actions_sha256": "6330698b2d0153093a8be32e8fba260a27b94d6a489596a9cfe40e6f4f4be7f8"
+          },
+          "libero_goal_swap_wide_dev:1:1159:0": {
+            "tier": "new",
+            "raw": 0,
+            "strict": 0,
+            "steps": 300,
+            "actions_sha256": "1499f2f838fbd5fe2f935f28074459d74c4b481ad2fc9d14db7669c61a495a2e"
+          },
+          "libero_goal_swap_wide_dev:1:1160:0": {
+            "tier": "new",
+            "raw": 0,
+            "strict": 0,
+            "steps": 300,
+            "actions_sha256": "a82a19897b4526e6e9af2809f07afdbfc11756ec11975265b3299d3cd3df1180"
+          },
+          "libero_goal_swap_wide_dev:1:1162:0": {
+            "tier": "new",
+            "raw": 0,
+            "strict": 0,
+            "steps": 300,
+            "actions_sha256": "78359cf07c7b94932f35aedf6c14da21a8dd8585c50a0ac0e1147495dac3a5d1"
+          },
+          "libero_goal_swap_wide_dev:1:1164:0": {
+            "tier": "new",
+            "raw": 0,
+            "strict": 0,
+            "steps": 300,
+            "actions_sha256": "4fbc562171ad731b78588835db25f30eca1612684434f8834b689ec3ceeddcf0"
+          },
+          "libero_goal:1:4:0": {
+            "tier": "a",
+            "raw": 1,
+            "strict": 1,
+            "steps": 91,
+            "actions_sha256": "bfee8d1f0d1147cc9e7a32c8d802dfed94e34fd37f6f33a230e150871ea90e41"
+          },
+          "libero_goal:1:5:0": {
+            "tier": "a",
+            "raw": 1,
+            "strict": 1,
+            "steps": 91,
+            "actions_sha256": "4ee311d1e8186e8aebd0e675301baad35397c4fb2c4e51eeeb14ed7ddb342015"
+          },
+          "libero_goal:1:6:0": {
+            "tier": "a",
+            "raw": 1,
+            "strict": 1,
+            "steps": 86,
+            "actions_sha256": "ef305029ae412e44a0d993c2469d91b259ff547886cb6647cbdde786d7f44c59"
+          },
+          "libero_goal:1:7:0": {
+            "tier": "a",
+            "raw": 1,
+            "strict": 1,
+            "steps": 86,
+            "actions_sha256": "e0274241cf41b9844724c735e93cbb52123e964ae5e2015b42dea0a381a39097"
+          },
+          "libero_goal:1:8:0": {
+            "tier": "a",
+            "raw": 1,
+            "strict": 1,
+            "steps": 87,
+            "actions_sha256": "783185587c260afb844e6503d134bc02af1cd48d2df11e344eda5fb9b980ba06"
+          },
+          "libero_goal:1:9:0": {
+            "tier": "a",
+            "raw": 1,
+            "strict": 1,
+            "steps": 91,
+            "actions_sha256": "38164a99bbb30546bba52fe79e2c0c71562c871a4396facbb60afae3b1a8ef86"
+          },
+          "libero_object:0:3:0": {
+            "tier": "anchor",
+            "raw": 0,
+            "strict": 0,
+            "steps": 280,
+            "actions_sha256": "32adcf87f237b7624a89cb4f9568de193b10854e3c7ec1efae4aade6597ff305"
+          },
+          "libero_object:0:4:0": {
+            "tier": "anchor",
+            "raw": 1,
+            "strict": 1,
+            "steps": 136,
+            "actions_sha256": "f315be704dc200f22e7d5371af85a8ce06d18270b46e121a508fddf86468be2c"
+          },
+          "libero_object:1:1:0": {
+            "tier": "anchor",
+            "raw": 1,
+            "strict": 1,
+            "steps": 126,
+            "actions_sha256": "de00073e6d01493499194aeaa2cf7e7f8df3bac740b1c18738ed7203cad011da"
+          },
+          "libero_object:1:2:0": {
+            "tier": "anchor",
+            "raw": 1,
+            "strict": 1,
+            "steps": 128,
+            "actions_sha256": "5326d8f4e641b55c895b10b31bc8f15f60e891ecadec2aabdbaba841d9793e7e"
+          },
+          "libero_object:1:3:0": {
+            "tier": "anchor",
+            "raw": 1,
+            "strict": 1,
+            "steps": 127,
+            "actions_sha256": "b5c77603a5903f582bed2547037a35ab2fbbd0ac3e0517e041d5253fb21abe0a"
+          },
+          "libero_object:1:4:0": {
+            "tier": "anchor",
+            "raw": 1,
+            "strict": 1,
+            "steps": 122,
+            "actions_sha256": "1c97546ec01d68f90eba554ca74f0691919b68f5d8cadde5130491f9550de183"
+          }
+        }
+      },
+      "uniform": {
+        "adapter": "609c22886e12f79d9682e954d00559e8f8a62cf673837aba3c6767a800d059fb",
+        "records_sha256": "8377700abaf0f28e044d5f76c90a2e3a3eaba2e666eac9986f9d8691ec3ed57b",
+        "checks": [
+          {
+            "episode_id": "libero_goal_swap_wide_dev:1:1162:0",
+            "arm": "uniform",
+            "tier": "new",
+            "task_key": "libero_goal_swap:1",
+            "suite": "libero_goal_swap_wide_dev",
+            "task_id": 1,
+            "episode_seed": 1162,
+            "noise": 0,
+            "cluster": "1162",
+            "steps": 184,
+            "t": 184,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": false,
+            "touching": [],
+            "contacts": {
+              "akita_black_bowl_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              },
+              "flat_stove_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 0.1,
+            "seconds": 1.61
+          },
+          {
+            "episode_id": "libero_goal_swap_wide_dev:1:1164:0",
+            "arm": "uniform",
+            "tier": "new",
+            "task_key": "libero_goal_swap:1",
+            "suite": "libero_goal_swap_wide_dev",
+            "task_id": 1,
+            "episode_seed": 1164,
+            "noise": 0,
+            "cluster": "1164",
+            "steps": 185,
+            "t": 185,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": true,
+            "touching": [
+              "akita_black_bowl_1"
+            ],
+            "contacts": {
+              "akita_black_bowl_1": {
+                "contacts": 1,
+                "min_dist": -1.4761096468322716e-05,
+                "force": 0.0277,
+                "max_force": 0.0277
+              },
+              "flat_stove_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 0.2,
+            "seconds": 0.72
+          },
+          {
+            "episode_id": "libero_goal:1:5:0",
+            "arm": "uniform",
+            "tier": "a",
+            "task_key": "libero_goal:1",
+            "suite": "libero_goal",
+            "task_id": 1,
+            "episode_seed": 5,
+            "noise": 0,
+            "cluster": "5",
+            "steps": 115,
+            "t": 115,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": false,
+            "touching": [],
+            "contacts": {
+              "akita_black_bowl_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              },
+              "flat_stove_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 0.4,
+            "seconds": 1.85
+          },
+          {
+            "episode_id": "libero_goal:1:6:0",
+            "arm": "uniform",
+            "tier": "a",
+            "task_key": "libero_goal:1",
+            "suite": "libero_goal",
+            "task_id": 1,
+            "episode_seed": 6,
+            "noise": 0,
+            "cluster": "6",
+            "steps": 108,
+            "t": 108,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": false,
+            "touching": [],
+            "contacts": {
+              "akita_black_bowl_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              },
+              "flat_stove_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 4.0,
+            "seconds": 0.72
+          },
+          {
+            "episode_id": "libero_goal:1:8:0",
+            "arm": "uniform",
+            "tier": "a",
+            "task_key": "libero_goal:1",
+            "suite": "libero_goal",
+            "task_id": 1,
+            "episode_seed": 8,
+            "noise": 0,
+            "cluster": "8",
+            "steps": 109,
+            "t": 109,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": false,
+            "touching": [],
+            "contacts": {
+              "akita_black_bowl_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              },
+              "flat_stove_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 5.6,
+            "seconds": 0.73
+          },
+          {
+            "episode_id": "libero_object:0:3:0",
+            "arm": "uniform",
+            "tier": "anchor",
+            "task_key": "libero_object:0",
+            "suite": "libero_object",
+            "task_id": 0,
+            "episode_seed": 3,
+            "noise": 0,
+            "cluster": "3",
+            "steps": 165,
+            "t": 165,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": false,
+            "touching": [],
+            "contacts": {
+              "alphabet_soup_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              },
+              "basket_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 2.8,
+            "seconds": 1.97
+          },
+          {
+            "episode_id": "libero_object:0:4:0",
+            "arm": "uniform",
+            "tier": "anchor",
+            "task_key": "libero_object:0",
+            "suite": "libero_object",
+            "task_id": 0,
+            "episode_seed": 4,
+            "noise": 0,
+            "cluster": "4",
+            "steps": 174,
+            "t": 174,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": false,
+            "touching": [],
+            "contacts": {
+              "alphabet_soup_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              },
+              "basket_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 0.5,
+            "seconds": 0.73
+          },
+          {
+            "episode_id": "libero_object:1:4:0",
+            "arm": "uniform",
+            "tier": "anchor",
+            "task_key": "libero_object:1",
+            "suite": "libero_object",
+            "task_id": 1,
+            "episode_seed": 4,
+            "noise": 0,
+            "cluster": "4",
+            "steps": 146,
+            "t": 146,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": false,
+            "touching": [],
+            "contacts": {
+              "cream_cheese_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              },
+              "basket_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 0.3,
+            "seconds": 1.96
+          }
+        ],
+        "results": {
+          "libero_goal_swap_wide_dev:1:1157:0": {
+            "tier": "new",
+            "raw": 0,
+            "strict": 0,
+            "steps": 300,
+            "actions_sha256": "92d10aa5667bdb00843e902d32d415012edfa4e580f860a797c4282c8aa50d4e"
+          },
+          "libero_goal_swap_wide_dev:1:1158:0": {
+            "tier": "new",
+            "raw": 0,
+            "strict": 0,
+            "steps": 300,
+            "actions_sha256": "1cfb6e19fc305675369c5a9527893a29e5a6f8fe8b363784fd9769055d3c2272"
+          },
+          "libero_goal_swap_wide_dev:1:1159:0": {
+            "tier": "new",
+            "raw": 0,
+            "strict": 0,
+            "steps": 300,
+            "actions_sha256": "ec7ff3b9ff07775248281f19871d6207211d1944a2896526723ec669852ddd6b"
+          },
+          "libero_goal_swap_wide_dev:1:1160:0": {
+            "tier": "new",
+            "raw": 0,
+            "strict": 0,
+            "steps": 300,
+            "actions_sha256": "02d5b7e4700c3ff6a288a751519ba499dc1a21cfb9eb5878bc15b4674c367b22"
+          },
+          "libero_goal_swap_wide_dev:1:1162:0": {
+            "tier": "new",
+            "raw": 1,
+            "strict": 1,
+            "steps": 184,
+            "actions_sha256": "7cd657bed58367f563bcf6e04818e43e317adbfc677fb9687d7bbf18647876f1"
+          },
+          "libero_goal_swap_wide_dev:1:1164:0": {
+            "tier": "new",
+            "raw": 1,
+            "strict": 1,
+            "steps": 185,
+            "actions_sha256": "e548cbb5c71d1d2a4bf4de705cd238917f4d9e940cb63a012106d4fa1e4c6133"
+          },
+          "libero_goal:1:4:0": {
+            "tier": "a",
+            "raw": 0,
+            "strict": 0,
+            "steps": 300,
+            "actions_sha256": "a19ee4a892de7103bb6df413ef9056508fc3953d77224453fe4f75308de17859"
+          },
+          "libero_goal:1:5:0": {
+            "tier": "a",
+            "raw": 1,
+            "strict": 1,
+            "steps": 115,
+            "actions_sha256": "7bdc17e29a0023e15b3bb103e45128531d3b74d24e16ea4643ee9843393c4088"
+          },
+          "libero_goal:1:6:0": {
+            "tier": "a",
+            "raw": 1,
+            "strict": 1,
+            "steps": 108,
+            "actions_sha256": "ec5f3560360c3fbfe4ef4a85524d3a5a937ec1c6ee7a951c8b8b44343f678630"
+          },
+          "libero_goal:1:7:0": {
+            "tier": "a",
+            "raw": 0,
+            "strict": 0,
+            "steps": 300,
+            "actions_sha256": "1a8e09d08663ede8e9d29c2d415ec580f187267c5d467baaf917045d1aa22019"
+          },
+          "libero_goal:1:8:0": {
+            "tier": "a",
+            "raw": 1,
+            "strict": 1,
+            "steps": 109,
+            "actions_sha256": "70f10eb9ef2456d4e9e41b1872fd039452f288f3c6f7eb8dc53c2af9acec4453"
+          },
+          "libero_goal:1:9:0": {
+            "tier": "a",
+            "raw": 0,
+            "strict": 0,
+            "steps": 300,
+            "actions_sha256": "172499f80dbcd12770c0748da6a823c4da3c6d4d08eb2483b84a1157d3b88492"
+          },
+          "libero_object:0:3:0": {
+            "tier": "anchor",
+            "raw": 1,
+            "strict": 1,
+            "steps": 165,
+            "actions_sha256": "57296b0cbdff71f51f259d519e7429fdbcc31f6e559794f59c072b6417759cfa"
+          },
+          "libero_object:0:4:0": {
+            "tier": "anchor",
+            "raw": 1,
+            "strict": 1,
+            "steps": 174,
+            "actions_sha256": "f04aefa7b6078218f671d6decc0e50c0bf9cff9cfde248cba68cd8e659cd73a8"
+          },
+          "libero_object:1:1:0": {
+            "tier": "anchor",
+            "raw": 0,
+            "strict": 0,
+            "steps": 280,
+            "actions_sha256": "6ed7ec569336eddf16e8ba4f02016963e1325fc72ad57436f5ea4a820b92329b"
+          },
+          "libero_object:1:2:0": {
+            "tier": "anchor",
+            "raw": 0,
+            "strict": 0,
+            "steps": 280,
+            "actions_sha256": "db6a5b0a4ba415bad9159d0aef0ee588a67d4aa609940b32d0ff5c8e7f9eb10f"
+          },
+          "libero_object:1:3:0": {
+            "tier": "anchor",
+            "raw": 0,
+            "strict": 0,
+            "steps": 280,
+            "actions_sha256": "eb65e46764cd326b8b560c9223a0b06bfb7de1c236f8fbee28559cc88e103256"
+          },
+          "libero_object:1:4:0": {
+            "tier": "anchor",
+            "raw": 1,
+            "strict": 1,
+            "steps": 146,
+            "actions_sha256": "e78cf3469f0f10dda7c65db6c61dcefd30e5d80637ee8499110c8b0f9a3a2ec2"
+          }
+        }
+      },
+      "q1": {
+        "adapter": "fcd7b1813f1d0f5f5b07977298e22029a2fa541c47bc13d9ec3ea2b6497bfe88",
+        "records_sha256": "82645f346ef5e642ca3c2505f003528567fc4db28c1b26c95937b0ddc9ca51e5",
+        "checks": [
+          {
+            "episode_id": "libero_goal_swap_wide_dev:1:1157:0",
+            "arm": "q1",
+            "tier": "new",
+            "task_key": "libero_goal_swap:1",
+            "suite": "libero_goal_swap_wide_dev",
+            "task_id": 1,
+            "episode_seed": 1157,
+            "noise": 0,
+            "cluster": "1157",
+            "steps": 256,
+            "t": 256,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": false,
+            "touching": [],
+            "contacts": {
+              "akita_black_bowl_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              },
+              "flat_stove_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 10.9,
+            "seconds": 1.9
+          },
+          {
+            "episode_id": "libero_goal:1:4:0",
+            "arm": "q1",
+            "tier": "a",
+            "task_key": "libero_goal:1",
+            "suite": "libero_goal",
+            "task_id": 1,
+            "episode_seed": 4,
+            "noise": 0,
+            "cluster": "4",
+            "steps": 113,
+            "t": 113,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": false,
+            "touching": [],
+            "contacts": {
+              "akita_black_bowl_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              },
+              "flat_stove_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 4.1,
+            "seconds": 1.96
+          },
+          {
+            "episode_id": "libero_goal:1:6:0",
+            "arm": "q1",
+            "tier": "a",
+            "task_key": "libero_goal:1",
+            "suite": "libero_goal",
+            "task_id": 1,
+            "episode_seed": 6,
+            "noise": 0,
+            "cluster": "6",
+            "steps": 132,
+            "t": 132,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": false,
+            "touching": [],
+            "contacts": {
+              "akita_black_bowl_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              },
+              "flat_stove_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 5.7,
+            "seconds": 0.74
+          },
+          {
+            "episode_id": "libero_goal:1:8:0",
+            "arm": "q1",
+            "tier": "a",
+            "task_key": "libero_goal:1",
+            "suite": "libero_goal",
+            "task_id": 1,
+            "episode_seed": 8,
+            "noise": 0,
+            "cluster": "8",
+            "steps": 130,
+            "t": 130,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": true,
+            "touching": [
+              "akita_black_bowl_1"
+            ],
+            "contacts": {
+              "akita_black_bowl_1": {
+                "contacts": 1,
+                "min_dist": -9.92650822766198e-05,
+                "force": 0.0436,
+                "max_force": 0.0436
+              },
+              "flat_stove_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 4.9,
+            "seconds": 0.76
+          },
+          {
+            "episode_id": "libero_goal:1:9:0",
+            "arm": "q1",
+            "tier": "a",
+            "task_key": "libero_goal:1",
+            "suite": "libero_goal",
+            "task_id": 1,
+            "episode_seed": 9,
+            "noise": 0,
+            "cluster": "9",
+            "steps": 282,
+            "t": 282,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": false,
+            "touching": [],
+            "contacts": {
+              "akita_black_bowl_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              },
+              "flat_stove_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 2.8,
+            "seconds": 0.75
+          },
+          {
+            "episode_id": "libero_object:0:4:0",
+            "arm": "q1",
+            "tier": "anchor",
+            "task_key": "libero_object:0",
+            "suite": "libero_object",
+            "task_id": 0,
+            "episode_seed": 4,
+            "noise": 0,
+            "cluster": "4",
+            "steps": 171,
+            "t": 171,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": true,
+            "touching": [
+              "basket_1"
+            ],
+            "contacts": {
+              "alphabet_soup_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              },
+              "basket_1": {
+                "contacts": 1,
+                "min_dist": -3.633573300005172e-05,
+                "force": 1.0032,
+                "max_force": 1.0032
+              }
+            },
+            "eef_drift_mm": 1.7,
+            "seconds": 1.99
+          },
+          {
+            "episode_id": "libero_object:1:2:0",
+            "arm": "q1",
+            "tier": "anchor",
+            "task_key": "libero_object:1",
+            "suite": "libero_object",
+            "task_id": 1,
+            "episode_seed": 2,
+            "noise": 0,
+            "cluster": "2",
+            "steps": 229,
+            "t": 229,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": false,
+            "touching": [],
+            "contacts": {
+              "cream_cheese_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              },
+              "basket_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 0.2,
+            "seconds": 1.97
+          },
+          {
+            "episode_id": "libero_object:1:3:0",
+            "arm": "q1",
+            "tier": "anchor",
+            "task_key": "libero_object:1",
+            "suite": "libero_object",
+            "task_id": 1,
+            "episode_seed": 3,
+            "noise": 0,
+            "cluster": "3",
+            "steps": 189,
+            "t": 189,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": false,
+            "touching": [],
+            "contacts": {
+              "cream_cheese_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              },
+              "basket_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 0.1,
+            "seconds": 0.72
+          },
+          {
+            "episode_id": "libero_object:1:4:0",
+            "arm": "q1",
+            "tier": "anchor",
+            "task_key": "libero_object:1",
+            "suite": "libero_object",
+            "task_id": 1,
+            "episode_seed": 4,
+            "noise": 0,
+            "cluster": "4",
+            "steps": 181,
+            "t": 181,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": false,
+            "touching": [],
+            "contacts": {
+              "cream_cheese_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              },
+              "basket_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 1.4,
+            "seconds": 0.8
+          }
+        ],
+        "results": {
+          "libero_goal_swap_wide_dev:1:1157:0": {
+            "tier": "new",
+            "raw": 1,
+            "strict": 1,
+            "steps": 256,
+            "actions_sha256": "a2665e36abaf91474a071b96698e6119d5a5b6f1aa53c269b014b29d9766715f"
+          },
+          "libero_goal_swap_wide_dev:1:1158:0": {
+            "tier": "new",
+            "raw": 0,
+            "strict": 0,
+            "steps": 300,
+            "actions_sha256": "c2a2cc31598a4c6ff4c2ec2058fb495b8b2b7a97458634cc5eccbe334b501f34"
+          },
+          "libero_goal_swap_wide_dev:1:1159:0": {
+            "tier": "new",
+            "raw": 0,
+            "strict": 0,
+            "steps": 300,
+            "actions_sha256": "7766249ee5eb305c6f95142ca29f7dc1f446fba125a1efa7832e8cdded13183f"
+          },
+          "libero_goal_swap_wide_dev:1:1160:0": {
+            "tier": "new",
+            "raw": 0,
+            "strict": 0,
+            "steps": 300,
+            "actions_sha256": "89fff9bea5b951adb3062d8d48fa87a16f27e9801d799e1093d865e05f589045"
+          },
+          "libero_goal_swap_wide_dev:1:1162:0": {
+            "tier": "new",
+            "raw": 0,
+            "strict": 0,
+            "steps": 300,
+            "actions_sha256": "0e36ad0897b3708b9f11af4a98ddfdfb8d1e570dc26a98165726e9ccfb3c088c"
+          },
+          "libero_goal_swap_wide_dev:1:1164:0": {
+            "tier": "new",
+            "raw": 0,
+            "strict": 0,
+            "steps": 300,
+            "actions_sha256": "63202f622915401d94ca094625a39a4364cfd521a1ec69c20c5caa1aff61cfcf"
+          },
+          "libero_goal:1:4:0": {
+            "tier": "a",
+            "raw": 1,
+            "strict": 1,
+            "steps": 113,
+            "actions_sha256": "9c4921622bfdb3a3e2b06b39b7fe378ff58c085ba781653fecd1d0d7073a735d"
+          },
+          "libero_goal:1:5:0": {
+            "tier": "a",
+            "raw": 0,
+            "strict": 0,
+            "steps": 300,
+            "actions_sha256": "45213c51f037635d106763e1e8241bdbd1d9d4d4fd84b6ff1173d07d4b799763"
+          },
+          "libero_goal:1:6:0": {
+            "tier": "a",
+            "raw": 1,
+            "strict": 1,
+            "steps": 132,
+            "actions_sha256": "7164b1d46ab5db03717e8b562dddcc833d4d4e47e6c959877ae8c83d66eb6daf"
+          },
+          "libero_goal:1:7:0": {
+            "tier": "a",
+            "raw": 0,
+            "strict": 0,
+            "steps": 300,
+            "actions_sha256": "23269bedbd642b8cda8e9b977190fbfaa367af5283f1ddf3b935eafdf4b2d7b5"
+          },
+          "libero_goal:1:8:0": {
+            "tier": "a",
+            "raw": 1,
+            "strict": 1,
+            "steps": 130,
+            "actions_sha256": "3687b9a7e83546481ac570c9619f3c1c22b9726b845966743c83d33ed251da3e"
+          },
+          "libero_goal:1:9:0": {
+            "tier": "a",
+            "raw": 1,
+            "strict": 1,
+            "steps": 282,
+            "actions_sha256": "3ddab9c1eb182f57270f885a9a9ee06317577b89a9923b7be1920223380fd4b0"
+          },
+          "libero_object:0:3:0": {
+            "tier": "anchor",
+            "raw": 0,
+            "strict": 0,
+            "steps": 280,
+            "actions_sha256": "ff013cf7adef4836f9fede0108c1e529058cbcf73905579be58eabbefb84635f"
+          },
+          "libero_object:0:4:0": {
+            "tier": "anchor",
+            "raw": 1,
+            "strict": 1,
+            "steps": 171,
+            "actions_sha256": "b4eccc126056be0d63c2b56dbfb14d448e1841e7acca3f00a59efc625e83b6f5"
+          },
+          "libero_object:1:1:0": {
+            "tier": "anchor",
+            "raw": 0,
+            "strict": 0,
+            "steps": 280,
+            "actions_sha256": "5b7c36b7a8eaa80d02fd4d309917bb91fadd57bb0391a9cf5aceec5951affa8a"
+          },
+          "libero_object:1:2:0": {
+            "tier": "anchor",
+            "raw": 1,
+            "strict": 1,
+            "steps": 229,
+            "actions_sha256": "6ffae921441e36b1514e148b41e0573b0cd0e01e58f4fcd311ec718fc6951356"
+          },
+          "libero_object:1:3:0": {
+            "tier": "anchor",
+            "raw": 1,
+            "strict": 1,
+            "steps": 189,
+            "actions_sha256": "18a1339fe7f9a775d56376c8b9a382de164cbabdf36c3126c650e19a0666d8b2"
+          },
+          "libero_object:1:4:0": {
+            "tier": "anchor",
+            "raw": 1,
+            "strict": 1,
+            "steps": 181,
+            "actions_sha256": "23fc6585ebda0ba52b46b8b07e7d4edac3f234fe12b3d4f767994d8be4abae0a"
+          }
+        }
+      },
+      "astra": {
+        "adapter": "50222be57911f942c4cf615ee6625ed68b588432c1a14777b6474e9450cbf299",
+        "records_sha256": "87c1f5c4571ab234e7ae4a24f469c58744a8a505a8d7e0ad569ad5e67782204d",
+        "checks": [
+          {
+            "episode_id": "libero_goal_swap_wide_dev:1:1157:0",
+            "arm": "astra",
+            "tier": "new",
+            "task_key": "libero_goal_swap:1",
+            "suite": "libero_goal_swap_wide_dev",
+            "task_id": 1,
+            "episode_seed": 1157,
+            "noise": 0,
+            "cluster": "1157",
+            "steps": 146,
+            "t": 146,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": false,
+            "touching": [],
+            "contacts": {
+              "akita_black_bowl_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              },
+              "flat_stove_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 0.1,
+            "seconds": 1.98
+          },
+          {
+            "episode_id": "libero_goal_swap_wide_dev:1:1162:0",
+            "arm": "astra",
+            "tier": "new",
+            "task_key": "libero_goal_swap:1",
+            "suite": "libero_goal_swap_wide_dev",
+            "task_id": 1,
+            "episode_seed": 1162,
+            "noise": 0,
+            "cluster": "1162",
+            "steps": 165,
+            "t": 165,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": false,
+            "touching": [],
+            "contacts": {
+              "akita_black_bowl_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              },
+              "flat_stove_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 1.3,
+            "seconds": 0.77
+          },
+          {
+            "episode_id": "libero_goal_swap_wide_dev:1:1164:0",
+            "arm": "astra",
+            "tier": "new",
+            "task_key": "libero_goal_swap:1",
+            "suite": "libero_goal_swap_wide_dev",
+            "task_id": 1,
+            "episode_seed": 1164,
+            "noise": 0,
+            "cluster": "1164",
+            "steps": 236,
+            "t": 236,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": false,
+            "touching": [],
+            "contacts": {
+              "akita_black_bowl_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              },
+              "flat_stove_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 0.6,
+            "seconds": 0.78
+          },
+          {
+            "episode_id": "libero_goal:1:5:0",
+            "arm": "astra",
+            "tier": "a",
+            "task_key": "libero_goal:1",
+            "suite": "libero_goal",
+            "task_id": 1,
+            "episode_seed": 5,
+            "noise": 0,
+            "cluster": "5",
+            "steps": 96,
+            "t": 96,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": false,
+            "touching": [],
+            "contacts": {
+              "akita_black_bowl_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              },
+              "flat_stove_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 2.5,
+            "seconds": 1.91
+          },
+          {
+            "episode_id": "libero_goal:1:6:0",
+            "arm": "astra",
+            "tier": "a",
+            "task_key": "libero_goal:1",
+            "suite": "libero_goal",
+            "task_id": 1,
+            "episode_seed": 6,
+            "noise": 0,
+            "cluster": "6",
+            "steps": 99,
+            "t": 99,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": false,
+            "touching": [],
+            "contacts": {
+              "akita_black_bowl_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              },
+              "flat_stove_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 1.6,
+            "seconds": 0.73
+          },
+          {
+            "episode_id": "libero_goal:1:7:0",
+            "arm": "astra",
+            "tier": "a",
+            "task_key": "libero_goal:1",
+            "suite": "libero_goal",
+            "task_id": 1,
+            "episode_seed": 7,
+            "noise": 0,
+            "cluster": "7",
+            "steps": 94,
+            "t": 94,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": false,
+            "touching": [],
+            "contacts": {
+              "akita_black_bowl_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              },
+              "flat_stove_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 7.2,
+            "seconds": 0.76
+          },
+          {
+            "episode_id": "libero_goal:1:8:0",
+            "arm": "astra",
+            "tier": "a",
+            "task_key": "libero_goal:1",
+            "suite": "libero_goal",
+            "task_id": 1,
+            "episode_seed": 8,
+            "noise": 0,
+            "cluster": "8",
+            "steps": 98,
+            "t": 98,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": false,
+            "touching": [],
+            "contacts": {
+              "akita_black_bowl_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              },
+              "flat_stove_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 0.9,
+            "seconds": 0.72
+          },
+          {
+            "episode_id": "libero_object:0:4:0",
+            "arm": "astra",
+            "tier": "anchor",
+            "task_key": "libero_object:0",
+            "suite": "libero_object",
+            "task_id": 0,
+            "episode_seed": 4,
+            "noise": 0,
+            "cluster": "4",
+            "steps": 269,
+            "t": 269,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": false,
+            "touching": [],
+            "contacts": {
+              "alphabet_soup_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              },
+              "basket_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 5.3,
+            "seconds": 1.9
+          },
+          {
+            "episode_id": "libero_object:1:1:0",
+            "arm": "astra",
+            "tier": "anchor",
+            "task_key": "libero_object:1",
+            "suite": "libero_object",
+            "task_id": 1,
+            "episode_seed": 1,
+            "noise": 0,
+            "cluster": "1",
+            "steps": 136,
+            "t": 136,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": false,
+            "touching": [],
+            "contacts": {
+              "cream_cheese_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              },
+              "basket_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 3.9,
+            "seconds": 1.89
+          },
+          {
+            "episode_id": "libero_object:1:2:0",
+            "arm": "astra",
+            "tier": "anchor",
+            "task_key": "libero_object:1",
+            "suite": "libero_object",
+            "task_id": 1,
+            "episode_seed": 2,
+            "noise": 0,
+            "cluster": "2",
+            "steps": 137,
+            "t": 137,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": false,
+            "touching": [],
+            "contacts": {
+              "cream_cheese_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              },
+              "basket_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 3.2,
+            "seconds": 0.74
+          },
+          {
+            "episode_id": "libero_object:1:4:0",
+            "arm": "astra",
+            "tier": "anchor",
+            "task_key": "libero_object:1",
+            "suite": "libero_object",
+            "task_id": 1,
+            "episode_seed": 4,
+            "noise": 0,
+            "cluster": "4",
+            "steps": 137,
+            "t": 137,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": false,
+            "touching": [],
+            "contacts": {
+              "cream_cheese_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              },
+              "basket_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 8.9,
+            "seconds": 0.73
+          }
+        ],
+        "results": {
+          "libero_goal_swap_wide_dev:1:1157:0": {
+            "tier": "new",
+            "raw": 1,
+            "strict": 1,
+            "steps": 146,
+            "actions_sha256": "90a4d25858f09d8e042e995f3823e9e98cbbac27f23272b31fb0eb9b181fa033"
+          },
+          "libero_goal_swap_wide_dev:1:1158:0": {
+            "tier": "new",
+            "raw": 0,
+            "strict": 0,
+            "steps": 300,
+            "actions_sha256": "2a5b2d272596cc16e017e1d38f6a9aede9f390bff6b32b5845518fa5febe4805"
+          },
+          "libero_goal_swap_wide_dev:1:1159:0": {
+            "tier": "new",
+            "raw": 0,
+            "strict": 0,
+            "steps": 300,
+            "actions_sha256": "990d52dc0d602f47d4032759f319b829a360d6336946711f6eb979aadaa981e2"
+          },
+          "libero_goal_swap_wide_dev:1:1160:0": {
+            "tier": "new",
+            "raw": 0,
+            "strict": 0,
+            "steps": 300,
+            "actions_sha256": "03d83f15de152b5e38825c5ea79cf69da94fd0ccd665d45a6cce34c2dd5fa894"
+          },
+          "libero_goal_swap_wide_dev:1:1162:0": {
+            "tier": "new",
+            "raw": 1,
+            "strict": 1,
+            "steps": 165,
+            "actions_sha256": "0e0e22f94b319dbde5dc4bdf4d24f5c78cc3ab09c2399cdf2c2c0d7f7fcf8b0a"
+          },
+          "libero_goal_swap_wide_dev:1:1164:0": {
+            "tier": "new",
+            "raw": 1,
+            "strict": 1,
+            "steps": 236,
+            "actions_sha256": "3a098b8646aa890952bb60ea678b28641c7664e519d98daf1843701571a51ba7"
+          },
+          "libero_goal:1:4:0": {
+            "tier": "a",
+            "raw": 0,
+            "strict": 0,
+            "steps": 300,
+            "actions_sha256": "e7b4c80ea0e894f5f32fbae63a05392643982a868248d2586b5fb8b5873b0c37"
+          },
+          "libero_goal:1:5:0": {
+            "tier": "a",
+            "raw": 1,
+            "strict": 1,
+            "steps": 96,
+            "actions_sha256": "85944ba5777bf4f1e45903f4f9bbecd475b3ec5332964dca8305c7c4241c5b1c"
+          },
+          "libero_goal:1:6:0": {
+            "tier": "a",
+            "raw": 1,
+            "strict": 1,
+            "steps": 99,
+            "actions_sha256": "325000f5907afd3665672f812ea33c3a3163af558a13ae7ed3ac1b270f3464b2"
+          },
+          "libero_goal:1:7:0": {
+            "tier": "a",
+            "raw": 1,
+            "strict": 1,
+            "steps": 94,
+            "actions_sha256": "c4064bbf7fb89a68cf9dc4a4419d28a902965a57938e1695306e097ad44b0bb8"
+          },
+          "libero_goal:1:8:0": {
+            "tier": "a",
+            "raw": 1,
+            "strict": 1,
+            "steps": 98,
+            "actions_sha256": "a4c8f1fad73c219cec162f1c9df749474f5dac8060660355eab680c37520a3c3"
+          },
+          "libero_goal:1:9:0": {
+            "tier": "a",
+            "raw": 0,
+            "strict": 0,
+            "steps": 300,
+            "actions_sha256": "1e48a79311a45d3a444629a0e9475018cf97d807e38b3b143e99c5d3644bdbb2"
+          },
+          "libero_object:0:3:0": {
+            "tier": "anchor",
+            "raw": 0,
+            "strict": 0,
+            "steps": 280,
+            "actions_sha256": "9045d6289c9f1974b439b8687593336e6d23fe0193080d4dedfaeab0bdfec855"
+          },
+          "libero_object:0:4:0": {
+            "tier": "anchor",
+            "raw": 1,
+            "strict": 1,
+            "steps": 269,
+            "actions_sha256": "d432cf1976174bc551c44711fb9c661f38cd24862c80c774ba1c8f7c87d5537e"
+          },
+          "libero_object:1:1:0": {
+            "tier": "anchor",
+            "raw": 1,
+            "strict": 1,
+            "steps": 136,
+            "actions_sha256": "3c7229568b4edd8d871c65cc8e64fdb455cd12374defb769ea420d30e1ea7e40"
+          },
+          "libero_object:1:2:0": {
+            "tier": "anchor",
+            "raw": 1,
+            "strict": 1,
+            "steps": 137,
+            "actions_sha256": "57c0cb9fdb4cadf8ab3b6357eeda1ee030456fa44505f660033f911285a41e19"
+          },
+          "libero_object:1:3:0": {
+            "tier": "anchor",
+            "raw": 0,
+            "strict": 0,
+            "steps": 280,
+            "actions_sha256": "21210c3407508d6d7ea3ab982c837fd63ef99400108b01bd4015eb1a83c2dfbf"
+          },
+          "libero_object:1:4:0": {
+            "tier": "anchor",
+            "raw": 1,
+            "strict": 1,
+            "steps": 137,
+            "actions_sha256": "c047320dd417ec635a41a666a459755f24c152804334c3e5571a558d6ab04bf0"
+          }
+        }
+      }
+    }
+  },
+  "prompt": "Edit a pi0.5 robot policy for LIBERO. The trained rank-32 LoRA S learned to put the bowl on the stove after a position swap. It may interfere with the old layout and other tasks. Choose six continuous gains for the LoRA weight deltas. Each gain multiplies B in B @ A across the specified expert layers, inclusive. 0 removes that update, 1 retains S, 1.5 amplifies it. Action and time projections stay unchanged.\nPaired simulator evidence for unchanged S and removing one group at a time. Each row has three lists of binary strict successes, in order [new swap, original goal, one unrelated object task]. Each list contains the same two scenes across rows. Maximize the equal-weight mean across the three tiers on unseen scenes. Small samples and interacting edits make simple extrapolation uncertain.\n{\"unchanged\": [[0, 0], [1, 0], [0, 1]], \"remove_attention_0_5\": [[1, 0], [1, 0], [0, 1]], \"remove_mlp_0_5\": [[1, 0], [1, 0], [0, 1]], \"remove_attention_6_11\": [[0, 1], [1, 0], [1, 1]], \"remove_mlp_6_11\": [[1, 0], [1, 0], [1, 1]], \"remove_attention_12_17\": [[1, 1], [1, 0], [1, 0]], \"remove_mlp_12_17\": [[0, 0], [0, 0], [0, 0]]}\nReturn ONLY a JSON array of six numbers in [0,1.5] in this order [\"attention_0_5\", \"mlp_0_5\", \"attention_6_11\", \"mlp_6_11\", \"attention_12_17\", \"mlp_12_17\"]. No tools or explanation.",
+  "dev": {
+    "identity": [
+      "877b3ec1130548b69af7f8aeef3ec9d3fc7738040f0b9beb490857ec970997ae",
+      "3369a435e95502fe160ccbead3e6e68ef5dd37d93373dc7e739bdbaf34043018",
+      [
+        [
+          "libero_goal:1:2:0",
+          2,
+          0,
+          "a",
+          "693179bc9bca46fc9d8e63b42bf3d88d32acc4b50c1dadf923fc3c2a6d52a4c4",
+          "put the bowl on the stove"
+        ],
+        [
+          "libero_goal:1:3:0",
+          3,
+          0,
+          "a",
+          "4c068e29968621b8392fdc2520eb2ef04ffb8f36d4aa024480f67478cd9afc38",
+          "put the bowl on the stove"
+        ],
+        [
+          "libero_goal_swap_wide_dev:1:1154:0",
+          1154,
+          0,
+          "new",
+          "e90d00f0583e92137c06ffd390fee60355013e8f98bd424b5fd54b4dd3e8e287",
+          "put the bowl on the stove"
+        ],
+        [
+          "libero_goal_swap_wide_dev:1:1155:0",
+          1155,
+          0,
+          "new",
+          "344b968a9a79b600b9cb1d4c8ebc1d569a1da58b64e80629588c999af3bc5875",
+          "put the bowl on the stove"
+        ],
+        [
+          "libero_object:0:1:0",
+          1,
+          0,
+          "anchor",
+          "6d2a538ae8430eb2d53bc14f8d6313c888d37367de021add84cfc8623f44b4e3",
+          "pick up the alphabet soup and place it in the basket"
+        ],
+        [
+          "libero_object:0:2:0",
+          2,
+          0,
+          "anchor",
+          "179fef74dd5828e08a3216d44a7a93b52531b0e56c3a511ed348dccafcd40299",
+          "pick up the alphabet soup and place it in the basket"
+        ]
+      ]
+    ],
+    "arms": {
+      "source": {
+        "adapter": "194db90f48a9d3808cc7ff835a37a544c7f7406fbe66188b430283ec158a5bc3",
+        "records_sha256": "317e99e835e39599f1df7d312f3ec3e54b4334ff4df6f4e70b47575672c18f2b",
+        "checks": [
+          {
+            "episode_id": "libero_goal:1:2:0",
+            "arm": "source",
+            "tier": "a",
+            "task_key": "libero_goal:1",
+            "suite": "libero_goal",
+            "task_id": 1,
+            "episode_seed": 2,
+            "noise": 0,
+            "cluster": "2",
+            "steps": 119,
+            "t": 119,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": false,
+            "touching": [],
+            "contacts": {
+              "akita_black_bowl_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              },
+              "flat_stove_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 5.2,
+            "seconds": 1.75
+          },
+          {
+            "episode_id": "libero_object:0:2:0",
+            "arm": "source",
+            "tier": "anchor",
+            "task_key": "libero_object:0",
+            "suite": "libero_object",
+            "task_id": 0,
+            "episode_seed": 2,
+            "noise": 0,
+            "cluster": "2",
+            "steps": 169,
+            "t": 169,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": false,
+            "touching": [],
+            "contacts": {
+              "alphabet_soup_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              },
+              "basket_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 0.3,
+            "seconds": 2.2
+          }
+        ],
+        "results": {
+          "libero_goal_swap_wide_dev:1:1154:0": {
+            "tier": "new",
+            "raw": 0,
+            "strict": 0,
+            "steps": 300,
+            "actions_sha256": "0875c5ab66da07f03a4ea7636c08ea00c002155599b035b04e035a00f62520ff"
+          },
+          "libero_goal_swap_wide_dev:1:1155:0": {
+            "tier": "new",
+            "raw": 0,
+            "strict": 0,
+            "steps": 300,
+            "actions_sha256": "2b828d8cec25f7c2dea77c0a9ee48b572945f70027aa14869ae4d94741ca13da"
+          },
+          "libero_goal:1:2:0": {
+            "tier": "a",
+            "raw": 1,
+            "strict": 1,
+            "steps": 119,
+            "actions_sha256": "66428d597c0368fbb83be30235c8d440f2058854981d7326f9f8700063a14080"
+          },
+          "libero_goal:1:3:0": {
+            "tier": "a",
+            "raw": 0,
+            "strict": 0,
+            "steps": 300,
+            "actions_sha256": "b0857424f05ee5b20ccf2002471206be7bb2096c65f972d68294f313f301752a"
+          },
+          "libero_object:0:1:0": {
+            "tier": "anchor",
+            "raw": 0,
+            "strict": 0,
+            "steps": 280,
+            "actions_sha256": "e267c613122f0e131fcc6692c3931760faaeddc92988d289f4ef66a6feb9f4ce"
+          },
+          "libero_object:0:2:0": {
+            "tier": "anchor",
+            "raw": 1,
+            "strict": 1,
+            "steps": 169,
+            "actions_sha256": "5fd36f6da1c88ea049f03da2ab126e17abb95e97d009e9ff15c6d6293e8b4a31"
+          }
+        }
+      },
+      "drop0": {
+        "adapter": "076217d794a20bc75365ab5c42be360bfabaf96f5940306a0161b6a9992a03b0",
+        "records_sha256": "b637228a6ed1337b846b038f572b20f0cfb39c580e35388aae77783ce35c0fd5",
+        "checks": [
+          {
+            "episode_id": "libero_goal_swap_wide_dev:1:1154:0",
+            "arm": "drop0",
+            "tier": "new",
+            "task_key": "libero_goal_swap:1",
+            "suite": "libero_goal_swap_wide_dev",
+            "task_id": 1,
+            "episode_seed": 1154,
+            "noise": 0,
+            "cluster": "1154",
+            "steps": 183,
+            "t": 183,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": false,
+            "touching": [],
+            "contacts": {
+              "akita_black_bowl_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              },
+              "flat_stove_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 0.0,
+            "seconds": 1.88
+          },
+          {
+            "episode_id": "libero_goal:1:2:0",
+            "arm": "drop0",
+            "tier": "a",
+            "task_key": "libero_goal:1",
+            "suite": "libero_goal",
+            "task_id": 1,
+            "episode_seed": 2,
+            "noise": 0,
+            "cluster": "2",
+            "steps": 165,
+            "t": 165,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": false,
+            "touching": [],
+            "contacts": {
+              "akita_black_bowl_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              },
+              "flat_stove_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 0.9,
+            "seconds": 1.8
+          },
+          {
+            "episode_id": "libero_object:0:2:0",
+            "arm": "drop0",
+            "tier": "anchor",
+            "task_key": "libero_object:0",
+            "suite": "libero_object",
+            "task_id": 0,
+            "episode_seed": 2,
+            "noise": 0,
+            "cluster": "2",
+            "steps": 175,
+            "t": 175,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": false,
+            "touching": [],
+            "contacts": {
+              "alphabet_soup_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              },
+              "basket_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 0.7,
+            "seconds": 1.92
+          }
+        ],
+        "results": {
+          "libero_goal_swap_wide_dev:1:1154:0": {
+            "tier": "new",
+            "raw": 1,
+            "strict": 1,
+            "steps": 183,
+            "actions_sha256": "a24fb0d3300ea1ea9366eeb79eacdd291fd8639147039691372e6b2005933426"
+          },
+          "libero_goal_swap_wide_dev:1:1155:0": {
+            "tier": "new",
+            "raw": 0,
+            "strict": 0,
+            "steps": 300,
+            "actions_sha256": "9139d569d53a720f056540465eeb2a1d4196ced4e384b0110973467f0ab281b0"
+          },
+          "libero_goal:1:2:0": {
+            "tier": "a",
+            "raw": 1,
+            "strict": 1,
+            "steps": 165,
+            "actions_sha256": "9871269442e05334ad1365e6c80eefc375a29ad87f2932ddc9397f0a18c5372a"
+          },
+          "libero_goal:1:3:0": {
+            "tier": "a",
+            "raw": 0,
+            "strict": 0,
+            "steps": 300,
+            "actions_sha256": "983d87b22eb3f624189e76790fc6f7badcc5d9fed13715fed295d4df44257a37"
+          },
+          "libero_object:0:1:0": {
+            "tier": "anchor",
+            "raw": 0,
+            "strict": 0,
+            "steps": 280,
+            "actions_sha256": "341d785203b5235d780079a176ce6a2eef3898c68e572a945fc00163f8af7f65"
+          },
+          "libero_object:0:2:0": {
+            "tier": "anchor",
+            "raw": 1,
+            "strict": 1,
+            "steps": 175,
+            "actions_sha256": "8533807338e7b80b38beba0aa806b0bc6b62a538c9b0b556860910b38a155d1f"
+          }
+        }
+      },
+      "drop1": {
+        "adapter": "7613be3cf20515ab815fd61a39e54fe20d023fb5a0f59398e719b071a981c229",
+        "records_sha256": "1bb29089e45e81ee50faa165e8cac978da11ad23d20652515dbe2d07f8636845",
+        "checks": [
+          {
+            "episode_id": "libero_goal_swap_wide_dev:1:1154:0",
+            "arm": "drop1",
+            "tier": "new",
+            "task_key": "libero_goal_swap:1",
+            "suite": "libero_goal_swap_wide_dev",
+            "task_id": 1,
+            "episode_seed": 1154,
+            "noise": 0,
+            "cluster": "1154",
+            "steps": 186,
+            "t": 186,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": false,
+            "touching": [],
+            "contacts": {
+              "akita_black_bowl_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              },
+              "flat_stove_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 0.0,
+            "seconds": 1.83
+          },
+          {
+            "episode_id": "libero_goal:1:2:0",
+            "arm": "drop1",
+            "tier": "a",
+            "task_key": "libero_goal:1",
+            "suite": "libero_goal",
+            "task_id": 1,
+            "episode_seed": 2,
+            "noise": 0,
+            "cluster": "2",
+            "steps": 117,
+            "t": 117,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": false,
+            "touching": [],
+            "contacts": {
+              "akita_black_bowl_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              },
+              "flat_stove_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 5.9,
+            "seconds": 1.83
+          },
+          {
+            "episode_id": "libero_object:0:2:0",
+            "arm": "drop1",
+            "tier": "anchor",
+            "task_key": "libero_object:0",
+            "suite": "libero_object",
+            "task_id": 0,
+            "episode_seed": 2,
+            "noise": 0,
+            "cluster": "2",
+            "steps": 176,
+            "t": 176,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": false,
+            "touching": [],
+            "contacts": {
+              "alphabet_soup_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              },
+              "basket_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 0.3,
+            "seconds": 1.93
+          }
+        ],
+        "results": {
+          "libero_goal_swap_wide_dev:1:1154:0": {
+            "tier": "new",
+            "raw": 1,
+            "strict": 1,
+            "steps": 186,
+            "actions_sha256": "2f8860c8c8fc38cc9806f6aa68d1990e34ea720e392f74dde7675b77c362ff80"
+          },
+          "libero_goal_swap_wide_dev:1:1155:0": {
+            "tier": "new",
+            "raw": 0,
+            "strict": 0,
+            "steps": 300,
+            "actions_sha256": "b25cc0d3d9baca136a5321a3101717777e74840759edd7e19a78353a01508ead"
+          },
+          "libero_goal:1:2:0": {
+            "tier": "a",
+            "raw": 1,
+            "strict": 1,
+            "steps": 117,
+            "actions_sha256": "a98bf9d7ca33bb0420467eeb23d59bf24c28d01402f730edaeead9ae388ef860"
+          },
+          "libero_goal:1:3:0": {
+            "tier": "a",
+            "raw": 0,
+            "strict": 0,
+            "steps": 300,
+            "actions_sha256": "7fde1f417d1ab31cad33d7f4f93cdf14f8746548e802cfa7cc79df286cd4f068"
+          },
+          "libero_object:0:1:0": {
+            "tier": "anchor",
+            "raw": 0,
+            "strict": 0,
+            "steps": 280,
+            "actions_sha256": "85fc8b237f7e989a64d7a132c7f5ebaadc2cccb38664afcf4c9de9af7c2ee056"
+          },
+          "libero_object:0:2:0": {
+            "tier": "anchor",
+            "raw": 1,
+            "strict": 1,
+            "steps": 176,
+            "actions_sha256": "01b587c872c137c209336fd3e4db303bfdc0b6d5fcb704bfbd0147fcaa726e72"
+          }
+        }
+      },
+      "drop2": {
+        "adapter": "201b485a4aebe9859adccd5d80c2ab7c92b1be650faaed25bb356839ec297e97",
+        "records_sha256": "453db9f2eec5e4becc79b7449a5d6661ce000aeb6330bf3d191a3bc37dcf055b",
+        "checks": [
+          {
+            "episode_id": "libero_goal_swap_wide_dev:1:1155:0",
+            "arm": "drop2",
+            "tier": "new",
+            "task_key": "libero_goal_swap:1",
+            "suite": "libero_goal_swap_wide_dev",
+            "task_id": 1,
+            "episode_seed": 1155,
+            "noise": 0,
+            "cluster": "1155",
+            "steps": 228,
+            "t": 228,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": false,
+            "touching": [],
+            "contacts": {
+              "akita_black_bowl_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              },
+              "flat_stove_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 1.0,
+            "seconds": 1.73
+          },
+          {
+            "episode_id": "libero_goal:1:2:0",
+            "arm": "drop2",
+            "tier": "a",
+            "task_key": "libero_goal:1",
+            "suite": "libero_goal",
+            "task_id": 1,
+            "episode_seed": 2,
+            "noise": 0,
+            "cluster": "2",
+            "steps": 107,
+            "t": 107,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": false,
+            "touching": [],
+            "contacts": {
+              "akita_black_bowl_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              },
+              "flat_stove_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 5.1,
+            "seconds": 1.77
+          },
+          {
+            "episode_id": "libero_object:0:1:0",
+            "arm": "drop2",
+            "tier": "anchor",
+            "task_key": "libero_object:0",
+            "suite": "libero_object",
+            "task_id": 0,
+            "episode_seed": 1,
+            "noise": 0,
+            "cluster": "1",
+            "steps": 218,
+            "t": 218,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": false,
+            "touching": [],
+            "contacts": {
+              "alphabet_soup_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              },
+              "basket_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 0.2,
+            "seconds": 1.81
+          },
+          {
+            "episode_id": "libero_object:0:2:0",
+            "arm": "drop2",
+            "tier": "anchor",
+            "task_key": "libero_object:0",
+            "suite": "libero_object",
+            "task_id": 0,
+            "episode_seed": 2,
+            "noise": 0,
+            "cluster": "2",
+            "steps": 171,
+            "t": 171,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": false,
+            "touching": [],
+            "contacts": {
+              "alphabet_soup_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              },
+              "basket_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 0.1,
+            "seconds": 0.72
+          }
+        ],
+        "results": {
+          "libero_goal_swap_wide_dev:1:1154:0": {
+            "tier": "new",
+            "raw": 0,
+            "strict": 0,
+            "steps": 300,
+            "actions_sha256": "e5fb55f9bb93e31a8c3839eeb5bd36142900b0a8fe963ceeecb261caa172dd7d"
+          },
+          "libero_goal_swap_wide_dev:1:1155:0": {
+            "tier": "new",
+            "raw": 1,
+            "strict": 1,
+            "steps": 228,
+            "actions_sha256": "1e91f9b19190def0fe861fa825e9194f0246423c3d568f2040b2093a438d8e81"
+          },
+          "libero_goal:1:2:0": {
+            "tier": "a",
+            "raw": 1,
+            "strict": 1,
+            "steps": 107,
+            "actions_sha256": "a2204611f9a2e08a7338c9f26906460cae0aee2be00a0d6d4161df50fb182383"
+          },
+          "libero_goal:1:3:0": {
+            "tier": "a",
+            "raw": 0,
+            "strict": 0,
+            "steps": 300,
+            "actions_sha256": "dc43e167316fc7da975b2c2b6459f4a18ea2eaa046b91f9ace4c495bee9a435c"
+          },
+          "libero_object:0:1:0": {
+            "tier": "anchor",
+            "raw": 1,
+            "strict": 1,
+            "steps": 218,
+            "actions_sha256": "3c8d6834813221bcb9a5a784efaf85a15ed65dcf70c36adcdc1d8536636a588f"
+          },
+          "libero_object:0:2:0": {
+            "tier": "anchor",
+            "raw": 1,
+            "strict": 1,
+            "steps": 171,
+            "actions_sha256": "f209d58c9dd0d65d1f248f8eb7e098a6fc979344d7906a60ab5ea43121f6c230"
+          }
+        }
+      },
+      "drop3": {
+        "adapter": "24920369d7372736b70d23a2410c0b8291decaf25531130d003a9feb5ba0c8b7",
+        "records_sha256": "b4935750ba57aeffba6fba8720daec6f4865af0eab9524eb73345073a50678ad",
+        "checks": [
+          {
+            "episode_id": "libero_goal_swap_wide_dev:1:1154:0",
+            "arm": "drop3",
+            "tier": "new",
+            "task_key": "libero_goal_swap:1",
+            "suite": "libero_goal_swap_wide_dev",
+            "task_id": 1,
+            "episode_seed": 1154,
+            "noise": 0,
+            "cluster": "1154",
+            "steps": 252,
+            "t": 252,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": false,
+            "touching": [],
+            "contacts": {
+              "akita_black_bowl_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              },
+              "flat_stove_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 0.7,
+            "seconds": 1.66
+          },
+          {
+            "episode_id": "libero_goal:1:2:0",
+            "arm": "drop3",
+            "tier": "a",
+            "task_key": "libero_goal:1",
+            "suite": "libero_goal",
+            "task_id": 1,
+            "episode_seed": 2,
+            "noise": 0,
+            "cluster": "2",
+            "steps": 114,
+            "t": 114,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": false,
+            "touching": [],
+            "contacts": {
+              "akita_black_bowl_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              },
+              "flat_stove_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 4.1,
+            "seconds": 2.1
+          },
+          {
+            "episode_id": "libero_object:0:1:0",
+            "arm": "drop3",
+            "tier": "anchor",
+            "task_key": "libero_object:0",
+            "suite": "libero_object",
+            "task_id": 0,
+            "episode_seed": 1,
+            "noise": 0,
+            "cluster": "1",
+            "steps": 173,
+            "t": 173,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": false,
+            "touching": [],
+            "contacts": {
+              "alphabet_soup_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              },
+              "basket_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 0.9,
+            "seconds": 2.15
+          },
+          {
+            "episode_id": "libero_object:0:2:0",
+            "arm": "drop3",
+            "tier": "anchor",
+            "task_key": "libero_object:0",
+            "suite": "libero_object",
+            "task_id": 0,
+            "episode_seed": 2,
+            "noise": 0,
+            "cluster": "2",
+            "steps": 169,
+            "t": 169,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": false,
+            "touching": [],
+            "contacts": {
+              "alphabet_soup_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              },
+              "basket_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 4.7,
+            "seconds": 0.82
+          }
+        ],
+        "results": {
+          "libero_goal_swap_wide_dev:1:1154:0": {
+            "tier": "new",
+            "raw": 1,
+            "strict": 1,
+            "steps": 252,
+            "actions_sha256": "eb45441a142be96670421a02126cc80277cba3cc6060c7d15da193c514a7cdd3"
+          },
+          "libero_goal_swap_wide_dev:1:1155:0": {
+            "tier": "new",
+            "raw": 0,
+            "strict": 0,
+            "steps": 300,
+            "actions_sha256": "6bf9dff6dde2a930b9cdcf30033a2251c4ed9b11122e714530da981bb9c6f204"
+          },
+          "libero_goal:1:2:0": {
+            "tier": "a",
+            "raw": 1,
+            "strict": 1,
+            "steps": 114,
+            "actions_sha256": "620edcaf8d22e638e1f7f35d7315e1813738b3bfec06d1699142e3794aa3433e"
+          },
+          "libero_goal:1:3:0": {
+            "tier": "a",
+            "raw": 0,
+            "strict": 0,
+            "steps": 300,
+            "actions_sha256": "d773a309f3ab8b2daa879f6f62fa311516b5a7f681ffc965a8438a567fc5e3d2"
+          },
+          "libero_object:0:1:0": {
+            "tier": "anchor",
+            "raw": 1,
+            "strict": 1,
+            "steps": 173,
+            "actions_sha256": "fd939e7b7db96c26ffd38995fc01e004dbf55c0d87a9a03aaf5dae6df4feb74f"
+          },
+          "libero_object:0:2:0": {
+            "tier": "anchor",
+            "raw": 1,
+            "strict": 1,
+            "steps": 169,
+            "actions_sha256": "b31d1c67f06be230db75bfb492d1de5b4cc165522df7cef0d2a4524164dad810"
+          }
+        }
+      },
+      "drop4": {
+        "adapter": "4e04be979ca7563aa60b8e47c31e5fd8a7fb9b00fa2a6ed7d162e6b8814bf990",
+        "records_sha256": "0e793dbdeb7e7a07a04ef1ba7d0289b3476af50446067a4acde089abb993d164",
+        "checks": [
+          {
+            "episode_id": "libero_goal_swap_wide_dev:1:1154:0",
+            "arm": "drop4",
+            "tier": "new",
+            "task_key": "libero_goal_swap:1",
+            "suite": "libero_goal_swap_wide_dev",
+            "task_id": 1,
+            "episode_seed": 1154,
+            "noise": 0,
+            "cluster": "1154",
+            "steps": 164,
+            "t": 164,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": false,
+            "touching": [],
+            "contacts": {
+              "akita_black_bowl_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              },
+              "flat_stove_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 0.3,
+            "seconds": 2.08
+          },
+          {
+            "episode_id": "libero_goal_swap_wide_dev:1:1155:0",
+            "arm": "drop4",
+            "tier": "new",
+            "task_key": "libero_goal_swap:1",
+            "suite": "libero_goal_swap_wide_dev",
+            "task_id": 1,
+            "episode_seed": 1155,
+            "noise": 0,
+            "cluster": "1155",
+            "steps": 294,
+            "t": 294,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": false,
+            "touching": [],
+            "contacts": {
+              "akita_black_bowl_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              },
+              "flat_stove_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 0.5,
+            "seconds": 0.79
+          },
+          {
+            "episode_id": "libero_goal:1:2:0",
+            "arm": "drop4",
+            "tier": "a",
+            "task_key": "libero_goal:1",
+            "suite": "libero_goal",
+            "task_id": 1,
+            "episode_seed": 2,
+            "noise": 0,
+            "cluster": "2",
+            "steps": 97,
+            "t": 97,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": false,
+            "touching": [],
+            "contacts": {
+              "akita_black_bowl_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              },
+              "flat_stove_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 5.5,
+            "seconds": 2.0
+          },
+          {
+            "episode_id": "libero_object:0:1:0",
+            "arm": "drop4",
+            "tier": "anchor",
+            "task_key": "libero_object:0",
+            "suite": "libero_object",
+            "task_id": 0,
+            "episode_seed": 1,
+            "noise": 0,
+            "cluster": "1",
+            "steps": 214,
+            "t": 214,
+            "recheck_steps": 10,
+            "strict": 1,
+            "error": null,
+            "goal_at_restore": true,
+            "arm_held": true,
+            "goal_holds": true,
+            "contact": false,
+            "touching": [],
+            "contacts": {
+              "alphabet_soup_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              },
+              "basket_1": {
+                "contacts": 0,
+                "min_dist": null,
+                "force": null,
+                "max_force": null
+              }
+            },
+            "eef_drift_mm": 0.1,
+            "seconds": 2.2
+          }
+        ],
+        "results": {
+          "libero_goal_swap_wide_dev:1:1154:0": {
+            "tier": "new",
+            "raw": 1,
+            "strict": 1,
+            "steps": 164,
+            "actions_sha256": "cf0d9ce0cbdd64cc52c535ab6b6cd1d479c503b144ca0584bb6b575e0893fc9d"
+          },
+          "libero_goal_swap_wide_dev:1:1155:0": {
+            "tier": "new",
+            "raw": 1,
+            "strict": 1,
+            "steps": 294,
+            "actions_sha256": "8f70c8849942160e523b54006a83a699bb7bdb5ce3f7bd07b1fb8889bbdf4415"
+          },
+          "libero_goal:1:2:0": {
+            "tier": "a",
+            "raw": 1,
+            "strict": 1,
+            "steps": 97,
+            "actions_sha256": "acd77c8b963cf1b7f0e5664cf6348e94d6aa59457744fe4a33c8d2203df2c448"
+          },
+          "libero_goal:1:3:0": {
+            "tier": "a",
+            "raw": 0,
+            "strict": 0,
+            "steps": 300,
+            "actions_sha256": "a7f474056ecec064bb42f85e11ce8a1ea6167401ab99b624e1e97c6e6cfb0a68"
+          },
+          "libero_object:0:1:0": {
+            "tier": "anchor",
+            "raw": 1,
+            "strict": 1,
+            "steps": 214,
+            "actions_sha256": "67c104e7fe8023d9479a2b6e94cb78590a5d55e11709e0cccfd02d152b375928"
+          },
+          "libero_object:0:2:0": {
+            "tier": "anchor",
+            "raw": 0,
+            "strict": 0,
+            "steps": 280,
+            "actions_sha256": "e5b7330f1dc9f21d4031f9224dbad89d3bd05def5fce4eacc8ebd37c697f8844"
+          }
+        }
+      },
+      "drop5": {
+        "adapter": "277550be8bcf40b74b6122dd11235d67f6de2fd205945d5e10b27c92e891c53c",
+        "records_sha256": "0407462f6ede7848fa6ed0551738ce547e9e98a6733eb253485a2bcc8d3616b5",
+        "checks": [],
+        "results": {
+          "libero_goal_swap_wide_dev:1:1154:0": {
+            "tier": "new",
+            "raw": 0,
+            "strict": 0,
+            "steps": 300,
+            "actions_sha256": "cf57e40ddbd6e2c8d0a2091367dd4d0a2330d337bf370605bc187ea7339b3b89"
+          },
+          "libero_goal_swap_wide_dev:1:1155:0": {
+            "tier": "new",
+            "raw": 0,
+            "strict": 0,
+            "steps": 300,
+            "actions_sha256": "8bff0eaefbcd251fe91c507966ce5c984c51c0057736a43491c6910ee636fe1f"
+          },
+          "libero_goal:1:2:0": {
+            "tier": "a",
+            "raw": 0,
+            "strict": 0,
+            "steps": 300,
+            "actions_sha256": "5aff226f55e65936211013d99f505a6ad7282814b7b73035e2756ae5c58a0876"
+          },
+          "libero_goal:1:3:0": {
+            "tier": "a",
+            "raw": 0,
+            "strict": 0,
+            "steps": 300,
+            "actions_sha256": "3f3bbf5cd9616e5425cb2217dd13ee982300226d55b05b2ba2ae7f514e3d45f2"
+          },
+          "libero_object:0:1:0": {
+            "tier": "anchor",
+            "raw": 0,
+            "strict": 0,
+            "steps": 280,
+            "actions_sha256": "670b1a78358abf1ae6da604e321d5d72a4a0ea615e5ff70fca3abac2ed0456b3"
+          },
+          "libero_object:0:2:0": {
+            "tier": "anchor",
+            "raw": 0,
+            "strict": 0,
+            "steps": 280,
+            "actions_sha256": "b1cf2102f107bce0d0b5244759c39227be6ebd7b392fbb68b724af55446bd843"
+          }
+        }
+      }
+    }
+  }
+}
