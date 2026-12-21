@@ -1,0 +1,572 @@
+{
+  "scope": "post hoc development diagnostic only, no tray in any scene",
+  "device": "cuda",
+  "source_replay_checked": true,
+  "checkpoint": "0fec00a5cd34de817136092436228fb4542a7c207b790ec97ccc99d5fb906361",
+  "script": "b4c52478f105be40f27e1cd23553c180994d8aab8dc915e90bd0c9e0e15486bd",
+  "design": "6a7ea8651e799e27ba0c19119196f8785559488ee964d6d959cfac3dd6e4f46f",
+  "tasks": {
+    "pickup": "Pick up the yellow block",
+    "tray": "Put the cube on the tray"
+  },
+  "colors": {
+    "yellow": [
+      1,
+      1,
+      0,
+      1
+    ],
+    "black": [
+      0.1,
+      0.1,
+      0.1,
+      1
+    ]
+  },
+  "cells": {
+    "yellow_pickup": {
+      "episodes": [
+        {
+          "seed": 201,
+          "shadow": false,
+          "xy": [
+            0.3745366930961609,
+            0.2018316686153412
+          ],
+          "success": false,
+          "jitter": 1.1886979910225377,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.08253382123877813,
+          "image_sha256": "4cc0a2442412cf3d6781b52a9747fd80de36169bb4fcc06052750baedf94ce70",
+          "commands_sha256": "4cb775b1e9614eba70916a41cafacd0acb11e2603a92842d430cdfd114c988b3"
+        },
+        {
+          "seed": 201,
+          "shadow": true,
+          "xy": [
+            0.3745366930961609,
+            0.2018316686153412
+          ],
+          "success": false,
+          "jitter": 1.6525120061569498,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.04584310835201785,
+          "image_sha256": "bb07d85472441f3ee534579480e79151b759f9e1d4505c2a56d47d8c8ea036db",
+          "commands_sha256": "77312fa09afb9e9f8bee5497f4308f97f18fd3080e6833555c9a5a32c0407316"
+        },
+        {
+          "seed": 202,
+          "shadow": false,
+          "xy": [
+            0.34231436252593994,
+            0.1971827894449234
+          ],
+          "success": false,
+          "jitter": 1.2033880126225165,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.090620251159372,
+          "image_sha256": "8748234235792f267347c5ca26e81dbcfa3cbe1e54ea6de36849e8e24ca91af5",
+          "commands_sha256": "a8c4c3a9891810f2d972b1985605078ffd50645d4e9217ed4e003429bf67776c"
+        },
+        {
+          "seed": 202,
+          "shadow": true,
+          "xy": [
+            0.34231436252593994,
+            0.1971827894449234
+          ],
+          "success": false,
+          "jitter": 1.7169418015887745,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.05929738168877741,
+          "image_sha256": "c80332e959ff817671ff4b620fdfe8550f9b471c096141c3a48c8199b8b91045",
+          "commands_sha256": "dd8280d9ca5e97906a71ea8a68cb5ca05d1367aa5abf9f1c2547731ad86e47d2"
+        },
+        {
+          "seed": 203,
+          "shadow": false,
+          "xy": [
+            0.3640471398830414,
+            0.19221539795398712
+          ],
+          "success": false,
+          "jitter": 1.202099434948322,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.09227849772204316,
+          "image_sha256": "cde6722e6f83e9cd80d68d0cf337198e3143d07c0e4cb726ae107d4aa6bd1dd3",
+          "commands_sha256": "dc00c4d54a726b554b968ba977198a366da1e9107730832704ed4c80d7e01830"
+        },
+        {
+          "seed": 203,
+          "shadow": true,
+          "xy": [
+            0.3640471398830414,
+            0.19221539795398712
+          ],
+          "success": false,
+          "jitter": 1.6481212588786487,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.05633653136813443,
+          "image_sha256": "12f8b223f349e6c2f6228f3024875e1d7589b422210f96ee89e7c16bc11dd2d2",
+          "commands_sha256": "90bfb214589d511dbc1d42195f684fc1017f8ef0e7119b6f028fe6f920227758"
+        },
+        {
+          "seed": 204,
+          "shadow": false,
+          "xy": [
+            0.35182175040245056,
+            0.21559876203536987
+          ],
+          "success": false,
+          "jitter": 1.2124878030727344,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.04905508302994089,
+          "image_sha256": "574d53e161e04241a9ac1ef9031ddf96998a9746595e47f112f6117ebb76dc87",
+          "commands_sha256": "9397733f221a8ad3b0e818536541b402c17371d1f6745d250c2d5741c528268b"
+        },
+        {
+          "seed": 204,
+          "shadow": true,
+          "xy": [
+            0.35182175040245056,
+            0.21559876203536987
+          ],
+          "success": false,
+          "jitter": 1.7329960495713623,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.047554350307708,
+          "image_sha256": "49eba9e896b9e3b207ac968c4433c8300d9f0bdf657d091bc8a0efb7c4be7164",
+          "commands_sha256": "3a2c5d11685d239893eb972987eb837f98ad3e7e478737c0e9f7665570165d64"
+        }
+      ],
+      "successes": 0,
+      "touched": 0,
+      "mean_distance_m": 0.06543987810834648,
+      "mean_jitter": 1.4446555447327307
+    },
+    "yellow_tray": {
+      "episodes": [
+        {
+          "seed": 201,
+          "shadow": false,
+          "xy": [
+            0.3745366930961609,
+            0.2018316686153412
+          ],
+          "success": false,
+          "jitter": 1.2514110184661222,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.11269884742398259,
+          "image_sha256": "4cc0a2442412cf3d6781b52a9747fd80de36169bb4fcc06052750baedf94ce70",
+          "commands_sha256": "edad0da40c6e0bcec521f57ed048b524627eb0177febdb044f9902e5ec9476f3"
+        },
+        {
+          "seed": 201,
+          "shadow": true,
+          "xy": [
+            0.3745366930961609,
+            0.2018316686153412
+          ],
+          "success": false,
+          "jitter": 0.18048220850721167,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.2605884817209724,
+          "image_sha256": "bb07d85472441f3ee534579480e79151b759f9e1d4505c2a56d47d8c8ea036db",
+          "commands_sha256": "e2ec7d6488661b5eaf705e4cf4117131d42c3757d4557c896edb4b280865c3e9"
+        },
+        {
+          "seed": 202,
+          "shadow": false,
+          "xy": [
+            0.34231436252593994,
+            0.1971827894449234
+          ],
+          "success": false,
+          "jitter": 1.2895453646871384,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.11663952491058598,
+          "image_sha256": "8748234235792f267347c5ca26e81dbcfa3cbe1e54ea6de36849e8e24ca91af5",
+          "commands_sha256": "74333b1d53d1ace442e5c82831946769d02d5bc01ce38b119c6f556cab31534d"
+        },
+        {
+          "seed": 202,
+          "shadow": true,
+          "xy": [
+            0.34231436252593994,
+            0.1971827894449234
+          ],
+          "success": false,
+          "jitter": 0.19167070554239304,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.2486378758995676,
+          "image_sha256": "c80332e959ff817671ff4b620fdfe8550f9b471c096141c3a48c8199b8b91045",
+          "commands_sha256": "e6c58c4c0e2aabccf0764e4e84bcbfde2e7381589d3d4c94b871f5e3f483400c"
+        },
+        {
+          "seed": 203,
+          "shadow": false,
+          "xy": [
+            0.3640471398830414,
+            0.19221539795398712
+          ],
+          "success": false,
+          "jitter": 1.2657535491220127,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.10590045008212279,
+          "image_sha256": "cde6722e6f83e9cd80d68d0cf337198e3143d07c0e4cb726ae107d4aa6bd1dd3",
+          "commands_sha256": "bfe650b07dda1aa8a8c1da63b1990e54cb9553ac774bf2a1092037a37154c778"
+        },
+        {
+          "seed": 203,
+          "shadow": true,
+          "xy": [
+            0.3640471398830414,
+            0.19221539795398712
+          ],
+          "success": false,
+          "jitter": 0.19095190100214887,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.25042396759887975,
+          "image_sha256": "12f8b223f349e6c2f6228f3024875e1d7589b422210f96ee89e7c16bc11dd2d2",
+          "commands_sha256": "e077afb240b06411c03e1776bae6a93d2f3bc0380aea757be365fbf162004058"
+        },
+        {
+          "seed": 204,
+          "shadow": false,
+          "xy": [
+            0.35182175040245056,
+            0.21559876203536987
+          ],
+          "success": false,
+          "jitter": 1.3189380514577418,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.07872400846955836,
+          "image_sha256": "574d53e161e04241a9ac1ef9031ddf96998a9746595e47f112f6117ebb76dc87",
+          "commands_sha256": "4199557e364dda930e85dde441c1b48f49d27002e4317248624a02e090ea9a71"
+        },
+        {
+          "seed": 204,
+          "shadow": true,
+          "xy": [
+            0.35182175040245056,
+            0.21559876203536987
+          ],
+          "success": false,
+          "jitter": 0.18736517975912365,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.2667041197866925,
+          "image_sha256": "49eba9e896b9e3b207ac968c4433c8300d9f0bdf657d091bc8a0efb7c4be7164",
+          "commands_sha256": "4a803a27fe070e667313946229a0f13a059ce8d8120cdc72e4c18e9c1e33f24f"
+        }
+      ],
+      "successes": 0,
+      "touched": 0,
+      "mean_distance_m": 0.18003965948654524,
+      "mean_jitter": 0.7345147473179865
+    },
+    "black_pickup": {
+      "episodes": [
+        {
+          "seed": 201,
+          "shadow": false,
+          "xy": [
+            0.3745366930961609,
+            0.2018316686153412
+          ],
+          "success": false,
+          "jitter": 1.18523309428748,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.07801281700639064,
+          "image_sha256": "aaac9aa8b35221bbe44b4b1abf0da84435220858155db4005d081f4b8b50754d",
+          "commands_sha256": "163cda01d069871f22e5d4b33b7d2a9096b217d66d5c6d07c574d3e987fcb7e4"
+        },
+        {
+          "seed": 201,
+          "shadow": true,
+          "xy": [
+            0.3745366930961609,
+            0.2018316686153412
+          ],
+          "success": false,
+          "jitter": 1.5955092836046751,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.05735793560211017,
+          "image_sha256": "90ccb9ece02ca6e1173a419f2c6c1a6a41f9b500223c5358794c916f526d17ac",
+          "commands_sha256": "15e849d7ccd0d0d6cfb72c33e3ebe6b2afda38650098a380db4558979e823b93"
+        },
+        {
+          "seed": 202,
+          "shadow": false,
+          "xy": [
+            0.34231436252593994,
+            0.1971827894449234
+          ],
+          "success": false,
+          "jitter": 1.2048264961998998,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.0959230141275921,
+          "image_sha256": "b91e91c3d3204788a06fa190068d09353a78ec07287e9cd8fbbbaf45b7d6fdca",
+          "commands_sha256": "6cbbf050ea00b7dca33b54e7935d98bb8d72e28eb28cf75c2a13364e86136ad3"
+        },
+        {
+          "seed": 202,
+          "shadow": true,
+          "xy": [
+            0.34231436252593994,
+            0.1971827894449234
+          ],
+          "success": false,
+          "jitter": 1.7256750472563942,
+          "peak_m": 0.003239220073330752,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 1,
+          "min_gripper_distance_m": 0.024611227610851993,
+          "image_sha256": "14662442b199460c943a333dca1a3b331997e9e834caccf9a2bdfa323160ff8b",
+          "commands_sha256": "773ccd3c17df23553d3f8eb5652890eb26be0066cbae4f43cad10bd75bd55c6f"
+        },
+        {
+          "seed": 203,
+          "shadow": false,
+          "xy": [
+            0.3640471398830414,
+            0.19221539795398712
+          ],
+          "success": false,
+          "jitter": 1.2052936932115899,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.08777100623452859,
+          "image_sha256": "11e9d1cea7135b8aa1c54110cdb460b9965991ecfb1e403f1dcfe6a76bdeca8e",
+          "commands_sha256": "737f5665671d604979f624f459a1b880edee4347cdb9ca9edbaa74347c0a5de9"
+        },
+        {
+          "seed": 203,
+          "shadow": true,
+          "xy": [
+            0.3640471398830414,
+            0.19221539795398712
+          ],
+          "success": false,
+          "jitter": 1.7233202049770615,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.027686313006735696,
+          "image_sha256": "17df6eb251848d11b6a7d1be5fbaaf9189eb7c5bfc3e6fe56ff0e26eaedee7ad",
+          "commands_sha256": "f2294f4318d25af45cde8a5d7edc0f778a2c505dc1b0482d76f8d0b30ebb066d"
+        },
+        {
+          "seed": 204,
+          "shadow": false,
+          "xy": [
+            0.35182175040245056,
+            0.21559876203536987
+          ],
+          "success": false,
+          "jitter": 1.2210750919587845,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.06494677749648851,
+          "image_sha256": "1acebdce8eb2bc4a5e6f781e2a85d90916058c0e89877a343ee13eaed182f6e3",
+          "commands_sha256": "4162939eb3b727eeead57011bcfa902bf9c2425fe66cc5d41716ae0288c0d60f"
+        },
+        {
+          "seed": 204,
+          "shadow": true,
+          "xy": [
+            0.35182175040245056,
+            0.21559876203536987
+          ],
+          "success": false,
+          "jitter": 1.6443582213353343,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.042052411528867406,
+          "image_sha256": "5eecd0b83ef0d6c7ded2d75599e9adbb249ad778cc85a0be846ea513bc9ee699",
+          "commands_sha256": "d8a6e7368b9bdf7c12a54a975ab8127f1392bfff197a98840e68b1dacba8872d"
+        }
+      ],
+      "successes": 0,
+      "touched": 1,
+      "mean_distance_m": 0.05979518782669564,
+      "mean_jitter": 1.4381613916039024
+    },
+    "black_tray": {
+      "episodes": [
+        {
+          "seed": 201,
+          "shadow": false,
+          "xy": [
+            0.3745366930961609,
+            0.2018316686153412
+          ],
+          "success": false,
+          "jitter": 1.252620074237885,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.11886193471280686,
+          "image_sha256": "aaac9aa8b35221bbe44b4b1abf0da84435220858155db4005d081f4b8b50754d",
+          "commands_sha256": "f104b4050dc511554dbff6b16bbb2ace5936fcd22f3378ed7070db48ce5e5dd3"
+        },
+        {
+          "seed": 201,
+          "shadow": true,
+          "xy": [
+            0.3745366930961609,
+            0.2018316686153412
+          ],
+          "success": false,
+          "jitter": 0.1813130668252522,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.2719117892580287,
+          "image_sha256": "90ccb9ece02ca6e1173a419f2c6c1a6a41f9b500223c5358794c916f526d17ac",
+          "commands_sha256": "733d7db855505ec4ee6bdca0ea1cb99c1451d51da9681de89579f94594c0aef0"
+        },
+        {
+          "seed": 202,
+          "shadow": false,
+          "xy": [
+            0.34231436252593994,
+            0.1971827894449234
+          ],
+          "success": false,
+          "jitter": 1.297974140966101,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.10956315445722178,
+          "image_sha256": "b91e91c3d3204788a06fa190068d09353a78ec07287e9cd8fbbbaf45b7d6fdca",
+          "commands_sha256": "a2f2dbdfb654cc75f9d15fe0e9941ff8903533c7ff494de139e88183699ca02b"
+        },
+        {
+          "seed": 202,
+          "shadow": true,
+          "xy": [
+            0.34231436252593994,
+            0.1971827894449234
+          ],
+          "success": false,
+          "jitter": 0.19019096757399548,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.24972564479506953,
+          "image_sha256": "14662442b199460c943a333dca1a3b331997e9e834caccf9a2bdfa323160ff8b",
+          "commands_sha256": "467d64d3d7fb893bbb212cc2c13bfc4d50036ad20f4cc705061a46a06c364e09"
+        },
+        {
+          "seed": 203,
+          "shadow": false,
+          "xy": [
+            0.3640471398830414,
+            0.19221539795398712
+          ],
+          "success": false,
+          "jitter": 1.2803109692215477,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.11411177656303353,
+          "image_sha256": "11e9d1cea7135b8aa1c54110cdb460b9965991ecfb1e403f1dcfe6a76bdeca8e",
+          "commands_sha256": "a4e3a59a235ad1a364e222645f6d9a58554581f6829e7265afcd8794af1862da"
+        },
+        {
+          "seed": 203,
+          "shadow": true,
+          "xy": [
+            0.3640471398830414,
+            0.19221539795398712
+          ],
+          "success": false,
+          "jitter": 0.19200503929544707,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.26238313301867505,
+          "image_sha256": "17df6eb251848d11b6a7d1be5fbaaf9189eb7c5bfc3e6fe56ff0e26eaedee7ad",
+          "commands_sha256": "d6bc54b1090c2f0d9dbff8499ea1955837d927e51ecfc2c32a69c3db15ddf6b0"
+        },
+        {
+          "seed": 204,
+          "shadow": false,
+          "xy": [
+            0.35182175040245056,
+            0.21559876203536987
+          ],
+          "success": false,
+          "jitter": 1.3236366222339049,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.08637331127786012,
+          "image_sha256": "1acebdce8eb2bc4a5e6f781e2a85d90916058c0e89877a343ee13eaed182f6e3",
+          "commands_sha256": "cf4d5ce85a918345d7b3a3612ac4d9c417be48a624c2ad1108f634d7e9a12d59"
+        },
+        {
+          "seed": 204,
+          "shadow": true,
+          "xy": [
+            0.35182175040245056,
+            0.21559876203536987
+          ],
+          "success": false,
+          "jitter": 0.18643376375219636,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.26651077181247984,
+          "image_sha256": "5eecd0b83ef0d6c7ded2d75599e9adbb249ad778cc85a0be846ea513bc9ee699",
+          "commands_sha256": "2f44bb35f1370d66e16dc989411f479854314b257858bf40fe365f164ce88a85"
+        }
+      ],
+      "successes": 0,
+      "touched": 0,
+      "mean_distance_m": 0.18493018948689693,
+      "mean_jitter": 0.7380605805132913
+    }
+  }
+}

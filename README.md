@@ -4,6 +4,8 @@ Can one frozen Qwen checkpoint diagnose a robot failure, edit another network's 
 
 ## Current evidence
 
+[Yellow-block grasp reconstruction](docs/yellow-grasp.md) compares Astra and frozen Qwen editors with architecture-wide tensor programs, feedback and independent placement checks. No edit passed. The alternative SmolVLA checkpoint rarely reached the block. [Release audit](docs/grasp-release.md) · [Per-episode records](docs/yellow-results.json)
+
 [Robot policy transfer on ALTER and SmolVLA](docs/robot-transfer.md) tests the same frozen Qwen revisions in two simulators. On ALTER the self and parent revisions recovered prior skills but solved only 1/6 swaps. Direct Astra retained 3/6. The [paired records](docs/gs1-blocks.json) and [teacher revision check](docs/teacher-transfer-check.json) separate robot outcomes from program validity.
 
 [Teaching complete robot-edit programs](docs/program-teaching.md) improved the revised editor to 24/24 on familiar X-axis faults. It reused X-axis edits on withheld Y faults and scored 21/48 against 39/48 for the unchanged robot. No checkpoint was promoted.

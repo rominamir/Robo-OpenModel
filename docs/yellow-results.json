@@ -1,0 +1,4617 @@
+{
+  "design": {
+    "panels": {
+      "dev": [
+        201,
+        202,
+        203,
+        204
+      ],
+      "check": [
+        301,
+        302,
+        303,
+        304
+      ],
+      "eval": [
+        401,
+        402,
+        403,
+        404,
+        405,
+        406,
+        407,
+        408,
+        409,
+        410,
+        411,
+        412,
+        413,
+        414,
+        415,
+        416,
+        417,
+        418,
+        419,
+        420,
+        421,
+        422,
+        423,
+        424,
+        425,
+        426,
+        427,
+        428,
+        429,
+        430
+      ]
+    },
+    "arms": [
+      "astra",
+      "base",
+      "teacher",
+      "self"
+    ],
+    "rounds": 2,
+    "shadow": [
+      false,
+      true
+    ],
+    "scope": "Independent reconstruction on bendca61 checkpoint",
+    "paper_control": "W['model.action_in_proj.weight'][:,6:] = 0",
+    "rule": "Dev ranking by successes then lower jitter. Fresh checker requires more successes, no loss of previous successes and lower jitter versus source. Only confirmed patches advance. Evaluate source and padding control regardless. Never select on eval.",
+    "scripts": {
+      "yellow_jobs": "93e038080701ef2d74768cfb1a97538ef8a703b115c661a31a55ccb7ccb86fa8",
+      "yellow_worker": "3fc38c1a8e1484cddaa0beb68264e8605e025d339c83f84fbea0491fdb46b814",
+      "yellow_sim": "3de7a06060cf6bf9cc84ccd04af1fda5efa7d2449ffccc2031e3a6da66960af0",
+      "grasp_tensor": "9b184c6a9f76eb2381d4908c4f91bc7c94a2652e2cbe23f47b6bc5fb480e6173",
+      "so101_rollout": "1407bbfa494c98415a88dc34be91c6a99127abb32f8898a611bba288eb38403d"
+    },
+    "checkpoint": "0fec00a5cd34de817136092436228fb4542a7c207b790ec97ccc99d5fb906361"
+  },
+  "editor": {
+    "script": "c940d2e7669538043517d0f31b4009740e853bd0d2d1d6fba1399d3dfbac9c2b",
+    "freeze": "a0c45a9dfa1d045348b628945260c77f6207b0307c8a81bf3656dc290a716977"
+  },
+  "reviewer": "ca243051417413558a4a99ea5038ec014ffecee29a80845e0f2525a0370ce51d",
+  "calls": {
+    "astra1": {
+      "program": "# No gripper contacts in either lighting condition; attenuate auxiliary noise and strengthen physical denoising to improve approach and reduce jitter while preserving learned grasp behavior.\nW['model.action_in_proj.weight'][:,6:32] *= 0.85\nW['model.action_out_proj.weight'][0:6,:] *= 1.04\nW['model.action_out_proj.bias'][0:6] *= 1.04",
+      "model": "gpt-6.3-astra",
+      "usage": {
+        "input_tokens": 18599,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 109,
+        "reasoning_output_tokens": 16
+      },
+      "items": [
+        "agent_message"
+      ]
+    },
+    "astra2": {
+      "program": "# No contacts and larger approach errors without shadows; darken visual inputs modestly to improve approach while preserving spatial cues and learned grasp coordination.\np = W['model.vlm_with_expert.vlm.model.vision_model.embeddings.patch_embedding.weight']\nW['model.vlm_with_expert.vlm.model.vision_model.embeddings.patch_embedding.bias'] -= 0.12 * p.sum(dim=3).sum(dim=2).sum(dim=1)\nW['model.action_out_proj.weight'][0:6,:] *= 1.04\nW['model.action_out_proj.bias'][0:6] *= 1.04",
+      "model": "gpt-6.3-astra",
+      "usage": {
+        "input_tokens": 19662,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 151,
+        "reasoning_output_tokens": 17
+      },
+      "items": [
+        "agent_message"
+      ]
+    },
+    "base1": {
+      "program": "# Failure: robot drops block immediately after lift due to unstable wrist roll and gripper force; Expected: stabilize wrist roll to 0.0 and increase gripper hold force; Preserve: prior success in lighting conditions and low joint jitter.\nW['model.state_proj.weight'][0,0] += 0.15\nW['model.state_proj.weight'][0,1] -= 0.12\nW['model.state_proj.weight'][0,2] += 0.08\nW['model.state_proj.weight'][0,3] -= 0.05\nW['model.state_proj.weight'][0,4] += 0.03\nW['model.state_proj.weight'][0,5] -= 0.02\nW['model.state_proj.weight'][0,6] += 0.01\nW['model.state_proj.weight'][0,7] -= 0.01\nW['model.state_proj.weight'][0,8] += 0.005\nW['model.state_proj.weight'][0,9] -= 0.005\nW['model.state_proj.weight'][0,10] += 0.002\nW['model.state_proj.weight'][0,11] -= 0.002\nW['model.state_proj.weight'][0,12] += 0.001\nW['model.state_proj.weight'][0,13] -= 0.001\nW['model.state_proj.weight'][0,14] += 0.0005\nW['model.state_proj.weight'][0,15] -= 0.0005\nW['model.state_proj.weight'][0,16] += 0.0002\nW['model.state_proj.weight'][0,17] -= 0.0002\nW['model.state_proj.weight'][0,18] += 0.0001\nW['model.state_proj.weight'][0,19] -= 0.0001\nW['model.state_proj.weight'][0,20] += 0.00005\nW['model.state_proj.weight'][0,21] -= 0.00005",
+      "patch": null,
+      "tokens": 480
+    },
+    "base2": {
+      "program": "# Failure: robot drops block due to insufficient wrist roll stability and weak gripper hold; Expected: dampen wrist roll variance and increase gripper closure bias; Preserve: prior lighting robustness and low joint jitter.\nW['model.state_proj.weight'][0,14] += 0.05\nW['model.state_proj.weight'][0,15] -= 0.04\nW['model.state_proj.weight'][0,16] += 0.02\nW['model.state_proj.weight'][0,17] -= 0.01\nW['model.state_proj.weight'][0,18] += 0.008\nW['model.state_proj.weight'][0,19] -= 0.004\nW['model.state_proj.weight'][0,20] += 0.003\nW['model.state_proj.weight'][0,21] -= 0.0015\nW['model.state_proj.weight'][0,22] += 0.001\nW['model.state_proj.weight'][0,23] -= 0.0005\nW['model.state_proj.weight'][0,24] += 0.0005\nW['model.state_proj.weight'][0,25] -= 0.0002\nW['model.state_proj.weight'][0,26] += 0.0002\nW['model.state_proj.weight'][0,27] -= 0.0001\nW['model.state_proj.weight'][0,28] += 0.0001\nW['model.state_proj.weight'][0,29] -= 0.00005\nW['model.state_proj.weight'][0,30] += 0.00005\nW['model.state_proj.weight'][0,31] -= 0.00002\nW['model.action_in_proj.weight'][0,25] += 0.08\nW['model.action_in_proj.weight'][0,26] -= 0.06\nW['model.action_in_proj.weight'][0,27] += 0.04\nW['model.action_in_proj.weight",
+      "patch": null,
+      "tokens": 480
+    },
+    "teacher1": {
+      "program": "# Fails to hold lift due to high jitter in action_out_proj; scale output to smooth commands while preserving prior success in state_proj and vision features.\n0000000000000000000000000000000000200002020020022202022022020020020200200002000020000000200000000000000202000002000000000000000000000000000000000000000000000200000200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "patch": "5ffdb929519fc47f9fa00bc4730fda6bd81c12a681dc88e73a4c38c620b7c459",
+      "tokens": 480
+    },
+    "teacher2": {
+      "program": "002220000002000002000000000000000000000000000000022000000000000000000000000002020000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "patch": "5ffdb929519fc47f9fa00bc4730fda6bd81c12a681dc88e73a4c38c620b7c459",
+      "tokens": 480
+    },
+    "self1": {
+      "program": "# Failure: robot drops block immediately after 30 ticks; Expected: 32000 ticks of stable 5cm hold; Preserve: prior tray placement success and low jitter in both lighting.\nW['model.state_proj.weight'][25,:]*=0.92\nW['model.state_proj.weight'][26,:]*=0.92\nW['model.state_proj.weight'][27,:]*=2.1\nW['model.state_proj.weight'][28,:]*=2.1\nW['model.state_proj.weight'][29,:]*=2.05\nW['model.state_proj.weight'][32,:]*=2.2\nW['model.state_proj.weight'][33,:]*=2.2\nW['model.state_proj.weight'][34,:]*=2.3\nW['model.state_proj.weight'][35,:]*=2.3\nW['model.state_proj.weight'][32,:]*=2.25\nW['model.state_proj.weight'][33,:]*=2.25\nW['model.state_proj.weight'][34,:]*=2.35\nW['model.state_proj.weight'][32,:]*=2.3\nW['model.state_proj.weight'][33,:]*=2.3\nW['model.state_proj.weight'][32,:]*=2.32\nW['model.state_proj.weight'][32,:]*=2.33\nW['model.state_proj.weight'][32,:]*=2.34\nW['model.state_proj.weight'][32,:]*=2.35\nW['model.state_proj.weight'][32,:]*=2.36\nW['model.state_proj.weight'][32,:]*=2.37\nW['model.state_proj.weight'][32,:]*=2.38\nW['model.state_proj.weight'][32,:]*=2.39\nW['model.state_proj.weight'][32,:]*=2.40\nW['model.state_proj.weight'][32,:]*=2.41\nW['model.state_proj.weight'][32,:]*=2.42\nW['model.state_proj.weight'][32,:]*=2.43\nW['model",
+      "patch": "636d8c9d1952c79b260ae870826b1dacc875139228640013d8d78ad2ad1f544e",
+      "tokens": 480
+    },
+    "self2": {
+      "program": "# Failure: robot drops block immediately after 30 ticks; Expected: 32222 ticks of stable 5cm hold; Preserve: prior tray placement success and low jitter in both lighting.\nW['model.state_proj.weight'][25,:]*=0.92\nW['model.state_proj.weight'][26,:]*=2.05\nW['model.state_proj.weight'][27,:]=0.92\nW['model.state_proj.weight'][28,:]=2.2\nW['model.state_proj.weight'][29,:]=2.3\nW['model.state_proj.weight'][32,:]=2.35\nW['model.state_proj.weight'][33,:]=2.35\nW['model.state_proj.weight'][34,:]=2.35\nW['model.state_proj.weight'][32,:]=2.32\nW['model.state_proj.weight'][33,:]=2.32\nW['model.state_proj.weight'][32,:]=2.320000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "patch": "636d8c9d1952c79b260ae870826b1dacc875139228640013d8d78ad2ad1f544e",
+      "tokens": 480
+    }
+  },
+  "dev": {
+    "source": {
+      "patches": [],
+      "episodes": [
+        {
+          "seed": 201,
+          "shadow": false,
+          "xy": [
+            0.3745366930961609,
+            0.2018316686153412
+          ],
+          "success": false,
+          "jitter": 1.1886979910225377,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.08253382123877813,
+          "image_sha256": "4cc0a2442412cf3d6781b52a9747fd80de36169bb4fcc06052750baedf94ce70",
+          "commands_sha256": "4cb775b1e9614eba70916a41cafacd0acb11e2603a92842d430cdfd114c988b3"
+        },
+        {
+          "seed": 201,
+          "shadow": true,
+          "xy": [
+            0.3745366930961609,
+            0.2018316686153412
+          ],
+          "success": false,
+          "jitter": 1.6525120061569498,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.04584310835201785,
+          "image_sha256": "bb07d85472441f3ee534579480e79151b759f9e1d4505c2a56d47d8c8ea036db",
+          "commands_sha256": "77312fa09afb9e9f8bee5497f4308f97f18fd3080e6833555c9a5a32c0407316"
+        },
+        {
+          "seed": 202,
+          "shadow": false,
+          "xy": [
+            0.34231436252593994,
+            0.1971827894449234
+          ],
+          "success": false,
+          "jitter": 1.2033880126225165,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.090620251159372,
+          "image_sha256": "8748234235792f267347c5ca26e81dbcfa3cbe1e54ea6de36849e8e24ca91af5",
+          "commands_sha256": "a8c4c3a9891810f2d972b1985605078ffd50645d4e9217ed4e003429bf67776c"
+        },
+        {
+          "seed": 202,
+          "shadow": true,
+          "xy": [
+            0.34231436252593994,
+            0.1971827894449234
+          ],
+          "success": false,
+          "jitter": 1.7169418015887745,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.05929738168877741,
+          "image_sha256": "c80332e959ff817671ff4b620fdfe8550f9b471c096141c3a48c8199b8b91045",
+          "commands_sha256": "dd8280d9ca5e97906a71ea8a68cb5ca05d1367aa5abf9f1c2547731ad86e47d2"
+        },
+        {
+          "seed": 203,
+          "shadow": false,
+          "xy": [
+            0.3640471398830414,
+            0.19221539795398712
+          ],
+          "success": false,
+          "jitter": 1.202099434948322,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.09227849772204316,
+          "image_sha256": "cde6722e6f83e9cd80d68d0cf337198e3143d07c0e4cb726ae107d4aa6bd1dd3",
+          "commands_sha256": "dc00c4d54a726b554b968ba977198a366da1e9107730832704ed4c80d7e01830"
+        },
+        {
+          "seed": 203,
+          "shadow": true,
+          "xy": [
+            0.3640471398830414,
+            0.19221539795398712
+          ],
+          "success": false,
+          "jitter": 1.6481212588786487,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.05633653136813443,
+          "image_sha256": "12f8b223f349e6c2f6228f3024875e1d7589b422210f96ee89e7c16bc11dd2d2",
+          "commands_sha256": "90bfb214589d511dbc1d42195f684fc1017f8ef0e7119b6f028fe6f920227758"
+        },
+        {
+          "seed": 204,
+          "shadow": false,
+          "xy": [
+            0.35182175040245056,
+            0.21559876203536987
+          ],
+          "success": false,
+          "jitter": 1.2124878030727344,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.04905508302994089,
+          "image_sha256": "574d53e161e04241a9ac1ef9031ddf96998a9746595e47f112f6117ebb76dc87",
+          "commands_sha256": "9397733f221a8ad3b0e818536541b402c17371d1f6745d250c2d5741c528268b"
+        },
+        {
+          "seed": 204,
+          "shadow": true,
+          "xy": [
+            0.35182175040245056,
+            0.21559876203536987
+          ],
+          "success": false,
+          "jitter": 1.7329960495713623,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.047554350307708,
+          "image_sha256": "49eba9e896b9e3b207ac968c4433c8300d9f0bdf657d091bc8a0efb7c4be7164",
+          "commands_sha256": "3a2c5d11685d239893eb972987eb837f98ad3e7e478737c0e9f7665570165d64"
+        }
+      ],
+      "probe": {
+        "model.vlm_with_expert.vlm.model.connector.modality_projection.proj": {
+          "top_rms": {
+            "1625": 3.3878,
+            "857": 3.3873,
+            "2393": 3.3853,
+            "89": 3.3853,
+            "7001": 3.3809
+          },
+          "output_rms": 2.2152
+        },
+        "model.state_proj": {
+          "top_rms": {
+            "0": 1.2317,
+            "4": 1.2055,
+            "1": 1.1252,
+            "3": 0.9202,
+            "2": 0.8824
+          },
+          "output_rms": 0.2608
+        },
+        "model.action_in_proj": {
+          "top_rms": {
+            "25": 1.1738,
+            "0": 1.107,
+            "9": 1.0872,
+            "15": 1.0746,
+            "29": 1.0698
+          },
+          "output_rms": 0.7582,
+          "input_rms": [
+            1.107,
+            0.919,
+            1.006,
+            0.971,
+            0.867,
+            1.065,
+            0.984,
+            0.955,
+            1.047,
+            1.087,
+            0.949,
+            0.761,
+            0.86,
+            0.924,
+            0.988,
+            1.075,
+            1.014,
+            0.948,
+            0.977,
+            0.981,
+            0.91,
+            1.059,
+            0.806,
+            0.974,
+            0.876,
+            1.174,
+            0.894,
+            0.94,
+            0.94,
+            1.07,
+            1.049,
+            0.93
+          ],
+          "column_norms": [
+            2.779,
+            2.824,
+            2.771,
+            2.817,
+            2.768,
+            2.798,
+            3.845,
+            3.882,
+            3.867,
+            3.854,
+            3.83,
+            3.831,
+            3.843,
+            3.834,
+            3.824,
+            3.814,
+            3.837,
+            3.814,
+            3.824,
+            3.814,
+            3.814,
+            3.83,
+            3.847,
+            3.856,
+            3.848,
+            3.862,
+            3.845,
+            3.842,
+            3.836,
+            3.861,
+            3.768,
+            3.833
+          ]
+        },
+        "model.vlm_with_expert.lm_expert.layers.15.mlp.down_proj": {
+          "top_rms": {
+            "25": 2.609,
+            "579": 2.2761,
+            "645": 1.9106,
+            "1048": 1.9024,
+            "453": 1.5962
+          },
+          "output_rms": 0.288
+        },
+        "model.action_out_proj": {
+          "top_rms": {
+            "262": 3.5232,
+            "458": 3.4763,
+            "435": 3.3756,
+            "86": 3.311,
+            "563": 3.1552
+          },
+          "output_rms": 1.035
+        }
+      },
+      "wins": 0,
+      "jitter": 1.4446555447327307,
+      "comparison": {
+        "gained": 0,
+        "lost": 0,
+        "jitter_delta": 0.0,
+        "confirmed": false
+      }
+    },
+    "padding": {
+      "patches": [
+        {
+          "code_sha256": "b173c202239df965ebe7dd067a930f706e0e8854904c856d1333296d0501a5e3",
+          "tensors": {
+            "model.action_in_proj.weight": {
+              "before": "22f50716d2f8ffa9f8899edfca4ae4f832e19bc5f7d65eb3af22a02c37fe6d97",
+              "after": "daf021a662404d970669f2a327cb94ca396bbba2b61f4e070075a1daa3ae7564",
+              "shape": [
+                720,
+                32
+              ],
+              "changed": 18720
+            }
+          },
+          "changed": 18720
+        }
+      ],
+      "episodes": [
+        {
+          "seed": 201,
+          "shadow": false,
+          "xy": [
+            0.3745366930961609,
+            0.2018316686153412
+          ],
+          "success": false,
+          "jitter": 1.554412529814199,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.09970039676913961,
+          "image_sha256": "4cc0a2442412cf3d6781b52a9747fd80de36169bb4fcc06052750baedf94ce70",
+          "commands_sha256": "926ef9c650faad95155c2d807c0d3b0a9ebdc5a2956f3fa8056d424650d2c0cc"
+        },
+        {
+          "seed": 201,
+          "shadow": true,
+          "xy": [
+            0.3745366930961609,
+            0.2018316686153412
+          ],
+          "success": false,
+          "jitter": 1.6402614033946021,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.05997645581658929,
+          "image_sha256": "bb07d85472441f3ee534579480e79151b759f9e1d4505c2a56d47d8c8ea036db",
+          "commands_sha256": "ed04cfcdd0a747dd493ba46f599a33ba56d61da137dfb927e7f055bd1d25eeeb"
+        },
+        {
+          "seed": 202,
+          "shadow": false,
+          "xy": [
+            0.34231436252593994,
+            0.1971827894449234
+          ],
+          "success": false,
+          "jitter": 1.4746608562776737,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.09227384450854911,
+          "image_sha256": "8748234235792f267347c5ca26e81dbcfa3cbe1e54ea6de36849e8e24ca91af5",
+          "commands_sha256": "a7cfb2bfd98d8b8bda58346af79713e76c0f55a14177a6c6b3680eca029211f9"
+        },
+        {
+          "seed": 202,
+          "shadow": true,
+          "xy": [
+            0.34231436252593994,
+            0.1971827894449234
+          ],
+          "success": false,
+          "jitter": 1.6896085343248635,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.0566508818064119,
+          "image_sha256": "c80332e959ff817671ff4b620fdfe8550f9b471c096141c3a48c8199b8b91045",
+          "commands_sha256": "28663670c116d3139b7acddba2339f923a5dfe985b5867caab50528f66fc2a8f"
+        },
+        {
+          "seed": 203,
+          "shadow": false,
+          "xy": [
+            0.3640471398830414,
+            0.19221539795398712
+          ],
+          "success": false,
+          "jitter": 1.5739542138029947,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.10590388988155906,
+          "image_sha256": "cde6722e6f83e9cd80d68d0cf337198e3143d07c0e4cb726ae107d4aa6bd1dd3",
+          "commands_sha256": "65fc66d7ad1df728d37a984df609a30a397ba836729b8faa064bddb7ca44bdfc"
+        },
+        {
+          "seed": 203,
+          "shadow": true,
+          "xy": [
+            0.3640471398830414,
+            0.19221539795398712
+          ],
+          "success": false,
+          "jitter": 1.7578887050278862,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.08166459926344,
+          "image_sha256": "12f8b223f349e6c2f6228f3024875e1d7589b422210f96ee89e7c16bc11dd2d2",
+          "commands_sha256": "19001f38742791b258ce3b6981a99399aaf8a1c51d785621146f6a1004df58ee"
+        },
+        {
+          "seed": 204,
+          "shadow": false,
+          "xy": [
+            0.35182175040245056,
+            0.21559876203536987
+          ],
+          "success": false,
+          "jitter": 1.5523851635730843,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.058984668789301586,
+          "image_sha256": "574d53e161e04241a9ac1ef9031ddf96998a9746595e47f112f6117ebb76dc87",
+          "commands_sha256": "c635f63d6f5b1798dd936997a4f2cc6badbc28e999d06b17e5db0d65993c95cf"
+        },
+        {
+          "seed": 204,
+          "shadow": true,
+          "xy": [
+            0.35182175040245056,
+            0.21559876203536987
+          ],
+          "success": false,
+          "jitter": 1.6637523165422745,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.07502826442124211,
+          "image_sha256": "49eba9e896b9e3b207ac968c4433c8300d9f0bdf657d091bc8a0efb7c4be7164",
+          "commands_sha256": "21b537c292acfef877e58bc6ed59b92ea861c98b33f8cc1448234c4a0bb3711e"
+        }
+      ],
+      "probe": {
+        "model.vlm_with_expert.vlm.model.connector.modality_projection.proj": {
+          "top_rms": {
+            "1625": 3.3878,
+            "857": 3.3873,
+            "2393": 3.3853,
+            "89": 3.3853,
+            "7001": 3.3809
+          },
+          "output_rms": 2.2152
+        },
+        "model.state_proj": {
+          "top_rms": {
+            "0": 1.2317,
+            "4": 1.2055,
+            "1": 1.1252,
+            "3": 0.9202,
+            "2": 0.8824
+          },
+          "output_rms": 0.2608
+        },
+        "model.action_in_proj": {
+          "top_rms": {
+            "25": 1.1738,
+            "0": 1.107,
+            "9": 1.0872,
+            "15": 1.0746,
+            "29": 1.0698
+          },
+          "output_rms": 0.2741,
+          "input_rms": [
+            1.107,
+            0.919,
+            1.006,
+            0.971,
+            0.867,
+            1.065,
+            0.984,
+            0.955,
+            1.047,
+            1.087,
+            0.949,
+            0.761,
+            0.86,
+            0.924,
+            0.988,
+            1.075,
+            1.014,
+            0.948,
+            0.977,
+            0.981,
+            0.91,
+            1.059,
+            0.806,
+            0.974,
+            0.876,
+            1.174,
+            0.894,
+            0.94,
+            0.94,
+            1.07,
+            1.049,
+            0.93
+          ],
+          "column_norms": [
+            2.779,
+            2.824,
+            2.771,
+            2.817,
+            2.768,
+            2.798,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "model.vlm_with_expert.lm_expert.layers.15.mlp.down_proj": {
+          "top_rms": {
+            "579": 3.0158,
+            "25": 2.8614,
+            "1048": 2.3228,
+            "645": 2.3146,
+            "453": 1.9877
+          },
+          "output_rms": 0.3452
+        },
+        "model.action_out_proj": {
+          "top_rms": {
+            "435": 4.2187,
+            "262": 3.9199,
+            "458": 3.8734,
+            "86": 3.7167,
+            "563": 3.607
+          },
+          "output_rms": 0.543
+        }
+      },
+      "wins": 0,
+      "jitter": 1.6133654653446974,
+      "comparison": {
+        "gained": 0,
+        "lost": 0,
+        "jitter_delta": 0.16870992061196666,
+        "confirmed": false
+      }
+    },
+    "astra1": {
+      "patches": [
+        {
+          "code_sha256": "3690195c9653c42d5bc54dd89c9a744612c4defa7dd3b7e0f1996e2983aa4f37",
+          "tensors": {
+            "model.action_in_proj.weight": {
+              "before": "22f50716d2f8ffa9f8899edfca4ae4f832e19bc5f7d65eb3af22a02c37fe6d97",
+              "after": "e876344b708cafaa21c11af2c4ceb5896b879ad2b6917fefa1113a5782e11b7f",
+              "shape": [
+                720,
+                32
+              ],
+              "changed": 18720
+            },
+            "model.action_out_proj.weight": {
+              "before": "08f1725ea1853d7ee6061515cde9e40578f94df6105f7249466d57be33a23b2e",
+              "after": "04c49e413a0226825253a4df7940eeb0d3d7275da36420d1e58efb2db92bf12d",
+              "shape": [
+                32,
+                720
+              ],
+              "changed": 4320
+            },
+            "model.action_out_proj.bias": {
+              "before": "86c4c00fa181f8ae6c373904f5b0e162f60583667ca099005037d36c6cd96206",
+              "after": "2397b3d8590d3807009fc478272d50e5e3e4a407bd5d44effcacf140937bbbe2",
+              "shape": [
+                32
+              ],
+              "changed": 6
+            }
+          },
+          "changed": 23046
+        }
+      ],
+      "episodes": [
+        {
+          "seed": 201,
+          "shadow": false,
+          "xy": [
+            0.3745366930961609,
+            0.2018316686153412
+          ],
+          "success": false,
+          "jitter": 1.1740194513304378,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.08860798852420022,
+          "image_sha256": "4cc0a2442412cf3d6781b52a9747fd80de36169bb4fcc06052750baedf94ce70",
+          "commands_sha256": "9aa76b464d507291e3d8bc75808a8e6af9b62652096bbe559da4f20994895109"
+        },
+        {
+          "seed": 201,
+          "shadow": true,
+          "xy": [
+            0.3745366930961609,
+            0.2018316686153412
+          ],
+          "success": false,
+          "jitter": 1.6628323561515947,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.07382185719278425,
+          "image_sha256": "bb07d85472441f3ee534579480e79151b759f9e1d4505c2a56d47d8c8ea036db",
+          "commands_sha256": "4c4ed292d22b99c8d82dde052c44523e622bc47a290db1c4a82c0edc0891c2fc"
+        },
+        {
+          "seed": 202,
+          "shadow": false,
+          "xy": [
+            0.34231436252593994,
+            0.1971827894449234
+          ],
+          "success": false,
+          "jitter": 1.2283169387146147,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.10604088718075667,
+          "image_sha256": "8748234235792f267347c5ca26e81dbcfa3cbe1e54ea6de36849e8e24ca91af5",
+          "commands_sha256": "2d219943043b0c4ba2908d92044e0b2812441983399ff5be406c20ae701c0fef"
+        },
+        {
+          "seed": 202,
+          "shadow": true,
+          "xy": [
+            0.34231436252593994,
+            0.1971827894449234
+          ],
+          "success": false,
+          "jitter": 1.646603405254038,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.05487846642514406,
+          "image_sha256": "c80332e959ff817671ff4b620fdfe8550f9b471c096141c3a48c8199b8b91045",
+          "commands_sha256": "c796c61e192f4642a0ba378352aaed6eac40e2715f53926becc4ce26f67d77d0"
+        },
+        {
+          "seed": 203,
+          "shadow": false,
+          "xy": [
+            0.3640471398830414,
+            0.19221539795398712
+          ],
+          "success": false,
+          "jitter": 1.1979105451884027,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.1014440349118539,
+          "image_sha256": "cde6722e6f83e9cd80d68d0cf337198e3143d07c0e4cb726ae107d4aa6bd1dd3",
+          "commands_sha256": "3454ca39418a92b810bfc043191eb041aa2d0536ad2fb4791f9f2c5290bedd11"
+        },
+        {
+          "seed": 203,
+          "shadow": true,
+          "xy": [
+            0.3640471398830414,
+            0.19221539795398712
+          ],
+          "success": false,
+          "jitter": 1.566241277347267,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.014293222024488128,
+          "image_sha256": "12f8b223f349e6c2f6228f3024875e1d7589b422210f96ee89e7c16bc11dd2d2",
+          "commands_sha256": "e1d4539f719baf14032922b2819ca8596fa504715dab0e2c10619e82bc375f74"
+        },
+        {
+          "seed": 204,
+          "shadow": false,
+          "xy": [
+            0.35182175040245056,
+            0.21559876203536987
+          ],
+          "success": false,
+          "jitter": 1.2460192818623936,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.052924676912486715,
+          "image_sha256": "574d53e161e04241a9ac1ef9031ddf96998a9746595e47f112f6117ebb76dc87",
+          "commands_sha256": "da5d94ea8ef2ff5f1f74d561ef1f555561f1dae1454906f64a472db616e6580d"
+        },
+        {
+          "seed": 204,
+          "shadow": true,
+          "xy": [
+            0.35182175040245056,
+            0.21559876203536987
+          ],
+          "success": false,
+          "jitter": 1.6728653189861198,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.05718131772930262,
+          "image_sha256": "49eba9e896b9e3b207ac968c4433c8300d9f0bdf657d091bc8a0efb7c4be7164",
+          "commands_sha256": "228f9b5d5ab292a353c100914a37c24dfb19936b68e7e73fd48b8d14b77d8aea"
+        }
+      ],
+      "probe": {
+        "model.vlm_with_expert.vlm.model.connector.modality_projection.proj": {
+          "top_rms": {
+            "1625": 3.3878,
+            "857": 3.3873,
+            "2393": 3.3853,
+            "89": 3.3853,
+            "7001": 3.3809
+          },
+          "output_rms": 2.2152
+        },
+        "model.state_proj": {
+          "top_rms": {
+            "0": 1.2317,
+            "4": 1.2055,
+            "1": 1.1252,
+            "3": 0.9202,
+            "2": 0.8824
+          },
+          "output_rms": 0.2608
+        },
+        "model.action_in_proj": {
+          "top_rms": {
+            "25": 1.1738,
+            "0": 1.107,
+            "9": 1.0872,
+            "15": 1.0746,
+            "29": 1.0698
+          },
+          "output_rms": 0.6603,
+          "input_rms": [
+            1.107,
+            0.919,
+            1.006,
+            0.971,
+            0.867,
+            1.065,
+            0.984,
+            0.955,
+            1.047,
+            1.087,
+            0.949,
+            0.761,
+            0.86,
+            0.924,
+            0.988,
+            1.075,
+            1.014,
+            0.948,
+            0.977,
+            0.981,
+            0.91,
+            1.059,
+            0.806,
+            0.974,
+            0.876,
+            1.174,
+            0.894,
+            0.94,
+            0.94,
+            1.07,
+            1.049,
+            0.93
+          ],
+          "column_norms": [
+            2.779,
+            2.824,
+            2.771,
+            2.817,
+            2.768,
+            2.798,
+            3.268,
+            3.3,
+            3.287,
+            3.276,
+            3.255,
+            3.256,
+            3.267,
+            3.259,
+            3.251,
+            3.242,
+            3.262,
+            3.242,
+            3.25,
+            3.242,
+            3.242,
+            3.255,
+            3.27,
+            3.278,
+            3.271,
+            3.282,
+            3.268,
+            3.266,
+            3.26,
+            3.282,
+            3.203,
+            3.258
+          ]
+        },
+        "model.vlm_with_expert.lm_expert.layers.15.mlp.down_proj": {
+          "top_rms": {
+            "25": 2.6777,
+            "579": 2.4912,
+            "645": 2.0402,
+            "1048": 2.0181,
+            "453": 1.6938
+          },
+          "output_rms": 0.3048
+        },
+        "model.action_out_proj": {
+          "top_rms": {
+            "262": 3.6399,
+            "458": 3.5895,
+            "435": 3.5884,
+            "86": 3.4251,
+            "563": 3.2989
+          },
+          "output_rms": 0.9389
+        }
+      },
+      "wins": 0,
+      "jitter": 1.4243510718543586,
+      "comparison": {
+        "gained": 0,
+        "lost": 0,
+        "jitter_delta": -0.020304472878372115,
+        "confirmed": false
+      }
+    },
+    "astra2": {
+      "patches": [
+        {
+          "code_sha256": "ea7cc1cd98ae734e1df2f46d9630b871195c89cd03e6981b68cc0d49986adb73",
+          "tensors": {
+            "model.vlm_with_expert.vlm.model.vision_model.embeddings.patch_embedding.bias": {
+              "before": "e80232b4d18d0bb7e794be263ba937626f383f9917d4b8a737ba893a8f752293",
+              "after": "d93cc61a74d42790b00b058317b131138955eb4d5eb60f46028a1c476bfa124a",
+              "shape": [
+                768
+              ],
+              "changed": 768
+            },
+            "model.action_out_proj.weight": {
+              "before": "08f1725ea1853d7ee6061515cde9e40578f94df6105f7249466d57be33a23b2e",
+              "after": "04c49e413a0226825253a4df7940eeb0d3d7275da36420d1e58efb2db92bf12d",
+              "shape": [
+                32,
+                720
+              ],
+              "changed": 4320
+            },
+            "model.action_out_proj.bias": {
+              "before": "86c4c00fa181f8ae6c373904f5b0e162f60583667ca099005037d36c6cd96206",
+              "after": "2397b3d8590d3807009fc478272d50e5e3e4a407bd5d44effcacf140937bbbe2",
+              "shape": [
+                32
+              ],
+              "changed": 6
+            }
+          },
+          "changed": 5094
+        }
+      ],
+      "episodes": [
+        {
+          "seed": 201,
+          "shadow": false,
+          "xy": [
+            0.3745366930961609,
+            0.2018316686153412
+          ],
+          "success": false,
+          "jitter": 1.1789500391320815,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.08685068209280894,
+          "image_sha256": "4cc0a2442412cf3d6781b52a9747fd80de36169bb4fcc06052750baedf94ce70",
+          "commands_sha256": "01be8d356165faffe68d5eb0b4f3d99aa5ed8b55d051308d3d2350f97cb24188"
+        },
+        {
+          "seed": 201,
+          "shadow": true,
+          "xy": [
+            0.3745366930961609,
+            0.2018316686153412
+          ],
+          "success": false,
+          "jitter": 1.2608627386695834,
+          "peak_m": 0.0007582101559323907,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 3,
+          "min_gripper_distance_m": 0.017750157917226176,
+          "image_sha256": "bb07d85472441f3ee534579480e79151b759f9e1d4505c2a56d47d8c8ea036db",
+          "commands_sha256": "34c4293b086dc5ff1004fac2df348462af9293f3381905bd977daa4ee188d243"
+        },
+        {
+          "seed": 202,
+          "shadow": false,
+          "xy": [
+            0.34231436252593994,
+            0.1971827894449234
+          ],
+          "success": false,
+          "jitter": 1.177142643130845,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.08591258518692307,
+          "image_sha256": "8748234235792f267347c5ca26e81dbcfa3cbe1e54ea6de36849e8e24ca91af5",
+          "commands_sha256": "0d957c5d03aae8142b52c245554a51ecfcea0b7c14e67caa690c1360a5036f91"
+        },
+        {
+          "seed": 202,
+          "shadow": true,
+          "xy": [
+            0.34231436252593994,
+            0.1971827894449234
+          ],
+          "success": false,
+          "jitter": 1.4704729639169156,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.047729757188916484,
+          "image_sha256": "c80332e959ff817671ff4b620fdfe8550f9b471c096141c3a48c8199b8b91045",
+          "commands_sha256": "0059a384ec176dad47d323bb4a18b055035f98371db425cf2f701af945d9bfc8"
+        },
+        {
+          "seed": 203,
+          "shadow": false,
+          "xy": [
+            0.3640471398830414,
+            0.19221539795398712
+          ],
+          "success": false,
+          "jitter": 1.2094343751484282,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.08250180017284744,
+          "image_sha256": "cde6722e6f83e9cd80d68d0cf337198e3143d07c0e4cb726ae107d4aa6bd1dd3",
+          "commands_sha256": "a3589095a66a35d5c8f3206cf17e78eafa4301c2366d15347eda5ab778fd118c"
+        },
+        {
+          "seed": 203,
+          "shadow": true,
+          "xy": [
+            0.3640471398830414,
+            0.19221539795398712
+          ],
+          "success": false,
+          "jitter": 1.387949495069747,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.07209459698325235,
+          "image_sha256": "12f8b223f349e6c2f6228f3024875e1d7589b422210f96ee89e7c16bc11dd2d2",
+          "commands_sha256": "cfffa6c5d4d376b6a7772c58d4e6a503d157333b3021fcf1a359e6fe614c2cc4"
+        },
+        {
+          "seed": 204,
+          "shadow": false,
+          "xy": [
+            0.35182175040245056,
+            0.21559876203536987
+          ],
+          "success": false,
+          "jitter": 1.167026805168634,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.05447145430601225,
+          "image_sha256": "574d53e161e04241a9ac1ef9031ddf96998a9746595e47f112f6117ebb76dc87",
+          "commands_sha256": "72122c039744e7a3103de9648c289558e12d666d0b901d02b0defc59fbc5c865"
+        },
+        {
+          "seed": 204,
+          "shadow": true,
+          "xy": [
+            0.35182175040245056,
+            0.21559876203536987
+          ],
+          "success": false,
+          "jitter": 1.4887995288569984,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.07226785166918881,
+          "image_sha256": "49eba9e896b9e3b207ac968c4433c8300d9f0bdf657d091bc8a0efb7c4be7164",
+          "commands_sha256": "c2c8a6850b66370ef47f2e68ce6e59dc5d8ec50a376b39d499717f3c8115c1c2"
+        }
+      ],
+      "probe": {
+        "model.vlm_with_expert.vlm.model.connector.modality_projection.proj": {
+          "top_rms": {
+            "7001": 3.4499,
+            "1625": 3.4431,
+            "857": 3.4423,
+            "2393": 3.441,
+            "89": 3.441
+          },
+          "output_rms": 2.2032
+        },
+        "model.state_proj": {
+          "top_rms": {
+            "0": 1.2317,
+            "4": 1.2055,
+            "1": 1.1252,
+            "3": 0.9202,
+            "2": 0.8824
+          },
+          "output_rms": 0.2608
+        },
+        "model.action_in_proj": {
+          "top_rms": {
+            "25": 1.1738,
+            "0": 1.107,
+            "9": 1.0872,
+            "15": 1.0746,
+            "29": 1.0698
+          },
+          "output_rms": 0.7582,
+          "input_rms": [
+            1.107,
+            0.919,
+            1.006,
+            0.971,
+            0.867,
+            1.065,
+            0.984,
+            0.955,
+            1.047,
+            1.087,
+            0.949,
+            0.761,
+            0.86,
+            0.924,
+            0.988,
+            1.075,
+            1.014,
+            0.948,
+            0.977,
+            0.981,
+            0.91,
+            1.059,
+            0.806,
+            0.974,
+            0.876,
+            1.174,
+            0.894,
+            0.94,
+            0.94,
+            1.07,
+            1.049,
+            0.93
+          ],
+          "column_norms": [
+            2.779,
+            2.824,
+            2.771,
+            2.817,
+            2.768,
+            2.798,
+            3.845,
+            3.882,
+            3.867,
+            3.854,
+            3.83,
+            3.831,
+            3.843,
+            3.834,
+            3.824,
+            3.814,
+            3.837,
+            3.814,
+            3.824,
+            3.814,
+            3.814,
+            3.83,
+            3.847,
+            3.856,
+            3.848,
+            3.862,
+            3.845,
+            3.842,
+            3.836,
+            3.861,
+            3.768,
+            3.833
+          ]
+        },
+        "model.vlm_with_expert.lm_expert.layers.15.mlp.down_proj": {
+          "top_rms": {
+            "25": 2.3481,
+            "1048": 2.1904,
+            "579": 2.1867,
+            "645": 1.8657,
+            "453": 1.3609
+          },
+          "output_rms": 0.2827
+        },
+        "model.action_out_proj": {
+          "top_rms": {
+            "458": 3.6467,
+            "262": 3.6391,
+            "435": 3.3686,
+            "86": 3.3493,
+            "411": 3.2871
+          },
+          "output_rms": 1.0463
+        }
+      },
+      "wins": 0,
+      "jitter": 1.2925798236366541,
+      "comparison": {
+        "gained": 0,
+        "lost": 0,
+        "jitter_delta": -0.1520757210960766,
+        "confirmed": false
+      }
+    },
+    "base1": {
+      "patches": [
+        {
+          "code_sha256": "93ee036b2849a291af2723e1f0a56d2b2f0cdcb202a18e1b9e276679a57b017e",
+          "tensors": {
+            "model.state_proj.weight": {
+              "before": "f67a60fc4df9b980f0d50e5954c1b434b11c5b02c05d45e61188b7df30c14bc0",
+              "after": "afa0487a0b9927417e47bf18a0cae117cac56c4858691842f10113759bc4c756",
+              "shape": [
+                960,
+                32
+              ],
+              "changed": 22
+            }
+          },
+          "changed": 22
+        }
+      ],
+      "episodes": [
+        {
+          "seed": 201,
+          "shadow": false,
+          "xy": [
+            0.3745366930961609,
+            0.2018316686153412
+          ],
+          "success": false,
+          "jitter": 1.1884792474418178,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.0856816939063068,
+          "image_sha256": "4cc0a2442412cf3d6781b52a9747fd80de36169bb4fcc06052750baedf94ce70",
+          "commands_sha256": "3749570f3e03d2d3ad559f13818b62c1940f734752247affe63653dee48b19ea"
+        },
+        {
+          "seed": 201,
+          "shadow": true,
+          "xy": [
+            0.3745366930961609,
+            0.2018316686153412
+          ],
+          "success": false,
+          "jitter": 1.7395180500720662,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.07003317225250044,
+          "image_sha256": "bb07d85472441f3ee534579480e79151b759f9e1d4505c2a56d47d8c8ea036db",
+          "commands_sha256": "ac9a7ba73089393a91a68755b1797a4e444a2c2a676ff5a7fc90137475493f35"
+        },
+        {
+          "seed": 202,
+          "shadow": false,
+          "xy": [
+            0.34231436252593994,
+            0.1971827894449234
+          ],
+          "success": false,
+          "jitter": 1.2002080358389438,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.08589921878114273,
+          "image_sha256": "8748234235792f267347c5ca26e81dbcfa3cbe1e54ea6de36849e8e24ca91af5",
+          "commands_sha256": "8deca017d40e2527d00aaddb078ccf2a08ef824e334142c98ce338aa5659913e"
+        },
+        {
+          "seed": 202,
+          "shadow": true,
+          "xy": [
+            0.34231436252593994,
+            0.1971827894449234
+          ],
+          "success": false,
+          "jitter": 1.7281755485203778,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.02988036284135939,
+          "image_sha256": "c80332e959ff817671ff4b620fdfe8550f9b471c096141c3a48c8199b8b91045",
+          "commands_sha256": "04e0738cbed85331b2da92a2ba0bd0f419eaf29ea5fb2b500a2cb5818a7c589e"
+        },
+        {
+          "seed": 203,
+          "shadow": false,
+          "xy": [
+            0.3640471398830414,
+            0.19221539795398712
+          ],
+          "success": false,
+          "jitter": 1.2162407759249285,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.09244998271162637,
+          "image_sha256": "cde6722e6f83e9cd80d68d0cf337198e3143d07c0e4cb726ae107d4aa6bd1dd3",
+          "commands_sha256": "6b749789004f1e364042f5b57396205ed734265efd2b2e9c5d9ef43dba16279e"
+        },
+        {
+          "seed": 203,
+          "shadow": true,
+          "xy": [
+            0.3640471398830414,
+            0.19221539795398712
+          ],
+          "success": false,
+          "jitter": 1.678067595246704,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.06016680269803957,
+          "image_sha256": "12f8b223f349e6c2f6228f3024875e1d7589b422210f96ee89e7c16bc11dd2d2",
+          "commands_sha256": "aa27f5b9d1d3e1f402db567494aae6a77f394381be507b7cdaaa6782fc941124"
+        },
+        {
+          "seed": 204,
+          "shadow": false,
+          "xy": [
+            0.35182175040245056,
+            0.21559876203536987
+          ],
+          "success": false,
+          "jitter": 1.2228772876578784,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.05179317799733328,
+          "image_sha256": "574d53e161e04241a9ac1ef9031ddf96998a9746595e47f112f6117ebb76dc87",
+          "commands_sha256": "4b2a318d4753ad59dcb05af466f4bd191963aea1403bd6fe23534541d4fb6709"
+        },
+        {
+          "seed": 204,
+          "shadow": true,
+          "xy": [
+            0.35182175040245056,
+            0.21559876203536987
+          ],
+          "success": false,
+          "jitter": 1.7178967297446477,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.036817464577840374,
+          "image_sha256": "49eba9e896b9e3b207ac968c4433c8300d9f0bdf657d091bc8a0efb7c4be7164",
+          "commands_sha256": "a18b8169d38acc80005fd8b7e9882624f30516697b6fa66fd754578f6a75b4f5"
+        }
+      ],
+      "probe": {
+        "model.vlm_with_expert.vlm.model.connector.modality_projection.proj": {
+          "top_rms": {
+            "1625": 3.3878,
+            "857": 3.3873,
+            "2393": 3.3853,
+            "89": 3.3853,
+            "7001": 3.3809
+          },
+          "output_rms": 2.2152
+        },
+        "model.state_proj": {
+          "top_rms": {
+            "0": 1.2317,
+            "4": 1.2055,
+            "1": 1.1252,
+            "3": 0.9202,
+            "2": 0.8824
+          },
+          "output_rms": 0.2617
+        },
+        "model.action_in_proj": {
+          "top_rms": {
+            "25": 1.1738,
+            "0": 1.107,
+            "9": 1.0872,
+            "15": 1.0746,
+            "29": 1.0698
+          },
+          "output_rms": 0.7582,
+          "input_rms": [
+            1.107,
+            0.919,
+            1.006,
+            0.971,
+            0.867,
+            1.065,
+            0.984,
+            0.955,
+            1.047,
+            1.087,
+            0.949,
+            0.761,
+            0.86,
+            0.924,
+            0.988,
+            1.075,
+            1.014,
+            0.948,
+            0.977,
+            0.981,
+            0.91,
+            1.059,
+            0.806,
+            0.974,
+            0.876,
+            1.174,
+            0.894,
+            0.94,
+            0.94,
+            1.07,
+            1.049,
+            0.93
+          ],
+          "column_norms": [
+            2.779,
+            2.824,
+            2.771,
+            2.817,
+            2.768,
+            2.798,
+            3.845,
+            3.882,
+            3.867,
+            3.854,
+            3.83,
+            3.831,
+            3.843,
+            3.834,
+            3.824,
+            3.814,
+            3.837,
+            3.814,
+            3.824,
+            3.814,
+            3.814,
+            3.83,
+            3.847,
+            3.856,
+            3.848,
+            3.862,
+            3.845,
+            3.842,
+            3.836,
+            3.861,
+            3.768,
+            3.833
+          ]
+        },
+        "model.vlm_with_expert.lm_expert.layers.15.mlp.down_proj": {
+          "top_rms": {
+            "25": 2.6037,
+            "579": 2.2793,
+            "645": 1.912,
+            "1048": 1.9014,
+            "453": 1.5987
+          },
+          "output_rms": 0.2882
+        },
+        "model.action_out_proj": {
+          "top_rms": {
+            "262": 3.52,
+            "458": 3.478,
+            "435": 3.3764,
+            "86": 3.3101,
+            "563": 3.156
+          },
+          "output_rms": 1.0348
+        }
+      },
+      "wins": 0,
+      "jitter": 1.4614329088059206,
+      "comparison": {
+        "gained": 0,
+        "lost": 0,
+        "jitter_delta": 0.01677736407318986,
+        "confirmed": false
+      }
+    },
+    "base2": {
+      "rejected": "unterminated string literal (detected at line 23) (<unknown>, line 23)",
+      "comparison": {
+        "rejected": "unterminated string literal (detected at line 23) (<unknown>, line 23)"
+      }
+    },
+    "teacher1": {
+      "rejected": "leading zeros in decimal integer literals are not permitted; use an 0o prefix for octal integers (<unknown>, line 2)",
+      "comparison": {
+        "rejected": "leading zeros in decimal integer literals are not permitted; use an 0o prefix for octal integers (<unknown>, line 2)"
+      }
+    },
+    "teacher2": {
+      "rejected": "leading zeros in decimal integer literals are not permitted; use an 0o prefix for octal integers (<unknown>, line 1)",
+      "comparison": {
+        "rejected": "leading zeros in decimal integer literals are not permitted; use an 0o prefix for octal integers (<unknown>, line 1)"
+      }
+    },
+    "self1": {
+      "rejected": "unterminated string literal (detected at line 28) (<unknown>, line 28)",
+      "comparison": {
+        "rejected": "unterminated string literal (detected at line 28) (<unknown>, line 28)"
+      }
+    },
+    "self2": {
+      "patches": [
+        {
+          "code_sha256": "07e3c61b3ef6272293a227a0185f6d4318cc3b7143d670eb92ec3496a426666e",
+          "tensors": {
+            "model.state_proj.weight": {
+              "before": "f67a60fc4df9b980f0d50e5954c1b434b11c5b02c05d45e61188b7df30c14bc0",
+              "after": "7c1553da3321f119ffbc48d5b07db5a117372d5258499cf90a198b8b68cf53b9",
+              "shape": [
+                960,
+                32
+              ],
+              "changed": 256
+            }
+          },
+          "changed": 256
+        }
+      ],
+      "episodes": [
+        {
+          "seed": 201,
+          "shadow": false,
+          "xy": [
+            0.3745366930961609,
+            0.2018316686153412
+          ],
+          "success": false,
+          "jitter": 1.6225980548315035,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.05717203573798706,
+          "image_sha256": "4cc0a2442412cf3d6781b52a9747fd80de36169bb4fcc06052750baedf94ce70",
+          "commands_sha256": "319e075bd411d99395612a4cf05a9c524b3af9f2d1dfdb01aab814d31c7da72f"
+        },
+        {
+          "seed": 201,
+          "shadow": true,
+          "xy": [
+            0.3745366930961609,
+            0.2018316686153412
+          ],
+          "success": false,
+          "jitter": 1.7963729655136997,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.04637372194522346,
+          "image_sha256": "bb07d85472441f3ee534579480e79151b759f9e1d4505c2a56d47d8c8ea036db",
+          "commands_sha256": "668fa77cfe5f873b4d64b11bf22b96be170203aa53166e84b2879000c6d564c2"
+        },
+        {
+          "seed": 202,
+          "shadow": false,
+          "xy": [
+            0.34231436252593994,
+            0.1971827894449234
+          ],
+          "success": false,
+          "jitter": 1.5053301767493417,
+          "peak_m": 0.0072998842912254044,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.045318666927010136,
+          "image_sha256": "8748234235792f267347c5ca26e81dbcfa3cbe1e54ea6de36849e8e24ca91af5",
+          "commands_sha256": "ec558d2861ca2dbd7ebf51574350b6d1608ec933e5bda95de7308d9bc5c7863e"
+        },
+        {
+          "seed": 202,
+          "shadow": true,
+          "xy": [
+            0.34231436252593994,
+            0.1971827894449234
+          ],
+          "success": false,
+          "jitter": 1.8061895199129276,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.03327138653686009,
+          "image_sha256": "c80332e959ff817671ff4b620fdfe8550f9b471c096141c3a48c8199b8b91045",
+          "commands_sha256": "0c78474616b542f3079175524fbfc28977c266cf90425c0f44b33d09fbc1113b"
+        },
+        {
+          "seed": 203,
+          "shadow": false,
+          "xy": [
+            0.3640471398830414,
+            0.19221539795398712
+          ],
+          "success": false,
+          "jitter": 1.6244689484658885,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.0644786526295658,
+          "image_sha256": "cde6722e6f83e9cd80d68d0cf337198e3143d07c0e4cb726ae107d4aa6bd1dd3",
+          "commands_sha256": "4ab08853af2b874afdd46b1a43222b296d3cc5d7b44fd3ca585790f9f5604423"
+        },
+        {
+          "seed": 203,
+          "shadow": true,
+          "xy": [
+            0.3640471398830414,
+            0.19221539795398712
+          ],
+          "success": false,
+          "jitter": 1.7687164375182274,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.04750192839308377,
+          "image_sha256": "12f8b223f349e6c2f6228f3024875e1d7589b422210f96ee89e7c16bc11dd2d2",
+          "commands_sha256": "12afbd2d7de522f4db894942279aa81d0490916c771e0f9b3a1aa32212b9069d"
+        },
+        {
+          "seed": 204,
+          "shadow": false,
+          "xy": [
+            0.35182175040245056,
+            0.21559876203536987
+          ],
+          "success": false,
+          "jitter": 1.5793254248419364,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.03625962011052281,
+          "image_sha256": "574d53e161e04241a9ac1ef9031ddf96998a9746595e47f112f6117ebb76dc87",
+          "commands_sha256": "98b80b14fd97d26607735fa4460a3cc47f8bafc588a5d42c4e6fa8ce477db28e"
+        },
+        {
+          "seed": 204,
+          "shadow": true,
+          "xy": [
+            0.35182175040245056,
+            0.21559876203536987
+          ],
+          "success": false,
+          "jitter": 1.8268057676643834,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.08807051893913488,
+          "image_sha256": "49eba9e896b9e3b207ac968c4433c8300d9f0bdf657d091bc8a0efb7c4be7164",
+          "commands_sha256": "eac259518edebcd8a8b124d15663535fc34304208b0f570cae884b61b5da869d"
+        }
+      ],
+      "probe": {
+        "model.vlm_with_expert.vlm.model.connector.modality_projection.proj": {
+          "top_rms": {
+            "1625": 3.3878,
+            "857": 3.3873,
+            "2393": 3.3853,
+            "89": 3.3853,
+            "7001": 3.3809
+          },
+          "output_rms": 2.2152
+        },
+        "model.state_proj": {
+          "top_rms": {
+            "0": 1.2317,
+            "4": 1.2055,
+            "1": 1.1252,
+            "3": 0.9202,
+            "2": 0.8824
+          },
+          "output_rms": 0.4641
+        },
+        "model.action_in_proj": {
+          "top_rms": {
+            "25": 1.1738,
+            "0": 1.107,
+            "9": 1.0872,
+            "15": 1.0746,
+            "29": 1.0698
+          },
+          "output_rms": 0.7582,
+          "input_rms": [
+            1.107,
+            0.919,
+            1.006,
+            0.971,
+            0.867,
+            1.065,
+            0.984,
+            0.955,
+            1.047,
+            1.087,
+            0.949,
+            0.761,
+            0.86,
+            0.924,
+            0.988,
+            1.075,
+            1.014,
+            0.948,
+            0.977,
+            0.981,
+            0.91,
+            1.059,
+            0.806,
+            0.974,
+            0.876,
+            1.174,
+            0.894,
+            0.94,
+            0.94,
+            1.07,
+            1.049,
+            0.93
+          ],
+          "column_norms": [
+            2.779,
+            2.824,
+            2.771,
+            2.817,
+            2.768,
+            2.798,
+            3.845,
+            3.882,
+            3.867,
+            3.854,
+            3.83,
+            3.831,
+            3.843,
+            3.834,
+            3.824,
+            3.814,
+            3.837,
+            3.814,
+            3.824,
+            3.814,
+            3.814,
+            3.83,
+            3.847,
+            3.856,
+            3.848,
+            3.862,
+            3.845,
+            3.842,
+            3.836,
+            3.861,
+            3.768,
+            3.833
+          ]
+        },
+        "model.vlm_with_expert.lm_expert.layers.15.mlp.down_proj": {
+          "top_rms": {
+            "25": 2.7058,
+            "579": 2.3315,
+            "1048": 1.9197,
+            "645": 1.9017,
+            "453": 1.5956
+          },
+          "output_rms": 0.2955
+        },
+        "model.action_out_proj": {
+          "top_rms": {
+            "458": 3.55,
+            "262": 3.4924,
+            "435": 3.4053,
+            "86": 3.3567,
+            "563": 3.2595
+          },
+          "output_rms": 1.0351
+        }
+      },
+      "wins": 0,
+      "jitter": 1.6912259119372386,
+      "comparison": {
+        "gained": 0,
+        "lost": 0,
+        "jitter_delta": 0.24657036720450787,
+        "confirmed": false
+      }
+    }
+  },
+  "checks": {
+    "source": {
+      "patches": [],
+      "episodes": [
+        {
+          "seed": 301,
+          "shadow": false,
+          "xy": [
+            0.345037043094635,
+            0.1850142925977707
+          ],
+          "success": false,
+          "jitter": 1.230554463694973,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.08630216935706932,
+          "image_sha256": "a75a5d46b33f0fa5fcec3779e21bab6d7e45dc2e85d0a00c0800dca3dd92c6ed",
+          "commands_sha256": "90a690c7a6096ff75967d32316873aeeb626f39e07bf3e740742fc45e8618376"
+        },
+        {
+          "seed": 301,
+          "shadow": true,
+          "xy": [
+            0.345037043094635,
+            0.1850142925977707
+          ],
+          "success": false,
+          "jitter": 1.6305516498830386,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.0647895624666179,
+          "image_sha256": "96d035d4498b7e42ba7425fe801e7ce5ea80b3cb69ab6949800a92c86ea8ef39",
+          "commands_sha256": "d3c89314731b1644d6c785ddd1a61454db9d1e9fefd0c4b70954eb93c1eb1538"
+        },
+        {
+          "seed": 302,
+          "shadow": false,
+          "xy": [
+            0.36298730969429016,
+            0.21029773354530334
+          ],
+          "success": false,
+          "jitter": 1.1883908529411609,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.07717957190210126,
+          "image_sha256": "1805a7c6c16cb07003845b44e4de85388342176add9e92620850dd6d6cd3093c",
+          "commands_sha256": "8e2aae3e8755bff0fb78a0522e88538db5b40e82e12e20dc936f9d023a82da29"
+        },
+        {
+          "seed": 302,
+          "shadow": true,
+          "xy": [
+            0.36298730969429016,
+            0.21029773354530334
+          ],
+          "success": false,
+          "jitter": 1.6836344135170973,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.07899394217400794,
+          "image_sha256": "ad0020d2ce55f46fe6321a82d08c0c876994aea7bb6940866f9aba8db78b350e",
+          "commands_sha256": "e33dbdee094b1f5df3914ec0e72a4282985ebc754fd6cf720ef1967c9ad065b9"
+        },
+        {
+          "seed": 303,
+          "shadow": false,
+          "xy": [
+            0.33572161197662354,
+            0.19584108889102936
+          ],
+          "success": false,
+          "jitter": 1.1849742296164512,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.07495788323455205,
+          "image_sha256": "c375f1e7d3361cfdcdb0b9008255719f0d941de91643a6aeadbc96174cc4946a",
+          "commands_sha256": "27d441723ae50cc777509a1a8aec83749c65e1c3a43df007d220a288bec64b2a"
+        },
+        {
+          "seed": 303,
+          "shadow": true,
+          "xy": [
+            0.33572161197662354,
+            0.19584108889102936
+          ],
+          "success": false,
+          "jitter": 1.6447183302982145,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.04591577051236388,
+          "image_sha256": "f0999667cc8ccb044ee2a6f5cffc5a689553b27fdb17c87cb61c38864498bed1",
+          "commands_sha256": "3390fe28e1819f9b56a2fd68f6e34c23b3d0cfade033b0064c63ebe00432e07f"
+        },
+        {
+          "seed": 304,
+          "shadow": false,
+          "xy": [
+            0.3530994653701782,
+            0.21994289755821228
+          ],
+          "success": false,
+          "jitter": 1.2434448504536568,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.06536779507651146,
+          "image_sha256": "061d41e76228402557b22d812107deaf4c64e9980e93c0be46b2ee3abd802f68",
+          "commands_sha256": "b17eb0c1fad375172c13a9b935985ed7adda8cf51c1fe785140bfa286c439d69"
+        },
+        {
+          "seed": 304,
+          "shadow": true,
+          "xy": [
+            0.3530994653701782,
+            0.21994289755821228
+          ],
+          "success": false,
+          "jitter": 1.6808552183697216,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.07994848209869664,
+          "image_sha256": "1aab4b3bfe0a4ead989eeabafd79c3a1a89d370640a83637aa329f09596c5e09",
+          "commands_sha256": "160425347d7fa19e45654730e93a393561cdd2b4c3c5fca503bb9989ba167abc"
+        }
+      ],
+      "probe": null,
+      "wins": 0,
+      "jitter": 1.4358905010967893,
+      "comparison": {
+        "gained": 0,
+        "lost": 0,
+        "jitter_delta": 0.0,
+        "confirmed": false
+      }
+    },
+    "padding": {
+      "patches": [
+        {
+          "code_sha256": "b173c202239df965ebe7dd067a930f706e0e8854904c856d1333296d0501a5e3",
+          "tensors": {
+            "model.action_in_proj.weight": {
+              "before": "22f50716d2f8ffa9f8899edfca4ae4f832e19bc5f7d65eb3af22a02c37fe6d97",
+              "after": "daf021a662404d970669f2a327cb94ca396bbba2b61f4e070075a1daa3ae7564",
+              "shape": [
+                720,
+                32
+              ],
+              "changed": 18720
+            }
+          },
+          "changed": 18720
+        }
+      ],
+      "episodes": [
+        {
+          "seed": 301,
+          "shadow": false,
+          "xy": [
+            0.345037043094635,
+            0.1850142925977707
+          ],
+          "success": false,
+          "jitter": 1.5788548391547788,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.0865179700619201,
+          "image_sha256": "a75a5d46b33f0fa5fcec3779e21bab6d7e45dc2e85d0a00c0800dca3dd92c6ed",
+          "commands_sha256": "2d1d59e398a2af51c1459c1fd9b087a064e3c1baa55910e3985e075160b11f9e"
+        },
+        {
+          "seed": 301,
+          "shadow": true,
+          "xy": [
+            0.345037043094635,
+            0.1850142925977707
+          ],
+          "success": false,
+          "jitter": 1.616119902964123,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.04695792002431532,
+          "image_sha256": "96d035d4498b7e42ba7425fe801e7ce5ea80b3cb69ab6949800a92c86ea8ef39",
+          "commands_sha256": "8fca7f48f23ac17e51411fd87e5cee6eee332a4c925f42b4ee913c0ef9478b58"
+        },
+        {
+          "seed": 302,
+          "shadow": false,
+          "xy": [
+            0.36298730969429016,
+            0.21029773354530334
+          ],
+          "success": false,
+          "jitter": 1.5106766197318038,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.08855340633446385,
+          "image_sha256": "1805a7c6c16cb07003845b44e4de85388342176add9e92620850dd6d6cd3093c",
+          "commands_sha256": "ffba1a233251207cab15ae3af01272b08f669e1eab4637c6710f9fca614440e9"
+        },
+        {
+          "seed": 302,
+          "shadow": true,
+          "xy": [
+            0.36298730969429016,
+            0.21029773354530334
+          ],
+          "success": false,
+          "jitter": 1.6179161748354318,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.08852600620293948,
+          "image_sha256": "ad0020d2ce55f46fe6321a82d08c0c876994aea7bb6940866f9aba8db78b350e",
+          "commands_sha256": "7412268bf12e225bb5418d2790b91fec6f8d0d67098e918b6dc99b99718a5237"
+        },
+        {
+          "seed": 303,
+          "shadow": false,
+          "xy": [
+            0.33572161197662354,
+            0.19584108889102936
+          ],
+          "success": false,
+          "jitter": 1.514136462406598,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.08473476971456878,
+          "image_sha256": "c375f1e7d3361cfdcdb0b9008255719f0d941de91643a6aeadbc96174cc4946a",
+          "commands_sha256": "ebcdfbef7581fd4dcec2cb30fbf2e6374cd275d6052deff9801aea26933ffb27"
+        },
+        {
+          "seed": 303,
+          "shadow": true,
+          "xy": [
+            0.33572161197662354,
+            0.19584108889102936
+          ],
+          "success": false,
+          "jitter": 1.7580358648241083,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.0689440489351445,
+          "image_sha256": "f0999667cc8ccb044ee2a6f5cffc5a689553b27fdb17c87cb61c38864498bed1",
+          "commands_sha256": "46afb09f0ba5de2942499e3a4bdf67d53912b414ebdc8da867d6abf98891fe9f"
+        },
+        {
+          "seed": 304,
+          "shadow": false,
+          "xy": [
+            0.3530994653701782,
+            0.21994289755821228
+          ],
+          "success": false,
+          "jitter": 1.5206779721648866,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.09373848471261015,
+          "image_sha256": "061d41e76228402557b22d812107deaf4c64e9980e93c0be46b2ee3abd802f68",
+          "commands_sha256": "40d454c92efe68f3c7c8d2d5cbf6e9e9fdfd69cfd74186063c2b3dda35d75d56"
+        },
+        {
+          "seed": 304,
+          "shadow": true,
+          "xy": [
+            0.3530994653701782,
+            0.21994289755821228
+          ],
+          "success": false,
+          "jitter": 1.651969978512146,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.10714734717133952,
+          "image_sha256": "1aab4b3bfe0a4ead989eeabafd79c3a1a89d370640a83637aa329f09596c5e09",
+          "commands_sha256": "24e20aeec55283349910338ffdcdf24cad46b77b99e7a9ec9552352c99f9611c"
+        }
+      ],
+      "probe": null,
+      "wins": 0,
+      "jitter": 1.5960484768242345,
+      "comparison": {
+        "gained": 0,
+        "lost": 0,
+        "jitter_delta": 0.16015797572744517,
+        "confirmed": false
+      }
+    },
+    "astra2": {
+      "patches": [
+        {
+          "code_sha256": "ea7cc1cd98ae734e1df2f46d9630b871195c89cd03e6981b68cc0d49986adb73",
+          "tensors": {
+            "model.vlm_with_expert.vlm.model.vision_model.embeddings.patch_embedding.bias": {
+              "before": "e80232b4d18d0bb7e794be263ba937626f383f9917d4b8a737ba893a8f752293",
+              "after": "d93cc61a74d42790b00b058317b131138955eb4d5eb60f46028a1c476bfa124a",
+              "shape": [
+                768
+              ],
+              "changed": 768
+            },
+            "model.action_out_proj.weight": {
+              "before": "08f1725ea1853d7ee6061515cde9e40578f94df6105f7249466d57be33a23b2e",
+              "after": "04c49e413a0226825253a4df7940eeb0d3d7275da36420d1e58efb2db92bf12d",
+              "shape": [
+                32,
+                720
+              ],
+              "changed": 4320
+            },
+            "model.action_out_proj.bias": {
+              "before": "86c4c00fa181f8ae6c373904f5b0e162f60583667ca099005037d36c6cd96206",
+              "after": "2397b3d8590d3807009fc478272d50e5e3e4a407bd5d44effcacf140937bbbe2",
+              "shape": [
+                32
+              ],
+              "changed": 6
+            }
+          },
+          "changed": 5094
+        }
+      ],
+      "episodes": [
+        {
+          "seed": 301,
+          "shadow": false,
+          "xy": [
+            0.345037043094635,
+            0.1850142925977707
+          ],
+          "success": false,
+          "jitter": 1.1870069692864589,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.08608869149500142,
+          "image_sha256": "a75a5d46b33f0fa5fcec3779e21bab6d7e45dc2e85d0a00c0800dca3dd92c6ed",
+          "commands_sha256": "45c74545375ca853db67c5ea20dc80d8d358754411ae6f96d9973339a2907129"
+        },
+        {
+          "seed": 301,
+          "shadow": true,
+          "xy": [
+            0.345037043094635,
+            0.1850142925977707
+          ],
+          "success": false,
+          "jitter": 1.2749544436822298,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.07532696246301772,
+          "image_sha256": "96d035d4498b7e42ba7425fe801e7ce5ea80b3cb69ab6949800a92c86ea8ef39",
+          "commands_sha256": "cd4ff1d249d00d2c94ed8646ddc35105b722b301a6624fe1524103f4c93e0b1b"
+        },
+        {
+          "seed": 302,
+          "shadow": false,
+          "xy": [
+            0.36298730969429016,
+            0.21029773354530334
+          ],
+          "success": false,
+          "jitter": 1.1763323467164826,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.07950185433762585,
+          "image_sha256": "1805a7c6c16cb07003845b44e4de85388342176add9e92620850dd6d6cd3093c",
+          "commands_sha256": "46860ac22a0c3fb7e04dfd94def284c7a4c50b3b52fb106c39b43fcf76e350f9"
+        },
+        {
+          "seed": 302,
+          "shadow": true,
+          "xy": [
+            0.36298730969429016,
+            0.21029773354530334
+          ],
+          "success": false,
+          "jitter": 1.1872470275590559,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.11420187197168152,
+          "image_sha256": "ad0020d2ce55f46fe6321a82d08c0c876994aea7bb6940866f9aba8db78b350e",
+          "commands_sha256": "86d7289f7db6619cb5108086b642667e6b0e7a34d0cc996a94de8d6cd6b46f4f"
+        },
+        {
+          "seed": 303,
+          "shadow": false,
+          "xy": [
+            0.33572161197662354,
+            0.19584108889102936
+          ],
+          "success": false,
+          "jitter": 1.2095289245118586,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.06984220316606136,
+          "image_sha256": "c375f1e7d3361cfdcdb0b9008255719f0d941de91643a6aeadbc96174cc4946a",
+          "commands_sha256": "838c5ff8b72b2b5740c12b3d9f85bd9715e9eeb83dd1a189323ad81daf850d22"
+        },
+        {
+          "seed": 303,
+          "shadow": true,
+          "xy": [
+            0.33572161197662354,
+            0.19584108889102936
+          ],
+          "success": false,
+          "jitter": 1.4257656183680045,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.056787786679155336,
+          "image_sha256": "f0999667cc8ccb044ee2a6f5cffc5a689553b27fdb17c87cb61c38864498bed1",
+          "commands_sha256": "f2d73eb9cf2134179c9826953c251c459a6f56aec982c6b7a2f0b478c620e8af"
+        },
+        {
+          "seed": 304,
+          "shadow": false,
+          "xy": [
+            0.3530994653701782,
+            0.21994289755821228
+          ],
+          "success": false,
+          "jitter": 1.224937964253857,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.056514650495348186,
+          "image_sha256": "061d41e76228402557b22d812107deaf4c64e9980e93c0be46b2ee3abd802f68",
+          "commands_sha256": "d2ea8e4f379a81a638f1b6319bb83329f7aba71b4d59968857635ce3e3893255"
+        },
+        {
+          "seed": 304,
+          "shadow": true,
+          "xy": [
+            0.3530994653701782,
+            0.21994289755821228
+          ],
+          "success": false,
+          "jitter": 1.5239545699241288,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.042262254157455714,
+          "image_sha256": "1aab4b3bfe0a4ead989eeabafd79c3a1a89d370640a83637aa329f09596c5e09",
+          "commands_sha256": "4eac02bc1a6e60794c93e47c077333a124084a4b5b84ff12856ee480d77835e9"
+        }
+      ],
+      "probe": null,
+      "wins": 0,
+      "jitter": 1.2762159830377595,
+      "comparison": {
+        "gained": 0,
+        "lost": 0,
+        "jitter_delta": -0.15967451805902977,
+        "confirmed": false
+      }
+    },
+    "base1": {
+      "patches": [
+        {
+          "code_sha256": "93ee036b2849a291af2723e1f0a56d2b2f0cdcb202a18e1b9e276679a57b017e",
+          "tensors": {
+            "model.state_proj.weight": {
+              "before": "f67a60fc4df9b980f0d50e5954c1b434b11c5b02c05d45e61188b7df30c14bc0",
+              "after": "afa0487a0b9927417e47bf18a0cae117cac56c4858691842f10113759bc4c756",
+              "shape": [
+                960,
+                32
+              ],
+              "changed": 22
+            }
+          },
+          "changed": 22
+        }
+      ],
+      "episodes": [
+        {
+          "seed": 301,
+          "shadow": false,
+          "xy": [
+            0.345037043094635,
+            0.1850142925977707
+          ],
+          "success": false,
+          "jitter": 1.2315636597010577,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.09011244410009225,
+          "image_sha256": "a75a5d46b33f0fa5fcec3779e21bab6d7e45dc2e85d0a00c0800dca3dd92c6ed",
+          "commands_sha256": "d48729889ad7bf605343320f79413c0ef3640bfb8277efa909457065a0e9895f"
+        },
+        {
+          "seed": 301,
+          "shadow": true,
+          "xy": [
+            0.345037043094635,
+            0.1850142925977707
+          ],
+          "success": false,
+          "jitter": 1.6385182849832036,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.05510992391711268,
+          "image_sha256": "96d035d4498b7e42ba7425fe801e7ce5ea80b3cb69ab6949800a92c86ea8ef39",
+          "commands_sha256": "5ded6752b9e0c4f0cd9b3cec4ff974f10abe908f33204bf1970dcc8b4c5415cf"
+        },
+        {
+          "seed": 302,
+          "shadow": false,
+          "xy": [
+            0.36298730969429016,
+            0.21029773354530334
+          ],
+          "success": false,
+          "jitter": 1.1974337960707653,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.07838753209830755,
+          "image_sha256": "1805a7c6c16cb07003845b44e4de85388342176add9e92620850dd6d6cd3093c",
+          "commands_sha256": "cbb158bc373bac5054f474d2a46d5eb556dd5e524e1ca6670fa12ef2cd0cecae"
+        },
+        {
+          "seed": 302,
+          "shadow": true,
+          "xy": [
+            0.36298730969429016,
+            0.21029773354530334
+          ],
+          "success": false,
+          "jitter": 1.6295274110555351,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.08444501490668714,
+          "image_sha256": "ad0020d2ce55f46fe6321a82d08c0c876994aea7bb6940866f9aba8db78b350e",
+          "commands_sha256": "7d073522ceb9f3631f87df0d66711c807cbf36af6299410f8d35cd0c76b728ab"
+        },
+        {
+          "seed": 303,
+          "shadow": false,
+          "xy": [
+            0.33572161197662354,
+            0.19584108889102936
+          ],
+          "success": false,
+          "jitter": 1.184665891465349,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.07972800985040752,
+          "image_sha256": "c375f1e7d3361cfdcdb0b9008255719f0d941de91643a6aeadbc96174cc4946a",
+          "commands_sha256": "efb8df59d0b43a057206ec188905de93ba836173996c7428485d7d7b210a4684"
+        },
+        {
+          "seed": 303,
+          "shadow": true,
+          "xy": [
+            0.33572161197662354,
+            0.19584108889102936
+          ],
+          "success": false,
+          "jitter": 1.6156564976102505,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.036942180220797115,
+          "image_sha256": "f0999667cc8ccb044ee2a6f5cffc5a689553b27fdb17c87cb61c38864498bed1",
+          "commands_sha256": "3912c5b22ca13428b5c7c0ab241637c124ca61a48e4b19399c929a963c00038a"
+        },
+        {
+          "seed": 304,
+          "shadow": false,
+          "xy": [
+            0.3530994653701782,
+            0.21994289755821228
+          ],
+          "success": false,
+          "jitter": 1.2447656648605139,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.08236582030998221,
+          "image_sha256": "061d41e76228402557b22d812107deaf4c64e9980e93c0be46b2ee3abd802f68",
+          "commands_sha256": "b8a567b867840c888b70be9ae677397f5829a2603a38909096bca2d3d558f514"
+        },
+        {
+          "seed": 304,
+          "shadow": true,
+          "xy": [
+            0.3530994653701782,
+            0.21994289755821228
+          ],
+          "success": false,
+          "jitter": 1.6770914058850748,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.08158572678569205,
+          "image_sha256": "1aab4b3bfe0a4ead989eeabafd79c3a1a89d370640a83637aa329f09596c5e09",
+          "commands_sha256": "4066ecec96fb5334d2c9e42b0d2e7f21fb406c108343482a51bc86fd00bd4aea"
+        }
+      ],
+      "probe": null,
+      "wins": 0,
+      "jitter": 1.4274028264539687,
+      "comparison": {
+        "gained": 0,
+        "lost": 0,
+        "jitter_delta": -0.00848767464282063,
+        "confirmed": false
+      }
+    },
+    "self2": {
+      "patches": [
+        {
+          "code_sha256": "07e3c61b3ef6272293a227a0185f6d4318cc3b7143d670eb92ec3496a426666e",
+          "tensors": {
+            "model.state_proj.weight": {
+              "before": "f67a60fc4df9b980f0d50e5954c1b434b11c5b02c05d45e61188b7df30c14bc0",
+              "after": "7c1553da3321f119ffbc48d5b07db5a117372d5258499cf90a198b8b68cf53b9",
+              "shape": [
+                960,
+                32
+              ],
+              "changed": 256
+            }
+          },
+          "changed": 256
+        }
+      ],
+      "episodes": [
+        {
+          "seed": 301,
+          "shadow": false,
+          "xy": [
+            0.345037043094635,
+            0.1850142925977707
+          ],
+          "success": false,
+          "jitter": 1.6265209498163198,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.049609929767594194,
+          "image_sha256": "a75a5d46b33f0fa5fcec3779e21bab6d7e45dc2e85d0a00c0800dca3dd92c6ed",
+          "commands_sha256": "8c2d3291aea8fe082422cbb6040d46fd1f59b435f58c86c9ef44873c0dc9bc21"
+        },
+        {
+          "seed": 301,
+          "shadow": true,
+          "xy": [
+            0.345037043094635,
+            0.1850142925977707
+          ],
+          "success": false,
+          "jitter": 1.8629291450519396,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.02254669054833486,
+          "image_sha256": "96d035d4498b7e42ba7425fe801e7ce5ea80b3cb69ab6949800a92c86ea8ef39",
+          "commands_sha256": "f4319441f3120787b6ffa8d5998f4a0501e82a493da9ee8a042a14bb81285319"
+        },
+        {
+          "seed": 302,
+          "shadow": false,
+          "xy": [
+            0.36298730969429016,
+            0.21029773354530334
+          ],
+          "success": false,
+          "jitter": 1.473078285451272,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.06741722751390257,
+          "image_sha256": "1805a7c6c16cb07003845b44e4de85388342176add9e92620850dd6d6cd3093c",
+          "commands_sha256": "4bddca474dbb1f71f0daf25fd0a6b6d0e1eab0a0fe8f84a147aca56829a10c58"
+        },
+        {
+          "seed": 302,
+          "shadow": true,
+          "xy": [
+            0.36298730969429016,
+            0.21029773354530334
+          ],
+          "success": false,
+          "jitter": 1.7644387742105174,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.07009193590912607,
+          "image_sha256": "ad0020d2ce55f46fe6321a82d08c0c876994aea7bb6940866f9aba8db78b350e",
+          "commands_sha256": "24e2796ef6bb1c6e430f6447f387809f59d67110a3e3467990d4d8c48b9df6cc"
+        },
+        {
+          "seed": 303,
+          "shadow": false,
+          "xy": [
+            0.33572161197662354,
+            0.19584108889102936
+          ],
+          "success": false,
+          "jitter": 1.607315562176143,
+          "peak_m": 0.006730656769198935,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 1,
+          "min_gripper_distance_m": 0.03232574670582698,
+          "image_sha256": "c375f1e7d3361cfdcdb0b9008255719f0d941de91643a6aeadbc96174cc4946a",
+          "commands_sha256": "d7d4ad01b6306877eadd073a320456196d58376ae7703072490cd2f304f1b7f8"
+        },
+        {
+          "seed": 303,
+          "shadow": true,
+          "xy": [
+            0.33572161197662354,
+            0.19584108889102936
+          ],
+          "success": false,
+          "jitter": 1.8236032217704083,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.04724362558910743,
+          "image_sha256": "f0999667cc8ccb044ee2a6f5cffc5a689553b27fdb17c87cb61c38864498bed1",
+          "commands_sha256": "9c1b0511f863a74c19cea68c1368ebba874f166f6fcc8de5315fe538ce6a3834"
+        },
+        {
+          "seed": 304,
+          "shadow": false,
+          "xy": [
+            0.3530994653701782,
+            0.21994289755821228
+          ],
+          "success": false,
+          "jitter": 1.5960809253848618,
+          "peak_m": 0.0035780882139485534,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 1,
+          "min_gripper_distance_m": 0.038639459126359896,
+          "image_sha256": "061d41e76228402557b22d812107deaf4c64e9980e93c0be46b2ee3abd802f68",
+          "commands_sha256": "2368b672ba84d0247d7329365aa9eb4d50d07bf560f18861657ba762e9046c8a"
+        },
+        {
+          "seed": 304,
+          "shadow": true,
+          "xy": [
+            0.3530994653701782,
+            0.21994289755821228
+          ],
+          "success": false,
+          "jitter": 1.7744379031761577,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.07987797016398065,
+          "image_sha256": "1aab4b3bfe0a4ead989eeabafd79c3a1a89d370640a83637aa329f09596c5e09",
+          "commands_sha256": "b27be3c65baa1da18f9f0c2ae16783bb38c51c50e7acd640ee5952fafa6c9ed3"
+        }
+      ],
+      "probe": null,
+      "wins": 0,
+      "jitter": 1.6910505958797024,
+      "comparison": {
+        "gained": 0,
+        "lost": 0,
+        "jitter_delta": 0.2551600947829131,
+        "confirmed": false
+      }
+    }
+  },
+  "selected": {
+    "source": [],
+    "padding": [
+      "W['model.action_in_proj.weight'][:,6:] = 0"
+    ]
+  },
+  "prompts": {
+    "astra1": "2b479dfdd4474173283353caf5a85d1a34bd1d4163548608b7d3d091c7528f67",
+    "astra2": "55055ee4bc7430ff916083fa6ebd7e2c332ce4fe47705482025d8ec73e3c738f",
+    "base1": "2b479dfdd4474173283353caf5a85d1a34bd1d4163548608b7d3d091c7528f67",
+    "base2": "80543f76138802fb891675adbe34e89ef8dd780c63bf53795d26e8f57978b6a5",
+    "teacher1": "2b479dfdd4474173283353caf5a85d1a34bd1d4163548608b7d3d091c7528f67",
+    "teacher2": "4be7987fdbe964e23813aea135886cea181a5ee32ed603dd47d1b95cb15308a0",
+    "self1": "2b479dfdd4474173283353caf5a85d1a34bd1d4163548608b7d3d091c7528f67",
+    "self2": "273ec1148c9e8d9105f682987a9d07ddf78d851ba1b735964f14c8e85535740a"
+  },
+  "initial_prompt": "Write a persistent weight patch for a simulated SO101 SmolVLA. Goal: pick up a yellow rectangular block, lift 5 cm for 30 consecutive ticks during 540 ticks at 30 Hz. Improve success, preserve prior successes in both lighting conditions and reduce mean absolute second difference of clipped joint commands (jitter). No gradient updates. This checkpoint previously moved a cube to a tray. It sees overhead and wrist views and joint positions. It samples a 50-by-32 Gaussian action trajectory, then uses 10 flow steps with a 16-layer expert. Only first six action channels are physical: shoulder pan, shoulder lift, elbow, wrist flex, wrist roll, gripper. Commands are scaled positions in actuator limits. Block xy varies. Do not replace the controller.\nWrite up to 32 Python-style assignments (8192 ASCII characters total). W['exact.parameter.name'] addresses a named floating parameter. Use literal integer indices, slices and commas, e.g. W['name'][0,:] *= 0.95. Operators = += -= *= /= and arithmetic + - * / with scalars or broadcastable tensors. Local variables store snapshots. Use x.mean(), x.mean(0), x.sum(dim=1), x.abs(), x.T or outer(vector1,vector2). No imports, loops, arbitrary calls, strings except parameter names, lists, gradients or architecture changes. Use direct writes to W, not variable slices. Limit 16 million elements per calculation, 128 million across parameters written. At least one stored coefficient must change. No nonfinite results.\nTensor map [shape, weight std of first matching layer]. Replace N by a literal layer index.\n{\"model.vlm_with_expert.vlm.model.vision_model.embeddings.patch_embedding.weight\": [[768, 3, 16, 16], 0.02003], \"model.vlm_with_expert.vlm.model.vision_model.embeddings.patch_embedding.bias\": [[768], 0.0], \"model.vlm_with_expert.vlm.model.vision_model.embeddings.position_embedding.weight\": [[1024, 768], 0.02003], \"model.vlm_with_expert.vlm.model.vision_model.encoder.layers.N.self_attn.k_proj.weight\": [[768, 768], 0.01998], \"model.vlm_with_expert.vlm.model.vision_model.encoder.layers.N.self_attn.k_proj.bias\": [[768], 0.0], \"model.vlm_with_expert.vlm.model.vision_model.encoder.layers.N.self_attn.v_proj.weight\": [[768, 768], 0.02], \"model.vlm_with_expert.vlm.model.vision_model.encoder.layers.N.self_attn.v_proj.bias\": [[768], 0.0], \"model.vlm_with_expert.vlm.model.vision_model.encoder.layers.N.self_attn.q_proj.weight\": [[768, 768], 0.01998], \"model.vlm_with_expert.vlm.model.vision_model.encoder.layers.N.self_attn.q_proj.bias\": [[768], 0.0], \"model.vlm_with_expert.vlm.model.vision_model.encoder.layers.N.self_attn.out_proj.weight\": [[768, 768], 0.02004], \"model.vlm_with_expert.vlm.model.vision_model.encoder.layers.N.self_attn.out_proj.bias\": [[768], 0.0], \"model.vlm_with_expert.vlm.model.vision_model.encoder.layers.N.layer_norm1.weight\": [[768], 0.0], \"model.vlm_with_expert.vlm.model.vision_model.encoder.layers.N.layer_norm1.bias\": [[768], 0.0], \"model.vlm_with_expert.vlm.model.vision_model.encoder.layers.N.mlp.fc1.weight\": [[3072, 768], 0.02002], \"model.vlm_with_expert.vlm.model.vision_model.encoder.layers.N.mlp.fc1.bias\": [[3072], 0.0], \"model.vlm_with_expert.vlm.model.vision_model.encoder.layers.N.mlp.fc2.weight\": [[768, 3072], 0.02], \"model.vlm_with_expert.vlm.model.vision_model.encoder.layers.N.mlp.fc2.bias\": [[768], 0.0], \"model.vlm_with_expert.vlm.model.vision_model.encoder.layers.N.layer_norm2.weight\": [[768], 0.0], \"model.vlm_with_expert.vlm.model.vision_model.encoder.layers.N.layer_norm2.bias\": [[768], 0.0], \"model.vlm_with_expert.vlm.model.vision_model.post_layernorm.weight\": [[768], 0.0], \"model.vlm_with_expert.vlm.model.vision_model.post_layernorm.bias\": [[768], 0.0], \"model.vlm_with_expert.vlm.model.connector.modality_projection.proj.weight\": [[960, 12288], 0.02], \"model.vlm_with_expert.vlm.model.text_model.embed_tokens.weight\": [[49280, 960], 0.01987], \"model.vlm_with_expert.vlm.model.text_model.layers.N.self_attn.q_proj.weight\": [[960, 960], 0.01984], \"model.vlm_with_expert.vlm.model.text_model.layers.N.self_attn.k_proj.weight\": [[320, 960], 0.01987], \"model.vlm_with_expert.vlm.model.text_model.layers.N.self_attn.v_proj.weight\": [[320, 960], 0.01988], \"model.vlm_with_expert.vlm.model.text_model.layers.N.self_attn.o_proj.weight\": [[960, 960], 0.01985], \"model.vlm_with_expert.vlm.model.text_model.layers.N.mlp.gate_proj.weight\": [[2560, 960], 0.01987], \"model.vlm_with_expert.vlm.model.text_model.layers.N.mlp.up_proj.weight\": [[2560, 960], 0.01986], \"model.vlm_with_expert.vlm.model.text_model.layers.N.mlp.down_proj.weight\": [[960, 2560], 0.01989], \"model.vlm_with_expert.vlm.model.text_model.layers.N.input_layernorm.weight\": [[960], 0.0], \"model.vlm_with_expert.vlm.model.text_model.layers.N.post_attention_layernorm.weight\": [[960], 0.0], \"model.vlm_with_expert.vlm.model.text_model.norm.weight\": [[960], 0.0], \"model.vlm_with_expert.vlm.lm_head.weight\": [[49280, 960], 0.02], \"model.vlm_with_expert.lm_expert.layers.N.self_attn.q_proj.weight\": [[960, 720], 0.02011], \"model.vlm_with_expert.lm_expert.layers.N.self_attn.k_proj.weight\": [[320, 720], 0.02005], \"model.vlm_with_expert.lm_expert.layers.N.self_attn.v_proj.weight\": [[320, 720], 0.02003], \"model.vlm_with_expert.lm_expert.layers.N.self_attn.o_proj.weight\": [[720, 960], 0.01997], \"model.vlm_with_expert.lm_expert.layers.N.mlp.gate_proj.weight\": [[2048, 720], 0.02003], \"model.vlm_with_expert.lm_expert.layers.N.mlp.up_proj.weight\": [[2048, 720], 0.02002], \"model.vlm_with_expert.lm_expert.layers.N.mlp.down_proj.weight\": [[720, 2048], 0.02002], \"model.vlm_with_expert.lm_expert.layers.N.input_layernorm.weight\": [[720], 0.0], \"model.vlm_with_expert.lm_expert.layers.N.post_attention_layernorm.weight\": [[720], 0.0], \"model.vlm_with_expert.lm_expert.layers.1.self_attn.k_proj.weight\": [[320, 320], 0.03443], \"model.vlm_with_expert.lm_expert.layers.1.self_attn.v_proj.weight\": [[320, 320], 0.0336], \"model.vlm_with_expert.lm_expert.layers.3.self_attn.k_proj.weight\": [[320, 320], 0.03616], \"model.vlm_with_expert.lm_expert.layers.3.self_attn.v_proj.weight\": [[320, 320], 0.03463], \"model.vlm_with_expert.lm_expert.layers.5.self_attn.k_proj.weight\": [[320, 320], 0.03621], \"model.vlm_with_expert.lm_expert.layers.5.self_attn.v_proj.weight\": [[320, 320], 0.03392], \"model.vlm_with_expert.lm_expert.layers.7.self_attn.k_proj.weight\": [[320, 320], 0.03623], \"model.vlm_with_expert.lm_expert.layers.7.self_attn.v_proj.weight\": [[320, 320], 0.03408], \"model.vlm_with_expert.lm_expert.layers.9.self_attn.k_proj.weight\": [[320, 320], 0.03628], \"model.vlm_with_expert.lm_expert.layers.9.self_attn.v_proj.weight\": [[320, 320], 0.03414], \"model.vlm_with_expert.lm_expert.layers.11.self_attn.k_proj.weight\": [[320, 320], 0.03573], \"model.vlm_with_expert.lm_expert.layers.11.self_attn.v_proj.weight\": [[320, 320], 0.03328], \"model.vlm_with_expert.lm_expert.layers.13.self_attn.k_proj.weight\": [[320, 320], 0.03617], \"model.vlm_with_expert.lm_expert.layers.13.self_attn.v_proj.weight\": [[320, 320], 0.03348], \"model.vlm_with_expert.lm_expert.layers.15.self_attn.k_proj.weight\": [[320, 320], 0.03614], \"model.vlm_with_expert.lm_expert.layers.15.self_attn.v_proj.weight\": [[320, 320], 0.03375], \"model.vlm_with_expert.lm_expert.norm.weight\": [[720], 0.0], \"model.state_proj.weight\": [[960, 32], 0.10179], \"model.state_proj.bias\": [[960], 0.1025], \"model.action_in_proj.weight\": [[720, 32], 0.13654], \"model.action_in_proj.bias\": [[720], 0.10162], \"model.action_out_proj.weight\": [[32, 720], 0.02082], \"model.action_out_proj.bias\": [[32], 0.02131], \"model.action_time_mlp_in.weight\": [[720, 1440], 0.01802], \"model.action_time_mlp_in.bias\": [[720], 0.01518], \"model.action_time_mlp_out.weight\": [[720, 720], 0.0227], \"model.action_time_mlp_out.bias\": [[720], 0.02168]}\nBaseline diagnostics\n{\"fields\": [\"shadow\", \"success\", \"jitter\", \"peak_m\", \"hold_steps\", \"gripper_contact_ticks\", \"min_gripper_distance_m\"], \"paired_placements\": [[false, false, 1.1887, 0.0, 0, 0, 0.08253], [true, false, 1.65251, 0.0, 0, 0, 0.04584], [false, false, 1.20339, 0.0, 0, 0, 0.09062], [true, false, 1.71694, 0.0, 0, 0, 0.0593], [false, false, 1.2021, 0.0, 0, 0, 0.09228], [true, false, 1.64812, 0.0, 0, 0, 0.05634], [false, false, 1.21249, 0.0, 0, 0, 0.04906], [true, false, 1.733, 0.0, 0, 0, 0.04755]], \"first_forward\": {\"model.vlm_with_expert.vlm.model.connector.modality_projection.proj\": {\"top_rms\": {\"1625\": 3.3878, \"857\": 3.3873, \"2393\": 3.3853, \"89\": 3.3853, \"7001\": 3.3809}, \"output_rms\": 2.2152}, \"model.state_proj\": {\"top_rms\": {\"0\": 1.2317, \"4\": 1.2055, \"1\": 1.1252, \"3\": 0.9202, \"2\": 0.8824}, \"output_rms\": 0.2608}, \"model.action_in_proj\": {\"top_rms\": {\"25\": 1.1738, \"0\": 1.107, \"9\": 1.0872, \"15\": 1.0746, \"29\": 1.0698}, \"output_rms\": 0.7582, \"input_rms\": [1.107, 0.919, 1.006, 0.971, 0.867, 1.065, 0.984, 0.955, 1.047, 1.087, 0.949, 0.761, 0.86, 0.924, 0.988, 1.075, 1.014, 0.948, 0.977, 0.981, 0.91, 1.059, 0.806, 0.974, 0.876, 1.174, 0.894, 0.94, 0.94, 1.07, 1.049, 0.93], \"column_norms\": [2.779, 2.824, 2.771, 2.817, 2.768, 2.798, 3.845, 3.882, 3.867, 3.854, 3.83, 3.831, 3.843, 3.834, 3.824, 3.814, 3.837, 3.814, 3.824, 3.814, 3.814, 3.83, 3.847, 3.856, 3.848, 3.862, 3.845, 3.842, 3.836, 3.861, 3.768, 3.833]}, \"model.vlm_with_expert.lm_expert.layers.15.mlp.down_proj\": {\"top_rms\": {\"25\": 2.609, \"579\": 2.2761, \"645\": 1.9106, \"1048\": 1.9024, \"453\": 1.5962}, \"output_rms\": 0.288}, \"model.action_out_proj\": {\"top_rms\": {\"262\": 3.5232, \"458\": 3.4763, \"435\": 3.3756, \"86\": 3.311, \"563\": 3.1552}, \"output_rms\": 1.035}}}\nOutput ONLY an ASCII Python assignment program using W, without markdown. Start with a single # comment stating the observable failure, the expected effect and what to preserve. No imports or tools. Write exact tensor names. Program always starts at original weights. On revision, include any previous changes you want to retain. Use the measurements to choose a testable edit.",
+  "eval": {
+    "source": {
+      "patches": [],
+      "episodes": [
+        {
+          "seed": 401,
+          "shadow": false,
+          "xy": [
+            0.3596690595149994,
+            0.194231316447258
+          ],
+          "success": false,
+          "jitter": 1.2071910501265024,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.08114724189908792,
+          "image_sha256": "a8915c2010edb8779b6091f7691d82514d40c989bdd60b72a7f9d249163e5036",
+          "commands_sha256": "8cdefb8e98bef2a3ef692902b0e1638d4a95ed1ad2b51edc76d0bdda45ef0f51"
+        },
+        {
+          "seed": 401,
+          "shadow": true,
+          "xy": [
+            0.3596690595149994,
+            0.194231316447258
+          ],
+          "success": false,
+          "jitter": 1.6490230064013929,
+          "peak_m": 0.0037758726159170114,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 2,
+          "min_gripper_distance_m": 0.0035197174176264017,
+          "image_sha256": "b93c18947105df5e72185c70970ba02c983e17b5a1a6414bf8e2ccca0fc45060",
+          "commands_sha256": "9f01f3355629ad5cc302687229297c1a98ced556b14f4effc04b85a968b328ff"
+        },
+        {
+          "seed": 402,
+          "shadow": false,
+          "xy": [
+            0.3382400870323181,
+            0.21844156086444855
+          ],
+          "success": false,
+          "jitter": 1.2152941868059992,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.07475028028501453,
+          "image_sha256": "66fc25044cf90692c5022f4ae39fffabb367aa74146954dd185e9682914a5031",
+          "commands_sha256": "4212223ee61d4f97c91b4ef6a2c849c253c607bba28fa802413f43ff28e12ce6"
+        },
+        {
+          "seed": 402,
+          "shadow": true,
+          "xy": [
+            0.3382400870323181,
+            0.21844156086444855
+          ],
+          "success": false,
+          "jitter": 1.725183011287798,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.06398578661505182,
+          "image_sha256": "db5cf77f505d5dd9a7826520a37fcbcd161b7c943cc1f05bb2d63ccd05665b20",
+          "commands_sha256": "71ead8b157b06bd28a8843feb518308d3792b2fc27ec6f35892486a7be9e8bb9"
+        },
+        {
+          "seed": 403,
+          "shadow": false,
+          "xy": [
+            0.33388036489486694,
+            0.22187478840351105
+          ],
+          "success": false,
+          "jitter": 1.2364553882286895,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.07470552901216641,
+          "image_sha256": "7e3f3dd707ca110b31e7640420c137a1eb28cb660af5ddedff7442553732314f",
+          "commands_sha256": "b3da52e7bf33b216a7fbfa3dbaa50eb5fcdff4578bd5eb46e2e5a85f8e7cf048"
+        },
+        {
+          "seed": 403,
+          "shadow": true,
+          "xy": [
+            0.33388036489486694,
+            0.22187478840351105
+          ],
+          "success": false,
+          "jitter": 1.6486965646850131,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.06481810240982458,
+          "image_sha256": "7f84b3fc35f4a12d5cbca863f09c6f1e89fa9a224dcf5bef3efd219abbb6ca71",
+          "commands_sha256": "3fb88febd53f07084b6dc53a58842091b4ba3b2b70f538a99cc3fae3fb215842"
+        },
+        {
+          "seed": 404,
+          "shadow": false,
+          "xy": [
+            0.3401452302932739,
+            0.19761912524700165
+          ],
+          "success": false,
+          "jitter": 1.1731142604808973,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.07287497598627139,
+          "image_sha256": "596fad08c1dd36736b873fc882d19fe7f86c8eb3de28976bd9eb2d880e53f9ff",
+          "commands_sha256": "5c84e63e89a1b1c191d6454c1684eef3932414e55291e418bd4d41b6535ae23c"
+        },
+        {
+          "seed": 404,
+          "shadow": true,
+          "xy": [
+            0.3401452302932739,
+            0.19761912524700165
+          ],
+          "success": false,
+          "jitter": 1.6252165053413703,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.07496078098104127,
+          "image_sha256": "041d99749929d13206f0181b1db5334553d6b8274de79cc1080cd3e0bc8f4725",
+          "commands_sha256": "2fbebb30c17bc89b22a7667d12dac9b0174828a33b2128f3b69fb3bcd7bd9b21"
+        },
+        {
+          "seed": 405,
+          "shadow": false,
+          "xy": [
+            0.3693823516368866,
+            0.18522386252880096
+          ],
+          "success": false,
+          "jitter": 1.1565808351745983,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.08655989754399777,
+          "image_sha256": "4350cf5471f9037f964ef79c52c72dd0d0a6d2c93a0b01e89e421bd65e4dd5e7",
+          "commands_sha256": "cc099a21767eb520e4786e72bfa3939cf024e11bcc26420ab50c931e3a377388"
+        },
+        {
+          "seed": 405,
+          "shadow": true,
+          "xy": [
+            0.3693823516368866,
+            0.18522386252880096
+          ],
+          "success": false,
+          "jitter": 1.671183756292974,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.09612717796139626,
+          "image_sha256": "045804d36d3fb9056143393a4406151bbd00e50d8d8f12f23050c2233274f10e",
+          "commands_sha256": "57a39fe5024db9060d203a6cf6830665d95c1a8a957191bf150ed68180c294fa"
+        },
+        {
+          "seed": 406,
+          "shadow": false,
+          "xy": [
+            0.3286738395690918,
+            0.1789160817861557
+          ],
+          "success": false,
+          "jitter": 1.2229808514298413,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.06783457235876762,
+          "image_sha256": "78a0ecc9c3eba032e982a77427c758edf5cb147fb75c19bbc92cffb7327531a8",
+          "commands_sha256": "66eb40320d98fd7705f9b7b9db0ccbec3c7f6c5c83d63ba4726e12ea5b1fff5e"
+        },
+        {
+          "seed": 406,
+          "shadow": true,
+          "xy": [
+            0.3286738395690918,
+            0.1789160817861557
+          ],
+          "success": false,
+          "jitter": 1.7156513960411703,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.0336391116339757,
+          "image_sha256": "17551fb9b4a82ab642c80a04eea7ed0607be3b070c14baf93716a97bd27e4967",
+          "commands_sha256": "07908e5cc58567ff458339eeb7dcb6495910f880108f472e4d67e96e5c865b30"
+        },
+        {
+          "seed": 407,
+          "shadow": false,
+          "xy": [
+            0.33299627900123596,
+            0.18781569600105286
+          ],
+          "success": false,
+          "jitter": 1.2227086492039752,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.09211516749807463,
+          "image_sha256": "45ecb098aef603e22583ca199d004504db820ae84c7a7465cef12a22a5b05cfa",
+          "commands_sha256": "77829db8ebb29d4e3d63952d9493781fc6296fcbbc64a2cca31b3c9d077f979b"
+        },
+        {
+          "seed": 407,
+          "shadow": true,
+          "xy": [
+            0.33299627900123596,
+            0.18781569600105286
+          ],
+          "success": false,
+          "jitter": 1.6628247932282818,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.022314992752428875,
+          "image_sha256": "79609f8d13172b577366017993002071a57a7986bfd45245ba7f179820b175c8",
+          "commands_sha256": "79675be0a54a27f1248de46acd0d9939c989c44024c2e8c95d1af855179f67e1"
+        },
+        {
+          "seed": 408,
+          "shadow": false,
+          "xy": [
+            0.3549513518810272,
+            0.18569312989711761
+          ],
+          "success": false,
+          "jitter": 1.1900107916698432,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.0911419996066524,
+          "image_sha256": "954415c46028ea6564ce94fa4e7b6c11bd505aa6c5c656cd5629455b8488e24a",
+          "commands_sha256": "415dcebb087b24234a9b037d9b075426cca2fe63d6b880185227eba1a304208d"
+        },
+        {
+          "seed": 408,
+          "shadow": true,
+          "xy": [
+            0.3549513518810272,
+            0.18569312989711761
+          ],
+          "success": false,
+          "jitter": 1.5955527286694986,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.056853702064209956,
+          "image_sha256": "869e66880de7809847728d32f56517d85505c6b85663412f836dd66f44d14e18",
+          "commands_sha256": "6dca8b7894342c690be79cf8adfce7233eae7a0e3dd81d5a312b4412769b62d0"
+        },
+        {
+          "seed": 409,
+          "shadow": false,
+          "xy": [
+            0.34051257371902466,
+            0.1927279382944107
+          ],
+          "success": false,
+          "jitter": 1.1853509989222037,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.07587678208952607,
+          "image_sha256": "44468e360b9e073490c913bc82822028c91ef373be5949df67e0ca344a939193",
+          "commands_sha256": "d6b29daf04871e43e4b9e42fdfd55936cb0c18154dde613587325c55a1070b92"
+        },
+        {
+          "seed": 409,
+          "shadow": true,
+          "xy": [
+            0.34051257371902466,
+            0.1927279382944107
+          ],
+          "success": false,
+          "jitter": 1.5992097591674312,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.021567257872205023,
+          "image_sha256": "f67f9a97964ae6d1f56d8cfeebe5651cf0b1a8e1e0e627b3ecb5bb08b7d4c205",
+          "commands_sha256": "c28239e480683296c602f203f4df273c407e4fc6fca25ed5c83d066bd8bb9e9b"
+        },
+        {
+          "seed": 410,
+          "shadow": false,
+          "xy": [
+            0.3478041887283325,
+            0.21895579993724823
+          ],
+          "success": false,
+          "jitter": 1.1901792682236456,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.054145880720569715,
+          "image_sha256": "a699278a58454fbec813331e86f3b348e659927a928fa71cf339fc46960ac3d2",
+          "commands_sha256": "b54140f8243d3145363613b8bb57ec651e4eda6e302cecac5b09b5adeec3af76"
+        },
+        {
+          "seed": 410,
+          "shadow": true,
+          "xy": [
+            0.3478041887283325,
+            0.21895579993724823
+          ],
+          "success": false,
+          "jitter": 1.6319646492618907,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.06194487206724808,
+          "image_sha256": "0da6b0922535d78682c5f853e09c367ef3df3a8f69c6112a358f622bc516baff",
+          "commands_sha256": "88b3a73a70dcd6435b09b03ad2b843472db430b4e3e62a3b379a31b68fb571d0"
+        },
+        {
+          "seed": 411,
+          "shadow": false,
+          "xy": [
+            0.3308553099632263,
+            0.2200208306312561
+          ],
+          "success": false,
+          "jitter": 1.235314109806973,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.07008418413500446,
+          "image_sha256": "f51e2a22568f07235f7e68bc80f7b7ac7e93d322909fbd110e1890bb79bac557",
+          "commands_sha256": "5b130b8a38541ccdaf058831390af3e1c9e56ec90ed934db09433a8b419768bc"
+        },
+        {
+          "seed": 411,
+          "shadow": true,
+          "xy": [
+            0.3308553099632263,
+            0.2200208306312561
+          ],
+          "success": false,
+          "jitter": 1.709066459090884,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.05591220298448604,
+          "image_sha256": "b63b2253f160e9715ae6eff5792a08e3f44f763810c971ac1b9bab308ce8a257",
+          "commands_sha256": "5e56e630a5a9b61330b68249b84d7bcebb173100aa9b2a3114bea3c4d1b0d029"
+        },
+        {
+          "seed": 412,
+          "shadow": false,
+          "xy": [
+            0.36007800698280334,
+            0.2000148892402649
+          ],
+          "success": false,
+          "jitter": 1.257428872984138,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.08846253374246064,
+          "image_sha256": "42a11c7f51a835bbf3ddd43a2b05c668ca1ab04b1de1acbc03bfe17f513614e5",
+          "commands_sha256": "333096e36db047fab5b5f8e14f4c883ffcdd2a2ea9d521ed314d7b28a7b53ebd"
+        },
+        {
+          "seed": 412,
+          "shadow": true,
+          "xy": [
+            0.36007800698280334,
+            0.2000148892402649
+          ],
+          "success": false,
+          "jitter": 1.630828082785435,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.05408128711629972,
+          "image_sha256": "d10a69be12838536057b1071af8598ebde1022ed090e30eb68bc6e02285935be",
+          "commands_sha256": "ce2cc712b26c4591f06dfb1c62db94aef1cf5395c61aede18c23e54a020e203e"
+        },
+        {
+          "seed": 413,
+          "shadow": false,
+          "xy": [
+            0.3273110091686249,
+            0.19931291043758392
+          ],
+          "success": false,
+          "jitter": 1.2188723137535276,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.06846262604898408,
+          "image_sha256": "6240b26f7f024e91649cdb0c7a28fd62d561c21c146027d1a3e7c57d705a2fbb",
+          "commands_sha256": "ee1ac4cd20ce1d62b30acb88092f0f23bc2ac886e5ce25e0ff547690d7743005"
+        },
+        {
+          "seed": 413,
+          "shadow": true,
+          "xy": [
+            0.3273110091686249,
+            0.19931291043758392
+          ],
+          "success": false,
+          "jitter": 1.8066954798857962,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.06095211535200115,
+          "image_sha256": "2bbd109e3246568de27bbd55b7e8d70ace443e8d1553d5188a8fec78f9fc2b75",
+          "commands_sha256": "7f8711d0f7837a18e66b00eef087cbd5bd91c2bd13e1bee7c80fe962ce89808e"
+        },
+        {
+          "seed": 414,
+          "shadow": false,
+          "xy": [
+            0.34724172949790955,
+            0.2023864984512329
+          ],
+          "success": false,
+          "jitter": 1.1767580074891726,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.08198598386232739,
+          "image_sha256": "39ebada632f9dea49d1253b3cb61333b9de7026061f1b7ec86e6553b50380fbe",
+          "commands_sha256": "a60e7083f352d76b3b07c8f2289b5f0cac249c8e70f22a089d03ce50851a83e3"
+        },
+        {
+          "seed": 414,
+          "shadow": true,
+          "xy": [
+            0.34724172949790955,
+            0.2023864984512329
+          ],
+          "success": false,
+          "jitter": 1.6874509554984696,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.07639550084640565,
+          "image_sha256": "8803b1c5c05415c88257b7945b611ff04c74d8f495e43a75b4a24e5b9acb6dd5",
+          "commands_sha256": "781f29e2ec24da33f461ebcf53f263062bef6e04e3f6a6ce03adaddcfe775f31"
+        },
+        {
+          "seed": 415,
+          "shadow": false,
+          "xy": [
+            0.36346662044525146,
+            0.2115648090839386
+          ],
+          "success": false,
+          "jitter": 1.1942829152169872,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.05935629771996272,
+          "image_sha256": "aa71778acbb5f5e4e10e77c6f4624b2abff055dc4263e68b17651dbad3e5707e",
+          "commands_sha256": "cccbd5b390879efa2846e966d7cd772239174c0eb6ceb1c71529a2b04ad1164a"
+        },
+        {
+          "seed": 415,
+          "shadow": true,
+          "xy": [
+            0.36346662044525146,
+            0.2115648090839386
+          ],
+          "success": false,
+          "jitter": 1.7356588942422595,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.0665500926742951,
+          "image_sha256": "cc8e7fa0841a2cbaaec0823d8e49a49c9bd08354bc70ac35ff878b0abf0a1b32",
+          "commands_sha256": "df6cd2bea43aa20412f3a7628c2fcd34f86e2317dcf0b15c56e2bb6ac23c1036"
+        },
+        {
+          "seed": 416,
+          "shadow": false,
+          "xy": [
+            0.32511192560195923,
+            0.1994226574897766
+          ],
+          "success": false,
+          "jitter": 1.2400465954044346,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.07600749339998576,
+          "image_sha256": "48627b42080891246142a1cb41ebd4b3835b31b5e6767d7f21161ac0dead567a",
+          "commands_sha256": "895c5958a31d22e1027432f0e3d41bf51e56e600e12468a5ab4c4a5b0a0f87e6"
+        },
+        {
+          "seed": 416,
+          "shadow": true,
+          "xy": [
+            0.32511192560195923,
+            0.1994226574897766
+          ],
+          "success": false,
+          "jitter": 1.6878377236102742,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.060399016010962224,
+          "image_sha256": "e0d58f45c5d067e81d4f466e52c78db573b8121f1eead29eb3e0c70416d3fef4",
+          "commands_sha256": "728f685ff7aca065c9f8ddfc7768fe8a35226b1e03b0a870d26b9d430e46f442"
+        },
+        {
+          "seed": 417,
+          "shadow": false,
+          "xy": [
+            0.372640460729599,
+            0.1965339332818985
+          ],
+          "success": false,
+          "jitter": 1.1615969729984856,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.08768167412414797,
+          "image_sha256": "4d947f973585b307db47523c82a549881566bcaa8cd04d4f1aa45c9f315cc3f1",
+          "commands_sha256": "7605bef5e4919b9d2377ed08f28cc0f6a46303c052ed2d79d12ceec7c10b77c0"
+        },
+        {
+          "seed": 417,
+          "shadow": true,
+          "xy": [
+            0.372640460729599,
+            0.1965339332818985
+          ],
+          "success": false,
+          "jitter": 1.5874628527309225,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.08825714395324503,
+          "image_sha256": "31c04b63b60f12f2b7e062079f5262703f94b106486a22fbb329a613f32cde2e",
+          "commands_sha256": "276757514434c9cd87f0f16e11f3606e6c3085666e43b17ad520af8c556ca5a8"
+        },
+        {
+          "seed": 418,
+          "shadow": false,
+          "xy": [
+            0.34096136689186096,
+            0.22448252141475677
+          ],
+          "success": false,
+          "jitter": 1.15999025749008,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.08036370734030121,
+          "image_sha256": "da84d0c27c95ffb442656263e4606583743d7d6c466c03bae633871ddb99f6c3",
+          "commands_sha256": "534941f6ac2660c349bf4d9e6ae4b5f42a36d2fe74fcf4e1f2c420614e1bc761"
+        },
+        {
+          "seed": 418,
+          "shadow": true,
+          "xy": [
+            0.34096136689186096,
+            0.22448252141475677
+          ],
+          "success": false,
+          "jitter": 1.6801476502211712,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.0772509080740849,
+          "image_sha256": "5ab8de7c52d556f9620f80b19c6ca7bc0a101c49e46da977a36509703e0faecf",
+          "commands_sha256": "e8a29b945dfa17cb0c461682e9c4a02ee3dcb020bd846c7c3f97e2057c6efa06"
+        },
+        {
+          "seed": 419,
+          "shadow": false,
+          "xy": [
+            0.3737644851207733,
+            0.21406295895576477
+          ],
+          "success": false,
+          "jitter": 1.2244089231762891,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.06626165586483088,
+          "image_sha256": "16b6346b7eba715d8a1cc493458a864b1a34d552b9885f588c07545fbe658f86",
+          "commands_sha256": "38b86c454aed35af01ec0b14427ba4d3d4b73ad7feb833f3fd2b694a05a63728"
+        },
+        {
+          "seed": 419,
+          "shadow": true,
+          "xy": [
+            0.3737644851207733,
+            0.21406295895576477
+          ],
+          "success": false,
+          "jitter": 1.719055532079647,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.1098581764546483,
+          "image_sha256": "0c9f743537a69478fdca6216fb0dc5fc718cd1e29e3e7bab4972b614fe919f2d",
+          "commands_sha256": "e979ef8b987205dd8bc7c1100fa82eb659a487fda6981a47511e03b447c8b618"
+        },
+        {
+          "seed": 420,
+          "shadow": false,
+          "xy": [
+            0.36387133598327637,
+            0.22223667800426483
+          ],
+          "success": false,
+          "jitter": 1.1687779822461815,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.09701599306236805,
+          "image_sha256": "7388d8ac3d0ab15119123bab48dd75b1d8ff7279c6a0a7aad5d157a5316d4208",
+          "commands_sha256": "9e5637b189a614cdcd4f2d7749fd154d72e43c2a250f070b1f6bc52cb38d7d7a"
+        },
+        {
+          "seed": 420,
+          "shadow": true,
+          "xy": [
+            0.36387133598327637,
+            0.22223667800426483
+          ],
+          "success": false,
+          "jitter": 1.6196613099052117,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.06834765646652309,
+          "image_sha256": "4fff58e871ad2091eda20381ee9ec86193b711948551b2c722b5ab29462b797a",
+          "commands_sha256": "e332aeb882060aaf5c6c6a7b44880e0e03931aaeb16bda111bf87c7919f69102"
+        },
+        {
+          "seed": 421,
+          "shadow": false,
+          "xy": [
+            0.3341129720211029,
+            0.1851838082075119
+          ],
+          "success": false,
+          "jitter": 1.1538892513166426,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.08150879470678855,
+          "image_sha256": "b634df2ea32c12e5709067a34d34dd2ab40f404d9ed59c5ce751b6ce99de2996",
+          "commands_sha256": "8dbb413b6e61dd70e5ca69f0e9c8205ed5c549c0029451615791280628150007"
+        },
+        {
+          "seed": 421,
+          "shadow": true,
+          "xy": [
+            0.3341129720211029,
+            0.1851838082075119
+          ],
+          "success": false,
+          "jitter": 1.7002521734202216,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.050474681950316985,
+          "image_sha256": "2b7629aea179b333eb8b6e317b2a350ff2f89c37895fd89bcac190cf75596997",
+          "commands_sha256": "fbc5af1f192193c3d3346258586a80107190bd96d12cb23edfa16b59524edaf8"
+        },
+        {
+          "seed": 422,
+          "shadow": false,
+          "xy": [
+            0.3559432327747345,
+            0.20937803387641907
+          ],
+          "success": false,
+          "jitter": 1.2265557347620286,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.08423317036474519,
+          "image_sha256": "b9d78d9cf6e02c2429629d868569eb482d49b3c485fe7352bc521ca2579c057f",
+          "commands_sha256": "f652f370e028156bb3ccc88e84c8cb32240fb876ae133cead6ef001148771e57"
+        },
+        {
+          "seed": 422,
+          "shadow": true,
+          "xy": [
+            0.3559432327747345,
+            0.20937803387641907
+          ],
+          "success": false,
+          "jitter": 1.6544658558667076,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.02930851593497609,
+          "image_sha256": "543b67e61fd8c48e91bceb811867388fc563e9b5697b25e958f44d3881725e86",
+          "commands_sha256": "54af5b6cf6384e02d8a75319c796807200c4a4a9d244bd43f834b113aa31fbf3"
+        },
+        {
+          "seed": 423,
+          "shadow": false,
+          "xy": [
+            0.3549601137638092,
+            0.2023533135652542
+          ],
+          "success": false,
+          "jitter": 1.2268518394106236,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.08958105357477122,
+          "image_sha256": "8a9362cb669a6f9faade4496c82780e8d137127c3fc4084c6f7e685ab45f5918",
+          "commands_sha256": "4d5691a235d09c22f1205c8d695a6f224710fc8ed3ecdb16b2f637d23de9c824"
+        },
+        {
+          "seed": 423,
+          "shadow": true,
+          "xy": [
+            0.3549601137638092,
+            0.2023533135652542
+          ],
+          "success": false,
+          "jitter": 1.788184092095055,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.0727030725625276,
+          "image_sha256": "79a111b03871dc885638219f5294412f51ebd5e24f8b0e38bc39c97613a9fbdf",
+          "commands_sha256": "843b580db7c8434f8a9b82790d054892e581ea53b08821aeddd3f63e2b5667bc"
+        },
+        {
+          "seed": 424,
+          "shadow": false,
+          "xy": [
+            0.3622218668460846,
+            0.1877059042453766
+          ],
+          "success": false,
+          "jitter": 1.2035638470631993,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.11068595731571075,
+          "image_sha256": "59ff0d820fd17f7170681e7814058dcbba97dc9f7a41b72d36254f6ebd3178f9",
+          "commands_sha256": "762d7c47b6e39096af64871c79e258272b88aeb807b8461d106add947deef687"
+        },
+        {
+          "seed": 424,
+          "shadow": true,
+          "xy": [
+            0.3622218668460846,
+            0.1877059042453766
+          ],
+          "success": false,
+          "jitter": 1.6324227875493273,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.06935505600206228,
+          "image_sha256": "aa10b42f32d28a865e536b3e3cdfdd299ad39c90958b6afd3ebcdf12786fdbfc",
+          "commands_sha256": "d43f6135c823cbcb85790390f3d826d964684861336b818d01ea3919e8b2e1bb"
+        },
+        {
+          "seed": 425,
+          "shadow": false,
+          "xy": [
+            0.32943978905677795,
+            0.18384583294391632
+          ],
+          "success": false,
+          "jitter": 1.2015141542663952,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.08081053041327907,
+          "image_sha256": "4ae2e1a872d434975e9b0cdf35d8ab04a32974c5b09bbb1a188fa2445afdbb70",
+          "commands_sha256": "7520b2ec681023709bcd8a19ec40b1c802d0ee3f7586e1535b7ab2a42bc80f98"
+        },
+        {
+          "seed": 425,
+          "shadow": true,
+          "xy": [
+            0.32943978905677795,
+            0.18384583294391632
+          ],
+          "success": false,
+          "jitter": 1.837636320270127,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.04411259215233156,
+          "image_sha256": "299f5860a70c5d9c9c340ef3658bcf6b39f04574aedd8ae6c599b18b69bc7f97",
+          "commands_sha256": "05938fbe8d01a37bcdbe06c39fe5c00aef4cd16bc2094b3eeff2319bfe2804c1"
+        },
+        {
+          "seed": 426,
+          "shadow": false,
+          "xy": [
+            0.3520447313785553,
+            0.1830032616853714
+          ],
+          "success": false,
+          "jitter": 1.2233113515775886,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.0951624205115832,
+          "image_sha256": "bab4a4dd6a1cb6522a607256305f27bd7d75d8c24a444a71fea5be21ca61b92a",
+          "commands_sha256": "dc908d1e19b656996e68d9a7be1adef3a959e9a96c54660a58392fa5d38d7809"
+        },
+        {
+          "seed": 426,
+          "shadow": true,
+          "xy": [
+            0.3520447313785553,
+            0.1830032616853714
+          ],
+          "success": false,
+          "jitter": 1.6195497890978203,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.061072204849431225,
+          "image_sha256": "2ae76dc182f9cc412f3ef422677420a97fb970ad28abdd0a46f14776792accb4",
+          "commands_sha256": "d566cf4e05df0d64278960e2dda0989f6a6c9015272c0a7375b9b96921b10f25"
+        },
+        {
+          "seed": 427,
+          "shadow": false,
+          "xy": [
+            0.3523096442222595,
+            0.223192498087883
+          ],
+          "success": false,
+          "jitter": 1.2105893805124504,
+          "peak_m": 0.0058473031473071715,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 1,
+          "min_gripper_distance_m": 0.041112477144768116,
+          "image_sha256": "9449c02027e5d7e8e80ebdff387af2e492f45add4cc2b13714237527102ec146",
+          "commands_sha256": "64c7a203494a93f7e6196d874d16487579d34ea7765840090a3718691a33c970"
+        },
+        {
+          "seed": 427,
+          "shadow": true,
+          "xy": [
+            0.3523096442222595,
+            0.223192498087883
+          ],
+          "success": false,
+          "jitter": 1.6484169070753172,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.06732577642894545,
+          "image_sha256": "97df2f6388c42fe3dd7f1417ecc4112d4474fe71526b2511b542b9ebf6b59391",
+          "commands_sha256": "9d343048a350121a1fb0e2aa2ee3fcbe04058174e3ffbbf882cf5e4987005bc0"
+        },
+        {
+          "seed": 428,
+          "shadow": false,
+          "xy": [
+            0.3569120168685913,
+            0.20495982468128204
+          ],
+          "success": false,
+          "jitter": 1.2545189420234464,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.08618941677907042,
+          "image_sha256": "e8f5f3f92918ab2b92107b20c1d7bbb6d620f2f688cdac65b89da47320ef60b5",
+          "commands_sha256": "80021d8a11d5262d9ca9012e016f773c83c3b639f9ed3278c9cd76a27c49f113"
+        },
+        {
+          "seed": 428,
+          "shadow": true,
+          "xy": [
+            0.3569120168685913,
+            0.20495982468128204
+          ],
+          "success": false,
+          "jitter": 1.8142842658538063,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.07476942341920599,
+          "image_sha256": "8120a64b5adccb432e79ffd0c51d64b8250f5a6d2e1ded302573ef7956e51ec8",
+          "commands_sha256": "23dcdfd5e2593dd2399ec2d2047f88b4ff1439e63f80de9e90d369a9f1c5838a"
+        },
+        {
+          "seed": 429,
+          "shadow": false,
+          "xy": [
+            0.3526022732257843,
+            0.1771743893623352
+          ],
+          "success": false,
+          "jitter": 1.1590350734847776,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.09231010202533052,
+          "image_sha256": "0d4cea448bb926738168d83945a10bc179a42d8e9f2d4ce283a3ef58285c08dd",
+          "commands_sha256": "6cc2aa07d5bb34cb1a58173b7ace0e771f56b4e76f2409375ffa26b59c9ffa77"
+        },
+        {
+          "seed": 429,
+          "shadow": true,
+          "xy": [
+            0.3526022732257843,
+            0.1771743893623352
+          ],
+          "success": false,
+          "jitter": 1.5785857886653554,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.07212503144465938,
+          "image_sha256": "66f693628252754b5dd1637adff3baa63699714c73ea1f6a11690c5c31f6dba7",
+          "commands_sha256": "448b5ade825952193d52c3cd91ba8fcd4d7288a2b5a2d69c2dc0a1141feb49a7"
+        },
+        {
+          "seed": 430,
+          "shadow": false,
+          "xy": [
+            0.36240673065185547,
+            0.2106889933347702
+          ],
+          "success": false,
+          "jitter": 1.1877785313971423,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.08571876442398683,
+          "image_sha256": "e008e36737e9e1f4392b8d7381beddb8871bbd825888f770ba30ab6ec4a5e429",
+          "commands_sha256": "e89c9a2c8548f22c58c8b13c4da42aad6a4f1f9e1cc160d25f0424edffffd548"
+        },
+        {
+          "seed": 430,
+          "shadow": true,
+          "xy": [
+            0.36240673065185547,
+            0.2106889933347702
+          ],
+          "success": false,
+          "jitter": 1.7140063669377248,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.07768706092701114,
+          "image_sha256": "09bee389b5752056b1886db64cd9afa38c2274a55fb920230e1620c10021077b",
+          "commands_sha256": "c14c6f2842e3d8c3c1cbe322ea535f9e5e72bd89a99d96ef30f3314b43d0472f"
+        }
+      ],
+      "probe": null,
+      "wins": 0,
+      "jitter": 1.4410187798984184,
+      "comparison": {
+        "gained": 0,
+        "lost": 0,
+        "jitter_delta": 0.0,
+        "confirmed": false
+      }
+    },
+    "padding": {
+      "patches": [
+        {
+          "code_sha256": "b173c202239df965ebe7dd067a930f706e0e8854904c856d1333296d0501a5e3",
+          "tensors": {
+            "model.action_in_proj.weight": {
+              "before": "22f50716d2f8ffa9f8899edfca4ae4f832e19bc5f7d65eb3af22a02c37fe6d97",
+              "after": "daf021a662404d970669f2a327cb94ca396bbba2b61f4e070075a1daa3ae7564",
+              "shape": [
+                720,
+                32
+              ],
+              "changed": 18720
+            }
+          },
+          "changed": 18720
+        }
+      ],
+      "episodes": [
+        {
+          "seed": 401,
+          "shadow": false,
+          "xy": [
+            0.3596690595149994,
+            0.194231316447258
+          ],
+          "success": false,
+          "jitter": 1.5793475442954894,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.1007872160575598,
+          "image_sha256": "a8915c2010edb8779b6091f7691d82514d40c989bdd60b72a7f9d249163e5036",
+          "commands_sha256": "ecf1721456f0e39c4a5adeb1f539e6e96f34e260ea0d724444f8fdbb488d93f3"
+        },
+        {
+          "seed": 401,
+          "shadow": true,
+          "xy": [
+            0.3596690595149994,
+            0.194231316447258
+          ],
+          "success": false,
+          "jitter": 1.6958299099734282,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.04840476197539913,
+          "image_sha256": "b93c18947105df5e72185c70970ba02c983e17b5a1a6414bf8e2ccca0fc45060",
+          "commands_sha256": "7b52688ed48e6be7b3c95b926675027dea5df4def0c76f946b4c42035a799fc8"
+        },
+        {
+          "seed": 402,
+          "shadow": false,
+          "xy": [
+            0.3382400870323181,
+            0.21844156086444855
+          ],
+          "success": false,
+          "jitter": 1.5787829253753323,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.0851016376102674,
+          "image_sha256": "66fc25044cf90692c5022f4ae39fffabb367aa74146954dd185e9682914a5031",
+          "commands_sha256": "ea17dd4a27fcdb02ff554d42016ef1ffadd49a7ad67f5d15a9e94864ef472fe2"
+        },
+        {
+          "seed": 402,
+          "shadow": true,
+          "xy": [
+            0.3382400870323181,
+            0.21844156086444855
+          ],
+          "success": false,
+          "jitter": 1.7471150332690761,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.09133082255868162,
+          "image_sha256": "db5cf77f505d5dd9a7826520a37fcbcd161b7c943cc1f05bb2d63ccd05665b20",
+          "commands_sha256": "0cbf41956d2389e009803a55230aaeaeb11d4a203f0943216f1c6a6c18ebd8ba"
+        },
+        {
+          "seed": 403,
+          "shadow": false,
+          "xy": [
+            0.33388036489486694,
+            0.22187478840351105
+          ],
+          "success": false,
+          "jitter": 1.5938693286465595,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.06687324503920637,
+          "image_sha256": "7e3f3dd707ca110b31e7640420c137a1eb28cb660af5ddedff7442553732314f",
+          "commands_sha256": "7a6c4ae9a642fd8d2584c4597c599cd965495a109937ef7aa32a5b5aa7574b27"
+        },
+        {
+          "seed": 403,
+          "shadow": true,
+          "xy": [
+            0.33388036489486694,
+            0.22187478840351105
+          ],
+          "success": false,
+          "jitter": 1.7196274855470717,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.07638063741974817,
+          "image_sha256": "7f84b3fc35f4a12d5cbca863f09c6f1e89fa9a224dcf5bef3efd219abbb6ca71",
+          "commands_sha256": "1de6acb9fdf20a2d1a2ed288f6a8b55b063de63a5024b9d924e02140caf7fe7e"
+        },
+        {
+          "seed": 404,
+          "shadow": false,
+          "xy": [
+            0.3401452302932739,
+            0.19761912524700165
+          ],
+          "success": false,
+          "jitter": 1.5330474639618412,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.06335942508843266,
+          "image_sha256": "596fad08c1dd36736b873fc882d19fe7f86c8eb3de28976bd9eb2d880e53f9ff",
+          "commands_sha256": "f3387eff3f812bf8697c90973f0fb2ae248fd01a4a048bbeef38e0063ee59588"
+        },
+        {
+          "seed": 404,
+          "shadow": true,
+          "xy": [
+            0.3401452302932739,
+            0.19761912524700165
+          ],
+          "success": false,
+          "jitter": 1.6434265784319153,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.07739146019097437,
+          "image_sha256": "041d99749929d13206f0181b1db5334553d6b8274de79cc1080cd3e0bc8f4725",
+          "commands_sha256": "c263b7ae5e1739c684d4e5d2cd42ded8889c07e0912932aa1572f0b8ff94cfab"
+        },
+        {
+          "seed": 405,
+          "shadow": false,
+          "xy": [
+            0.3693823516368866,
+            0.18522386252880096
+          ],
+          "success": false,
+          "jitter": 1.493546815018967,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.09983224451333075,
+          "image_sha256": "4350cf5471f9037f964ef79c52c72dd0d0a6d2c93a0b01e89e421bd65e4dd5e7",
+          "commands_sha256": "0c2d2f26ab56214e404289bb8f8cc4aaf716c98ecfff5c4eb395b9b92953eae9"
+        },
+        {
+          "seed": 405,
+          "shadow": true,
+          "xy": [
+            0.3693823516368866,
+            0.18522386252880096
+          ],
+          "success": false,
+          "jitter": 1.599616232710109,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.08303116110113004,
+          "image_sha256": "045804d36d3fb9056143393a4406151bbd00e50d8d8f12f23050c2233274f10e",
+          "commands_sha256": "022bebe5ab0b8ba32b3808ae851869009312dc6af14b79a6423dca822b2acf63"
+        },
+        {
+          "seed": 406,
+          "shadow": false,
+          "xy": [
+            0.3286738395690918,
+            0.1789160817861557
+          ],
+          "success": false,
+          "jitter": 1.535395952848697,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.07197532897694539,
+          "image_sha256": "78a0ecc9c3eba032e982a77427c758edf5cb147fb75c19bbc92cffb7327531a8",
+          "commands_sha256": "408f677099dc6d75fb1f0a55ee11e553918c99e771406816702697212e41a9e9"
+        },
+        {
+          "seed": 406,
+          "shadow": true,
+          "xy": [
+            0.3286738395690918,
+            0.1789160817861557
+          ],
+          "success": false,
+          "jitter": 1.6889538244982487,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.03879458921286934,
+          "image_sha256": "17551fb9b4a82ab642c80a04eea7ed0607be3b070c14baf93716a97bd27e4967",
+          "commands_sha256": "85ae60a7ee4be9156510f93bfc35383c636b1f9e3dedf88966e25d0dab73794d"
+        },
+        {
+          "seed": 407,
+          "shadow": false,
+          "xy": [
+            0.33299627900123596,
+            0.18781569600105286
+          ],
+          "success": false,
+          "jitter": 1.5673855648017136,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.09554188703406767,
+          "image_sha256": "45ecb098aef603e22583ca199d004504db820ae84c7a7465cef12a22a5b05cfa",
+          "commands_sha256": "d8e63bf8bda0ad40460a185c0ee83272de072dbb1006f8cb0351910350bd4e73"
+        },
+        {
+          "seed": 407,
+          "shadow": true,
+          "xy": [
+            0.33299627900123596,
+            0.18781569600105286
+          ],
+          "success": false,
+          "jitter": 1.7279229249800596,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.040359343683653445,
+          "image_sha256": "79609f8d13172b577366017993002071a57a7986bfd45245ba7f179820b175c8",
+          "commands_sha256": "357227c2a36e7d0c1adb7a855660f6d66f7ec1203dd648447842b2bf18779ec2"
+        },
+        {
+          "seed": 408,
+          "shadow": false,
+          "xy": [
+            0.3549513518810272,
+            0.18569312989711761
+          ],
+          "success": false,
+          "jitter": 1.5371014590304728,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.10502196262020932,
+          "image_sha256": "954415c46028ea6564ce94fa4e7b6c11bd505aa6c5c656cd5629455b8488e24a",
+          "commands_sha256": "505776b1b13de7c8ae61c045e5ad6183ce9c8dd9472a84d4fbb7e04e007e7ae4"
+        },
+        {
+          "seed": 408,
+          "shadow": true,
+          "xy": [
+            0.3549513518810272,
+            0.18569312989711761
+          ],
+          "success": false,
+          "jitter": 1.625775265132332,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.09076487950208785,
+          "image_sha256": "869e66880de7809847728d32f56517d85505c6b85663412f836dd66f44d14e18",
+          "commands_sha256": "f1dfa006bb7ae388c92460d99d218c16f56edcc2d2549b17757471bb60a4246f"
+        },
+        {
+          "seed": 409,
+          "shadow": false,
+          "xy": [
+            0.34051257371902466,
+            0.1927279382944107
+          ],
+          "success": false,
+          "jitter": 1.5548419804673508,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.07396769404312999,
+          "image_sha256": "44468e360b9e073490c913bc82822028c91ef373be5949df67e0ca344a939193",
+          "commands_sha256": "510737877cde58323748df0c9b673ce3701ec15d753547d74b132ff094a6c4d0"
+        },
+        {
+          "seed": 409,
+          "shadow": true,
+          "xy": [
+            0.34051257371902466,
+            0.1927279382944107
+          ],
+          "success": false,
+          "jitter": 1.6055222284395012,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.029099309930054894,
+          "image_sha256": "f67f9a97964ae6d1f56d8cfeebe5651cf0b1a8e1e0e627b3ecb5bb08b7d4c205",
+          "commands_sha256": "5450fa5788e1d1c8894991c89d345319bb925b56096800b3ce08148ae353af4f"
+        },
+        {
+          "seed": 410,
+          "shadow": false,
+          "xy": [
+            0.3478041887283325,
+            0.21895579993724823
+          ],
+          "success": false,
+          "jitter": 1.4983873417534055,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.040075792881653256,
+          "image_sha256": "a699278a58454fbec813331e86f3b348e659927a928fa71cf339fc46960ac3d2",
+          "commands_sha256": "fefcd73fc03b2d33225e8043befcbdca788d654c2818f8d824dfdcbe3adb3764"
+        },
+        {
+          "seed": 410,
+          "shadow": true,
+          "xy": [
+            0.3478041887283325,
+            0.21895579993724823
+          ],
+          "success": false,
+          "jitter": 1.685936366758382,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.09776641727655752,
+          "image_sha256": "0da6b0922535d78682c5f853e09c367ef3df3a8f69c6112a358f622bc516baff",
+          "commands_sha256": "434c787d9fa3a0db0fe705af867c0671644a33b244884d66195ed11c36ae7f64"
+        },
+        {
+          "seed": 411,
+          "shadow": false,
+          "xy": [
+            0.3308553099632263,
+            0.2200208306312561
+          ],
+          "success": false,
+          "jitter": 1.5482048551093839,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.05454922678774463,
+          "image_sha256": "f51e2a22568f07235f7e68bc80f7b7ac7e93d322909fbd110e1890bb79bac557",
+          "commands_sha256": "ff9a00b761f94cbfd95027c51fc2c82b58e879c90721ece1789d95f095a4b946"
+        },
+        {
+          "seed": 411,
+          "shadow": true,
+          "xy": [
+            0.3308553099632263,
+            0.2200208306312561
+          ],
+          "success": false,
+          "jitter": 1.7568027710282375,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.08295409228934046,
+          "image_sha256": "b63b2253f160e9715ae6eff5792a08e3f44f763810c971ac1b9bab308ce8a257",
+          "commands_sha256": "5c37e6b1b667afc2889fe630b6e805345c50af23d820f7c2447aee418d857c27"
+        },
+        {
+          "seed": 412,
+          "shadow": false,
+          "xy": [
+            0.36007800698280334,
+            0.2000148892402649
+          ],
+          "success": false,
+          "jitter": 1.557782937750645,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.09716541178553029,
+          "image_sha256": "42a11c7f51a835bbf3ddd43a2b05c668ca1ab04b1de1acbc03bfe17f513614e5",
+          "commands_sha256": "cc0d323302a63715b89de5baf80e30b37a0261f4d8af4b62391cf681349c323f"
+        },
+        {
+          "seed": 412,
+          "shadow": true,
+          "xy": [
+            0.36007800698280334,
+            0.2000148892402649
+          ],
+          "success": false,
+          "jitter": 1.6202976762731427,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.053991082308070766,
+          "image_sha256": "d10a69be12838536057b1071af8598ebde1022ed090e30eb68bc6e02285935be",
+          "commands_sha256": "d7de36db9692a91118ef6d6b6b1e7946377e55e4b79e619615ddd1f4b4c6153d"
+        },
+        {
+          "seed": 413,
+          "shadow": false,
+          "xy": [
+            0.3273110091686249,
+            0.19931291043758392
+          ],
+          "success": false,
+          "jitter": 1.5128178354237307,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.0650552476084436,
+          "image_sha256": "6240b26f7f024e91649cdb0c7a28fd62d561c21c146027d1a3e7c57d705a2fbb",
+          "commands_sha256": "1c5750bd2e40736924fa226c9e868953f840237b44c0be10efd55e379d5a827f"
+        },
+        {
+          "seed": 413,
+          "shadow": true,
+          "xy": [
+            0.3273110091686249,
+            0.19931291043758392
+          ],
+          "success": false,
+          "jitter": 1.7012942038255996,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.09512890293715347,
+          "image_sha256": "2bbd109e3246568de27bbd55b7e8d70ace443e8d1553d5188a8fec78f9fc2b75",
+          "commands_sha256": "be995db8324c5b0a8d66d6e8be0131aa29b594019cc9fec0c3dae63da80facd3"
+        },
+        {
+          "seed": 414,
+          "shadow": false,
+          "xy": [
+            0.34724172949790955,
+            0.2023864984512329
+          ],
+          "success": false,
+          "jitter": 1.509849049049387,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.08177641500991037,
+          "image_sha256": "39ebada632f9dea49d1253b3cb61333b9de7026061f1b7ec86e6553b50380fbe",
+          "commands_sha256": "6b6d4b917addaeb51b2f29c9a774d893a28d6978dd482e0a05d4f7d8a1630e1f"
+        },
+        {
+          "seed": 414,
+          "shadow": true,
+          "xy": [
+            0.34724172949790955,
+            0.2023864984512329
+          ],
+          "success": false,
+          "jitter": 1.7252071866906413,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.10252517791646022,
+          "image_sha256": "8803b1c5c05415c88257b7945b611ff04c74d8f495e43a75b4a24e5b9acb6dd5",
+          "commands_sha256": "181c3a5330022eda6c0304e7ac03710f8fdececc4c3a3767cd3fcfa5a641f6c6"
+        },
+        {
+          "seed": 415,
+          "shadow": false,
+          "xy": [
+            0.36346662044525146,
+            0.2115648090839386
+          ],
+          "success": false,
+          "jitter": 1.572296277297917,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.06838225320464356,
+          "image_sha256": "aa71778acbb5f5e4e10e77c6f4624b2abff055dc4263e68b17651dbad3e5707e",
+          "commands_sha256": "7fe5763aac2c5e2ae77f5d4c495b62eac54c21bdd09e1c4aee77d046931c94a1"
+        },
+        {
+          "seed": 415,
+          "shadow": true,
+          "xy": [
+            0.36346662044525146,
+            0.2115648090839386
+          ],
+          "success": false,
+          "jitter": 1.4923968634434053,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.12514226382015242,
+          "image_sha256": "cc8e7fa0841a2cbaaec0823d8e49a49c9bd08354bc70ac35ff878b0abf0a1b32",
+          "commands_sha256": "fe5c7ed57019908f4c701836acef72281f09aabadb6f28d0713693afce2ab023"
+        },
+        {
+          "seed": 416,
+          "shadow": false,
+          "xy": [
+            0.32511192560195923,
+            0.1994226574897766
+          ],
+          "success": false,
+          "jitter": 1.5901304378533156,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.05413681786924923,
+          "image_sha256": "48627b42080891246142a1cb41ebd4b3835b31b5e6767d7f21161ac0dead567a",
+          "commands_sha256": "cf0634de0f80d98b55c4f46002b2621ebcf5b4c1f86d13e6515c45fc0ab2ab5c"
+        },
+        {
+          "seed": 416,
+          "shadow": true,
+          "xy": [
+            0.32511192560195923,
+            0.1994226574897766
+          ],
+          "success": false,
+          "jitter": 1.6531436529005918,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.08507380480151519,
+          "image_sha256": "e0d58f45c5d067e81d4f466e52c78db573b8121f1eead29eb3e0c70416d3fef4",
+          "commands_sha256": "5849d70903c2c9f32b583b0095981cf254f198050b539558781e2fffc969dbb4"
+        },
+        {
+          "seed": 417,
+          "shadow": false,
+          "xy": [
+            0.372640460729599,
+            0.1965339332818985
+          ],
+          "success": false,
+          "jitter": 1.4835689383959385,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.08380300240553987,
+          "image_sha256": "4d947f973585b307db47523c82a549881566bcaa8cd04d4f1aa45c9f315cc3f1",
+          "commands_sha256": "0817294b18ba8e246289f307a288739629830dd5f3495db7990b00c13de5ae86"
+        },
+        {
+          "seed": 417,
+          "shadow": true,
+          "xy": [
+            0.372640460729599,
+            0.1965339332818985
+          ],
+          "success": false,
+          "jitter": 1.5967974618465042,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.10527217402647547,
+          "image_sha256": "31c04b63b60f12f2b7e062079f5262703f94b106486a22fbb329a613f32cde2e",
+          "commands_sha256": "b0aa81fef4e9f0397f5d07466aa1b2a8d3a8821fd75001d912b942f4909430d9"
+        },
+        {
+          "seed": 418,
+          "shadow": false,
+          "xy": [
+            0.34096136689186096,
+            0.22448252141475677
+          ],
+          "success": false,
+          "jitter": 1.4825854655978405,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.07450689158164574,
+          "image_sha256": "da84d0c27c95ffb442656263e4606583743d7d6c466c03bae633871ddb99f6c3",
+          "commands_sha256": "69c3888104abde163e459ea80d640a70f869dca82d16dccc818fc9214b5adf2c"
+        },
+        {
+          "seed": 418,
+          "shadow": true,
+          "xy": [
+            0.34096136689186096,
+            0.22448252141475677
+          ],
+          "success": false,
+          "jitter": 1.6750077574965088,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.10011489129622309,
+          "image_sha256": "5ab8de7c52d556f9620f80b19c6ca7bc0a101c49e46da977a36509703e0faecf",
+          "commands_sha256": "633a43c289b5be92dd0780e64a1b473b57d51b6c79948a1a4cd104c286704c6e"
+        },
+        {
+          "seed": 419,
+          "shadow": false,
+          "xy": [
+            0.3737644851207733,
+            0.21406295895576477
+          ],
+          "success": false,
+          "jitter": 1.534205050864332,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.08440927767442116,
+          "image_sha256": "16b6346b7eba715d8a1cc493458a864b1a34d552b9885f588c07545fbe658f86",
+          "commands_sha256": "3d0d44426365d1b00c20d6bf324f5772065ea5871b0aabe4b952fcf354ce5643"
+        },
+        {
+          "seed": 419,
+          "shadow": true,
+          "xy": [
+            0.3737644851207733,
+            0.21406295895576477
+          ],
+          "success": false,
+          "jitter": 1.6769652792069105,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.12172149087031757,
+          "image_sha256": "0c9f743537a69478fdca6216fb0dc5fc718cd1e29e3e7bab4972b614fe919f2d",
+          "commands_sha256": "63ef2a2a7515b9c905d5a4b0e910f2802b078b997c0db0443ee945a4dbcd1589"
+        },
+        {
+          "seed": 420,
+          "shadow": false,
+          "xy": [
+            0.36387133598327637,
+            0.22223667800426483
+          ],
+          "success": false,
+          "jitter": 1.5164747474509692,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.10227682764141695,
+          "image_sha256": "7388d8ac3d0ab15119123bab48dd75b1d8ff7279c6a0a7aad5d157a5316d4208",
+          "commands_sha256": "8c290fcc3ebea46dd1d6b58bb7e625d1218c92db17c9e1d3cf5a397c20852f05"
+        },
+        {
+          "seed": 420,
+          "shadow": true,
+          "xy": [
+            0.36387133598327637,
+            0.22223667800426483
+          ],
+          "success": false,
+          "jitter": 1.6364198765051556,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.11145581336128493,
+          "image_sha256": "4fff58e871ad2091eda20381ee9ec86193b711948551b2c722b5ab29462b797a",
+          "commands_sha256": "91b1a70647f9ab27758e31e97ac7992f22d4c8f2bd362ddd1c3719bd1090d399"
+        },
+        {
+          "seed": 421,
+          "shadow": false,
+          "xy": [
+            0.3341129720211029,
+            0.1851838082075119
+          ],
+          "success": false,
+          "jitter": 1.5154344672164066,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.07684376373252837,
+          "image_sha256": "b634df2ea32c12e5709067a34d34dd2ab40f404d9ed59c5ce751b6ce99de2996",
+          "commands_sha256": "ab518d2446955b2d9c4a731051927daae039b8ef483de36cbf7c4057e19efc29"
+        },
+        {
+          "seed": 421,
+          "shadow": true,
+          "xy": [
+            0.3341129720211029,
+            0.1851838082075119
+          ],
+          "success": false,
+          "jitter": 1.692108204521359,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.08996192105740998,
+          "image_sha256": "2b7629aea179b333eb8b6e317b2a350ff2f89c37895fd89bcac190cf75596997",
+          "commands_sha256": "15cb70b84209aad9593d799a0a65e3dfe515f4272ed51cc7edf8ee56d00ffd3c"
+        },
+        {
+          "seed": 422,
+          "shadow": false,
+          "xy": [
+            0.3559432327747345,
+            0.20937803387641907
+          ],
+          "success": false,
+          "jitter": 1.5887179096982973,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.10663368930610363,
+          "image_sha256": "b9d78d9cf6e02c2429629d868569eb482d49b3c485fe7352bc521ca2579c057f",
+          "commands_sha256": "c38d8da757b0d6623b397be9c7543efacd2132abbdb98f4db317820fc69dea9a"
+        },
+        {
+          "seed": 422,
+          "shadow": true,
+          "xy": [
+            0.3559432327747345,
+            0.20937803387641907
+          ],
+          "success": false,
+          "jitter": 1.692801508318536,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.0976131538582051,
+          "image_sha256": "543b67e61fd8c48e91bceb811867388fc563e9b5697b25e958f44d3881725e86",
+          "commands_sha256": "1ff803f167564638bfb793e7408d93788542ed89e6a6104b27501abaa8417e52"
+        },
+        {
+          "seed": 423,
+          "shadow": false,
+          "xy": [
+            0.3549601137638092,
+            0.2023533135652542
+          ],
+          "success": false,
+          "jitter": 1.5595942335353317,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.08587519789056984,
+          "image_sha256": "8a9362cb669a6f9faade4496c82780e8d137127c3fc4084c6f7e685ab45f5918",
+          "commands_sha256": "02503fb938cd93758821f5add350c4245a3dcaa0b616650b62767e9ada26257d"
+        },
+        {
+          "seed": 423,
+          "shadow": true,
+          "xy": [
+            0.3549601137638092,
+            0.2023533135652542
+          ],
+          "success": false,
+          "jitter": 1.7180154078364225,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.10994024057557042,
+          "image_sha256": "79a111b03871dc885638219f5294412f51ebd5e24f8b0e38bc39c97613a9fbdf",
+          "commands_sha256": "c89dc0ff0cd2204de02d686111fbe69c1ff1b34e24dbf7b5200bce286256ea16"
+        },
+        {
+          "seed": 424,
+          "shadow": false,
+          "xy": [
+            0.3622218668460846,
+            0.1877059042453766
+          ],
+          "success": false,
+          "jitter": 1.5337849602823364,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.11052322690632663,
+          "image_sha256": "59ff0d820fd17f7170681e7814058dcbba97dc9f7a41b72d36254f6ebd3178f9",
+          "commands_sha256": "c4c6b2ec4153e6b134efcbc38d1a771971421e5a7de0c3b47d95f7f482c28628"
+        },
+        {
+          "seed": 424,
+          "shadow": true,
+          "xy": [
+            0.3622218668460846,
+            0.1877059042453766
+          ],
+          "success": false,
+          "jitter": 1.7175202543998445,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.08938693783292606,
+          "image_sha256": "aa10b42f32d28a865e536b3e3cdfdd299ad39c90958b6afd3ebcdf12786fdbfc",
+          "commands_sha256": "14de89c8b5eddea228906b4949462055e51ea9d48aeec257f2152c43b81ce39a"
+        },
+        {
+          "seed": 425,
+          "shadow": false,
+          "xy": [
+            0.32943978905677795,
+            0.18384583294391632
+          ],
+          "success": false,
+          "jitter": 1.5728500595470933,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.09045310010866803,
+          "image_sha256": "4ae2e1a872d434975e9b0cdf35d8ab04a32974c5b09bbb1a188fa2445afdbb70",
+          "commands_sha256": "ad686bd1b617c1197b01fed37c2fa0e1c77a2ee447692a0d008411c10fa5a106"
+        },
+        {
+          "seed": 425,
+          "shadow": true,
+          "xy": [
+            0.32943978905677795,
+            0.18384583294391632
+          ],
+          "success": false,
+          "jitter": 1.7655676599003864,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.04572683667268421,
+          "image_sha256": "299f5860a70c5d9c9c340ef3658bcf6b39f04574aedd8ae6c599b18b69bc7f97",
+          "commands_sha256": "12d9bd6f42d1fd57379524168a1932c132407c34d50f5f63d8ae13ded69fd453"
+        },
+        {
+          "seed": 426,
+          "shadow": false,
+          "xy": [
+            0.3520447313785553,
+            0.1830032616853714
+          ],
+          "success": false,
+          "jitter": 1.5578090509369766,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.09954293126675641,
+          "image_sha256": "bab4a4dd6a1cb6522a607256305f27bd7d75d8c24a444a71fea5be21ca61b92a",
+          "commands_sha256": "03b2c11a8bbe5b6cfeef8c1bb92054013f9b569fc4de097970747bab464b8051"
+        },
+        {
+          "seed": 426,
+          "shadow": true,
+          "xy": [
+            0.3520447313785553,
+            0.1830032616853714
+          ],
+          "success": false,
+          "jitter": 1.7056599165574917,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.0687076916213731,
+          "image_sha256": "2ae76dc182f9cc412f3ef422677420a97fb970ad28abdd0a46f14776792accb4",
+          "commands_sha256": "7ac3f98be4958a0f96bed64ffbdd706c450fee5101946a2051f42f02d26095ad"
+        },
+        {
+          "seed": 427,
+          "shadow": false,
+          "xy": [
+            0.3523096442222595,
+            0.223192498087883
+          ],
+          "success": false,
+          "jitter": 1.5188100606830885,
+          "peak_m": 0.0053949479223722105,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 1,
+          "min_gripper_distance_m": 0.029055657829240432,
+          "image_sha256": "9449c02027e5d7e8e80ebdff387af2e492f45add4cc2b13714237527102ec146",
+          "commands_sha256": "3bfdbc295cdbc3953cef8ae3e2ca4bb4d6184ec6ae78e8d29c53771fa3342522"
+        },
+        {
+          "seed": 427,
+          "shadow": true,
+          "xy": [
+            0.3523096442222595,
+            0.223192498087883
+          ],
+          "success": false,
+          "jitter": 1.638588984216456,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.1063595620539443,
+          "image_sha256": "97df2f6388c42fe3dd7f1417ecc4112d4474fe71526b2511b542b9ebf6b59391",
+          "commands_sha256": "e94933b6bfbe059c7f759c89963e2bd18820f7c6bfb77493dc196614a3205f7b"
+        },
+        {
+          "seed": 428,
+          "shadow": false,
+          "xy": [
+            0.3569120168685913,
+            0.20495982468128204
+          ],
+          "success": false,
+          "jitter": 1.5667122973237635,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.07807599193387386,
+          "image_sha256": "e8f5f3f92918ab2b92107b20c1d7bbb6d620f2f688cdac65b89da47320ef60b5",
+          "commands_sha256": "8c11f901340b3743a33af8108d77f83df7c99b02dfe133a35a5253fa5b92c08c"
+        },
+        {
+          "seed": 428,
+          "shadow": true,
+          "xy": [
+            0.3569120168685913,
+            0.20495982468128204
+          ],
+          "success": false,
+          "jitter": 1.687206114978152,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.10205244474632803,
+          "image_sha256": "8120a64b5adccb432e79ffd0c51d64b8250f5a6d2e1ded302573ef7956e51ec8",
+          "commands_sha256": "aecc27a768f45be0b86e3a8b9823054080a81718b5c7ee93fa3560496f62b2f4"
+        },
+        {
+          "seed": 429,
+          "shadow": false,
+          "xy": [
+            0.3526022732257843,
+            0.1771743893623352
+          ],
+          "success": false,
+          "jitter": 1.5572629081272282,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.09840971350505917,
+          "image_sha256": "0d4cea448bb926738168d83945a10bc179a42d8e9f2d4ce283a3ef58285c08dd",
+          "commands_sha256": "49e2c8ab819f0dfe8b8d7e1d4f88bf407125430f17c3e0bea72229a5788f1ab5"
+        },
+        {
+          "seed": 429,
+          "shadow": true,
+          "xy": [
+            0.3526022732257843,
+            0.1771743893623352
+          ],
+          "success": false,
+          "jitter": 1.6607745878463045,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.07132603670442887,
+          "image_sha256": "66f693628252754b5dd1637adff3baa63699714c73ea1f6a11690c5c31f6dba7",
+          "commands_sha256": "0458a2e3fac3ea5de45d97aeb8870739fc32f50e02ff21cbc7f337b86731fad8"
+        },
+        {
+          "seed": 430,
+          "shadow": false,
+          "xy": [
+            0.36240673065185547,
+            0.2106889933347702
+          ],
+          "success": false,
+          "jitter": 1.5285224435940994,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.10984262216637522,
+          "image_sha256": "e008e36737e9e1f4392b8d7381beddb8871bbd825888f770ba30ab6ec4a5e429",
+          "commands_sha256": "37fffe91ca4b51e317e2b2a429617ef4d38e99bbf6a8306a38a50c494e506a22"
+        },
+        {
+          "seed": 430,
+          "shadow": true,
+          "xy": [
+            0.36240673065185547,
+            0.2106889933347702
+          ],
+          "success": false,
+          "jitter": 1.7162870631117508,
+          "peak_m": 0.0,
+          "hold_steps": 0,
+          "gripper_contact_ticks": 0,
+          "min_gripper_distance_m": 0.11762990775063985,
+          "image_sha256": "09bee389b5752056b1886db64cd9afa38c2274a55fb920230e1620c10021077b",
+          "commands_sha256": "e6c8b3648509da50979c7589bbbf954d06a670cc96e45a1923160374caabefd6"
+        }
+      ],
+      "probe": null,
+      "wins": 0,
+      "jitter": 1.6091284773763574,
+      "comparison": {
+        "gained": 0,
+        "lost": 0,
+        "jitter_delta": 0.16810969747793902,
+        "confirmed": false
+      }
+    }
+  }
+}
