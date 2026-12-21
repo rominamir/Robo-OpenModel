@@ -4,6 +4,8 @@ Can one frozen Qwen checkpoint diagnose a robot failure, edit another network's 
 
 ## Current evidence
 
+[Six more LIBERO tasks](docs/expanded.md) brought the same frozen Qwen to 18/18 executable programs across nine tasks and two policies. Frozen Qwen and unchanged SmolVLA each scored 92/108. Direct Astra scored 96/108. Swapping feedback changed four of twelve new Qwen proposals. [Paired records](docs/expanded-results.json)
+
 [Causal localization and frozen Qwen transfer](docs/rewrite.md) found that the new editor generated six valid programs on six task and policy pairs with no examples in its prompt. It scored 33/36, compared with 34/36 unchanged and 35/36 for direct Astra. [Confirmation evidence](docs/rewrite-confirm.json)
 
 [SmolVLA repair on public LIBERO demonstrations](docs/libpatch.md) ran 204 episodes on three tasks and two checkpoints. A fixed padding edit scored 23/24 on paired tests. The original policies, direct Astra and base Qwen each scored 22/24. Neither revised Qwen checkpoint passed. [Programs and paired outcomes](docs/libpatch-results.json)
