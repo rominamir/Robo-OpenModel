@@ -1,0 +1,1851 @@
+{
+  "schema_version": 1,
+  "baseline": "ALTER",
+  "paper_url": "https://arxiv.org/abs/2612.16706",
+  "qwen_update_method": "direct_non_gradient_pretrained_weights",
+  "source": {
+    "url": "https://github.com/lzrbit/ALTER",
+    "path": "external/ALTER",
+    "commit": "770e482888011db216801645a3971f4627831254",
+    "tracked_files": 114,
+    "tracked_content_sha256": "c60a573e303065a7bc884da2c0152d12977ef67c5b946e5b77af7e0ac233de1b"
+  },
+  "release": {
+    "repo": "lzrbit/ALTER",
+    "repo_type": "dataset",
+    "revision": "34349f603323864809f3b44d037432250d21ef9c",
+    "note": "Selected release assets verified. Starting LoRA includes original and path-localized copies. Practice baseline records refer to the authors\u2019 recorded practice episodes. Baseline flow-matching probes are separately required for native sessions."
+  },
+  "robot": {
+    "model_id": "lerobot/pi05_libero_finetuned_v044",
+    "starting_adapter": "adapters/ss0/lora_s1000",
+    "note": "Robot LoRA S is a starting policy asset, not a Qwen update.",
+    "revision": "7152f13e34c6c115d808aea0e5d08aca74eac14b"
+  },
+  "author_reference_budget": {
+    "practice_episodes": 200,
+    "probes": 15,
+    "kernel_runs": 150,
+    "tool_calls": 120,
+    "wall_seconds": 14400
+  },
+  "author_budget_note": "Upstream source reference only; final study caps, retries, model tokens and accounting remain unregistered. Upstream practice billing excludes infrastructure failures; account their cost separately.",
+  "assets": {
+    "robot_base_policy": [
+      {
+        "path": "data/alter/base/.gitattributes",
+        "sha256": "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361"
+      },
+      {
+        "path": "data/alter/base/README.md",
+        "sha256": "b1ba487d27f8dfdb873e4bab1856aaecfd4b297035a829942eeda43691c71f71"
+      },
+      {
+        "path": "data/alter/base/config.json",
+        "sha256": "2f6d4b96b032593e1de65b391ee7252a70227bff398ef1b94658fea17818142f"
+      },
+      {
+        "path": "data/alter/base/model.safetensors",
+        "sha256": "877b3ec1130548b69af7f8aeef3ec9d3fc7738040f0b9beb490857ec970997ae"
+      },
+      {
+        "path": "data/alter/base/policy_postprocessor.json",
+        "sha256": "37d719a6584600988e6c343306d2eaee0575109f235ad500313577f73e47e8a1"
+      },
+      {
+        "path": "data/alter/base/policy_postprocessor_step_0_unnormalizer_processor.safetensors",
+        "sha256": "a002c0df7f79c5b169c5a899ad151d4ea1bed246c7d82bd93ed1556558d517a9"
+      },
+      {
+        "path": "data/alter/base/policy_preprocessor.json",
+        "sha256": "3d669ffc18d0364536735d8203076dcc69d3a6523aa5956ccaada3f9e1e6b748"
+      },
+      {
+        "path": "data/alter/base/policy_preprocessor_step_2_normalizer_processor.safetensors",
+        "sha256": "a002c0df7f79c5b169c5a899ad151d4ea1bed246c7d82bd93ed1556558d517a9"
+      },
+      {
+        "path": "data/alter/base/train_config.json",
+        "sha256": "199518b79faeaef0877e9a1eb5f2df6884902476a7d4491c7f865142c3fe90fd"
+      }
+    ],
+    "robot_starting_lora": [
+      {
+        "path": "data/alter/release/adapters/ss0/lora_s1000/README.md",
+        "sha256": "7fb26c2d32503387c70ee4fd0c6bdaf18d6bcc979e91e86f2807371e8a3fd297"
+      },
+      {
+        "path": "data/alter/release/adapters/ss0/lora_s1000/adapter_config.json",
+        "sha256": "efd62e4d65b36c102f7224207d87c416c136cbd23cb7cca24187f2a3987a0ab0"
+      },
+      {
+        "path": "data/alter/release/adapters/ss0/lora_s1000/adapter_model.safetensors",
+        "sha256": "56c50232907b104f6761be458707eeb4cf0af6f70ca82cde76a1ec38ba3a7436"
+      },
+      {
+        "path": "data/alter/release/adapters/ss0/lora_s1000/config.json",
+        "sha256": "633365fc58dc5cf0f2fb40ce6b92757d7eed54959af38b3485056e70afa10650"
+      },
+      {
+        "path": "data/alter/release/adapters/ss0/lora_s1000/policy_postprocessor.json",
+        "sha256": "5141d7cf9b0f8065aa609311fce399498185384f964ad81b9a864311dc6c7db8"
+      },
+      {
+        "path": "data/alter/release/adapters/ss0/lora_s1000/policy_postprocessor_step_0_unnormalizer_processor.safetensors",
+        "sha256": "a002c0df7f79c5b169c5a899ad151d4ea1bed246c7d82bd93ed1556558d517a9"
+      },
+      {
+        "path": "data/alter/release/adapters/ss0/lora_s1000/policy_preprocessor.json",
+        "sha256": "da465897e01b95b3d54861b8fdf36c1a36d6771f01e1b917b8242b0aa42d59b0"
+      },
+      {
+        "path": "data/alter/release/adapters/ss0/lora_s1000/policy_preprocessor_step_2_normalizer_processor.safetensors",
+        "sha256": "f98234b21ce8ffacf1b86657f3cf8e24ac6c31ebcd6a3b83cecd484439674306"
+      },
+      {
+        "path": "data/alter/release/adapters/ss0/lora_s1000/train_config.json",
+        "sha256": "b974a4703987c2ded821c78bc554813f16b9d321177e8f97b0e13cc8d8a86509"
+      },
+      {
+        "path": "data/alter/runtime/adapters/ss0/lora_s1000/README.md",
+        "sha256": "e71357a546a362158ed1d9cf997c2d6477ee99476ced6fd0821e5a2fa5ba931c"
+      },
+      {
+        "path": "data/alter/runtime/adapters/ss0/lora_s1000/adapter_config.json",
+        "sha256": "94adb8b7bc3025ff619afc2db3776d9142379242e12a175acbc88d34b1ac87db"
+      },
+      {
+        "path": "data/alter/runtime/adapters/ss0/lora_s1000/adapter_model.safetensors",
+        "sha256": "56c50232907b104f6761be458707eeb4cf0af6f70ca82cde76a1ec38ba3a7436"
+      },
+      {
+        "path": "data/alter/runtime/adapters/ss0/lora_s1000/config.json",
+        "sha256": "47e0ea7aa29acb2f314244d5d9b63c675132f49a945121fc1b92e5b79a92c548"
+      },
+      {
+        "path": "data/alter/runtime/adapters/ss0/lora_s1000/policy_postprocessor.json",
+        "sha256": "5141d7cf9b0f8065aa609311fce399498185384f964ad81b9a864311dc6c7db8"
+      },
+      {
+        "path": "data/alter/runtime/adapters/ss0/lora_s1000/policy_postprocessor_step_0_unnormalizer_processor.safetensors",
+        "sha256": "a002c0df7f79c5b169c5a899ad151d4ea1bed246c7d82bd93ed1556558d517a9"
+      },
+      {
+        "path": "data/alter/runtime/adapters/ss0/lora_s1000/policy_preprocessor.json",
+        "sha256": "da465897e01b95b3d54861b8fdf36c1a36d6771f01e1b917b8242b0aa42d59b0"
+      },
+      {
+        "path": "data/alter/runtime/adapters/ss0/lora_s1000/policy_preprocessor_step_2_normalizer_processor.safetensors",
+        "sha256": "f98234b21ce8ffacf1b86657f3cf8e24ac6c31ebcd6a3b83cecd484439674306"
+      },
+      {
+        "path": "data/alter/runtime/adapters/ss0/lora_s1000/train_config.json",
+        "sha256": "f88d8598bec47d87a7a471b48d7c85c8a799347dfc528e6907327217ef8eec4d"
+      }
+    ],
+    "libero_pro_assets": [],
+    "practice_plan": [
+      {
+        "path": "data/alter/release/plans/ss0_practice.json",
+        "sha256": "af50257d1088ce69a67d1f6ca4bd97845fc22f78aae109563f19a60e39b7ab4a"
+      }
+    ],
+    "heldout_plan": [],
+    "practice_baseline_records": [
+      {
+        "path": "data/alter/release/records/practice/S.ss0_practice.jsonl",
+        "sha256": "a42fbd1cf6585a0f05e9763869d4162df004c093a6dc8dab337202a6ea20e014"
+      },
+      {
+        "path": "data/alter/release/records/practice/baseline.json",
+        "sha256": "3fe87ef1bc90deaad31caf0ace8705bea1381aa718c4b56815f3b6b42ae4ac37"
+      },
+      {
+        "path": "data/alter/release/records/practice/pool.json",
+        "sha256": "dca3dda24974b295dee728e1ac7a68cf6eb3a213b7b8dfdc6845a9085259230a"
+      },
+      {
+        "path": "data/alter/release/records/practice/v044.ss0_practice.jsonl",
+        "sha256": "935e23ecf12cd0db27c38340e541476b74cd1b6a398e642b87251f9ae0da1013"
+      }
+    ],
+    "input_moments": [
+      {
+        "path": "data/alter/moments/guard_practice/meta.json",
+        "sha256": "d2ab0b3ce7ebf9f64f79503cbcb9432306d332cccec50b049b198f78e3dab5e8"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.0.self_attn.q_proj.npz",
+        "sha256": "561c0fb72fd6f1a60464850fa3ee7ebdfc293692bc2ac170eb5c846cee1c8da7"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.0.self_attn.k_proj.npz",
+        "sha256": "561c0fb72fd6f1a60464850fa3ee7ebdfc293692bc2ac170eb5c846cee1c8da7"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.0.self_attn.v_proj.npz",
+        "sha256": "561c0fb72fd6f1a60464850fa3ee7ebdfc293692bc2ac170eb5c846cee1c8da7"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.0.self_attn.o_proj.npz",
+        "sha256": "4b62d31b10f5c71815b7064eb2437866d8ccae9f99e007921161e49665a0715d"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.0.mlp.gate_proj.npz",
+        "sha256": "245265ec452f106cf8c5b442f57e516d983d4b26b0f1d88c5a06141b4e45dc71"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.0.mlp.up_proj.npz",
+        "sha256": "245265ec452f106cf8c5b442f57e516d983d4b26b0f1d88c5a06141b4e45dc71"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.0.mlp.down_proj.npz",
+        "sha256": "c2904d643dc677ed3c9455af49d507b0ddaac2b1525bbb226bb27a5361150db9"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.1.self_attn.q_proj.npz",
+        "sha256": "8869454e31c3fcb1b99570aa26cf46932e61e40b8fb773ce50ad3d573ccd3219"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.1.self_attn.k_proj.npz",
+        "sha256": "8869454e31c3fcb1b99570aa26cf46932e61e40b8fb773ce50ad3d573ccd3219"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.1.self_attn.v_proj.npz",
+        "sha256": "8869454e31c3fcb1b99570aa26cf46932e61e40b8fb773ce50ad3d573ccd3219"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.1.self_attn.o_proj.npz",
+        "sha256": "6f9d57409d9176e5d6c6d56091c5bda29f62fef636dfe4826f895cbc0fd5ef18"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.1.mlp.gate_proj.npz",
+        "sha256": "d7f07196c365490d3796c19650bc8b8835bf05c5180f586f3848b33021415ff8"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.1.mlp.up_proj.npz",
+        "sha256": "d7f07196c365490d3796c19650bc8b8835bf05c5180f586f3848b33021415ff8"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.1.mlp.down_proj.npz",
+        "sha256": "30539f6a0e7b4d1ffc9716a8448edcea524edaecfdda6d5c46531c8f9e84537d"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.2.self_attn.q_proj.npz",
+        "sha256": "056dab30bfc67bd31874d6fb2070a6e55f56e37dbd623aedd524a7d7cff53e2b"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.2.self_attn.k_proj.npz",
+        "sha256": "056dab30bfc67bd31874d6fb2070a6e55f56e37dbd623aedd524a7d7cff53e2b"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.2.self_attn.v_proj.npz",
+        "sha256": "056dab30bfc67bd31874d6fb2070a6e55f56e37dbd623aedd524a7d7cff53e2b"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.2.self_attn.o_proj.npz",
+        "sha256": "b61d569325b9534ed2f5a4fe62e74bec6a68083dc839200e6b7dfb6336f169c8"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.2.mlp.gate_proj.npz",
+        "sha256": "10a637105c121e7e685af934d535ce5d7d601c5220b56bb039fa7dc000178742"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.2.mlp.up_proj.npz",
+        "sha256": "10a637105c121e7e685af934d535ce5d7d601c5220b56bb039fa7dc000178742"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.2.mlp.down_proj.npz",
+        "sha256": "f7b49b0b5ec24224f6cfeb76c1bccab84aa7fe227961a23e7ed1e653354f6c87"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.3.self_attn.q_proj.npz",
+        "sha256": "e067f83045c6694db4509e8a38de227509d13c25bbe88e2ccb59660f9a8269ae"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.3.self_attn.k_proj.npz",
+        "sha256": "e067f83045c6694db4509e8a38de227509d13c25bbe88e2ccb59660f9a8269ae"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.3.self_attn.v_proj.npz",
+        "sha256": "e067f83045c6694db4509e8a38de227509d13c25bbe88e2ccb59660f9a8269ae"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.3.self_attn.o_proj.npz",
+        "sha256": "7b6c6fe708a33f2876150b79a7734f110f629552634e0b10cfed7c15a4f605f1"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.3.mlp.gate_proj.npz",
+        "sha256": "b6169e102201533acda9474d85e7139603f41635e4e9efffefe6b1d12b9fe67b"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.3.mlp.up_proj.npz",
+        "sha256": "b6169e102201533acda9474d85e7139603f41635e4e9efffefe6b1d12b9fe67b"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.3.mlp.down_proj.npz",
+        "sha256": "6825d1a8975bea0a4db20fc6b05b2bc2bf3cc4c7437b7768cbe9ad43fb28108a"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.4.self_attn.q_proj.npz",
+        "sha256": "c22f7a4d1f277e56aac53e301cb2dbe475cee00738d80c1796c57133d110104e"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.4.self_attn.k_proj.npz",
+        "sha256": "c22f7a4d1f277e56aac53e301cb2dbe475cee00738d80c1796c57133d110104e"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.4.self_attn.v_proj.npz",
+        "sha256": "c22f7a4d1f277e56aac53e301cb2dbe475cee00738d80c1796c57133d110104e"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.4.self_attn.o_proj.npz",
+        "sha256": "48c5175e326b2e067f01bdbd9539fefe298cfc438e86ce3dc4686fcaab94e0de"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.4.mlp.gate_proj.npz",
+        "sha256": "0d0a3f60463e48fdfa793c1c49b1c52aab8198cc91e3debdccebff5cf0eadaed"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.4.mlp.up_proj.npz",
+        "sha256": "0d0a3f60463e48fdfa793c1c49b1c52aab8198cc91e3debdccebff5cf0eadaed"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.4.mlp.down_proj.npz",
+        "sha256": "5f36f5750e45b177956306f0ce87aac88bb6f5ccaeaab7045915b794110c3510"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.5.self_attn.q_proj.npz",
+        "sha256": "b15345567ef049757f1c58e3d2b3f625dba638deca9b3424a9156b26ae2e50d3"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.5.self_attn.k_proj.npz",
+        "sha256": "b15345567ef049757f1c58e3d2b3f625dba638deca9b3424a9156b26ae2e50d3"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.5.self_attn.v_proj.npz",
+        "sha256": "b15345567ef049757f1c58e3d2b3f625dba638deca9b3424a9156b26ae2e50d3"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.5.self_attn.o_proj.npz",
+        "sha256": "ede8fe1ece93dcd166ce0763702ffdf32154fa25acb1c3e448bff7456f129d37"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.5.mlp.gate_proj.npz",
+        "sha256": "97421216a57f96aef5677f64015dad3362d01ece53c447db7d922f52fa38cbfb"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.5.mlp.up_proj.npz",
+        "sha256": "97421216a57f96aef5677f64015dad3362d01ece53c447db7d922f52fa38cbfb"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.5.mlp.down_proj.npz",
+        "sha256": "05a465ecbd5d208eb4fec6462e5c77cee62d90b172f3343465c3cc88dfc49317"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.6.self_attn.q_proj.npz",
+        "sha256": "32994d39946f4ebd14690ceeb1ab197b5702939a4ab6cc873d8f51016c3b7e38"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.6.self_attn.k_proj.npz",
+        "sha256": "32994d39946f4ebd14690ceeb1ab197b5702939a4ab6cc873d8f51016c3b7e38"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.6.self_attn.v_proj.npz",
+        "sha256": "32994d39946f4ebd14690ceeb1ab197b5702939a4ab6cc873d8f51016c3b7e38"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.6.self_attn.o_proj.npz",
+        "sha256": "0654325cd0dfa3f8aef24ad43c3222e9e59bc3a7f842d6ffc4069b51dda4d5e3"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.6.mlp.gate_proj.npz",
+        "sha256": "95d2bd65d4250fcd8d1bf94c378faf8c76133cb16fcaa7677231975d6db04d8b"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.6.mlp.up_proj.npz",
+        "sha256": "95d2bd65d4250fcd8d1bf94c378faf8c76133cb16fcaa7677231975d6db04d8b"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.6.mlp.down_proj.npz",
+        "sha256": "fc38c878ad0da1626d90554bc658986ace1fc8178723bfdaff25807c4df4a90c"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.7.self_attn.q_proj.npz",
+        "sha256": "5e8371bd2f7279901f0817d3157e0f9a5e35f1677149f0546e04ae662d3e0bcd"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.7.self_attn.k_proj.npz",
+        "sha256": "5e8371bd2f7279901f0817d3157e0f9a5e35f1677149f0546e04ae662d3e0bcd"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.7.self_attn.v_proj.npz",
+        "sha256": "5e8371bd2f7279901f0817d3157e0f9a5e35f1677149f0546e04ae662d3e0bcd"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.7.self_attn.o_proj.npz",
+        "sha256": "2d8fbda1c42c1d00ea3cb30e6296eb049e476ce321037da1bfeeea559e6c7dc3"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.7.mlp.gate_proj.npz",
+        "sha256": "baf904b43054ea5519818797de1d80718678bbf99a89acbf3a725fddff312d82"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.7.mlp.up_proj.npz",
+        "sha256": "baf904b43054ea5519818797de1d80718678bbf99a89acbf3a725fddff312d82"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.7.mlp.down_proj.npz",
+        "sha256": "9f9a78688bcb21bf5205eda1c6ccd286f483efed583d2ed02b6d7d375bc74429"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.8.self_attn.q_proj.npz",
+        "sha256": "d0002cdcd94b91b4311b58d184f559a03e2244868e8feefd3aa6d637bd32fda0"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.8.self_attn.k_proj.npz",
+        "sha256": "d0002cdcd94b91b4311b58d184f559a03e2244868e8feefd3aa6d637bd32fda0"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.8.self_attn.v_proj.npz",
+        "sha256": "d0002cdcd94b91b4311b58d184f559a03e2244868e8feefd3aa6d637bd32fda0"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.8.self_attn.o_proj.npz",
+        "sha256": "7e2f07fb131de6fc95a41cab1934bc98ac2ee9d7162b1c1bb0be759724759fa3"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.8.mlp.gate_proj.npz",
+        "sha256": "58a6ced3726ad7dfb166b291f1eab5f9eed945da554fe772f759e5ea86df18b9"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.8.mlp.up_proj.npz",
+        "sha256": "58a6ced3726ad7dfb166b291f1eab5f9eed945da554fe772f759e5ea86df18b9"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.8.mlp.down_proj.npz",
+        "sha256": "1a40f131c36995dcff07e4967aa65ab38130ad55789709a0f7b4b8afd74fe6af"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.9.self_attn.q_proj.npz",
+        "sha256": "f8066d241e7d3245460572ecc9f79554b245a7896aa91fc0125d9bce79fcc71f"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.9.self_attn.k_proj.npz",
+        "sha256": "f8066d241e7d3245460572ecc9f79554b245a7896aa91fc0125d9bce79fcc71f"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.9.self_attn.v_proj.npz",
+        "sha256": "f8066d241e7d3245460572ecc9f79554b245a7896aa91fc0125d9bce79fcc71f"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.9.self_attn.o_proj.npz",
+        "sha256": "8ea89baed837e84d02eb12edf9bbc3e9d729ba4e3f0d4e9f7d0c68c6ce69a8b6"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.9.mlp.gate_proj.npz",
+        "sha256": "18dd7cf69ce13bec2e594ca9ff217161cf6f56fc09be71043fa4dd3cea7bad8b"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.9.mlp.up_proj.npz",
+        "sha256": "18dd7cf69ce13bec2e594ca9ff217161cf6f56fc09be71043fa4dd3cea7bad8b"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.9.mlp.down_proj.npz",
+        "sha256": "37b1f60779f5f445075502c3fff7ff98c451606918f2aae097e31fada02e27c7"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.10.self_attn.q_proj.npz",
+        "sha256": "08ffc50e4a60c6d2fdb85cedd415f88b081c6037dbf5a63768ece69809d3bbc8"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.10.self_attn.k_proj.npz",
+        "sha256": "08ffc50e4a60c6d2fdb85cedd415f88b081c6037dbf5a63768ece69809d3bbc8"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.10.self_attn.v_proj.npz",
+        "sha256": "08ffc50e4a60c6d2fdb85cedd415f88b081c6037dbf5a63768ece69809d3bbc8"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.10.self_attn.o_proj.npz",
+        "sha256": "db050e107f7a90c956f71030231cb64af56fa110167e01e4e9bec2e8c7e6ecdc"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.10.mlp.gate_proj.npz",
+        "sha256": "1d059c93ecf3595fad1c821dbf29a33468d42a0483a4ec2ece104d347c825031"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.10.mlp.up_proj.npz",
+        "sha256": "1d059c93ecf3595fad1c821dbf29a33468d42a0483a4ec2ece104d347c825031"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.10.mlp.down_proj.npz",
+        "sha256": "3919084c050894f3a84b072062814000eed82a599b641600ddcf40116680419f"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.11.self_attn.q_proj.npz",
+        "sha256": "5d30397f94887d1aa51f3c94b52152fac26b1049b88d9e6ca8b203ba6740a9a6"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.11.self_attn.k_proj.npz",
+        "sha256": "5d30397f94887d1aa51f3c94b52152fac26b1049b88d9e6ca8b203ba6740a9a6"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.11.self_attn.v_proj.npz",
+        "sha256": "5d30397f94887d1aa51f3c94b52152fac26b1049b88d9e6ca8b203ba6740a9a6"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.11.self_attn.o_proj.npz",
+        "sha256": "6deaa870cb595b08bdfb6e3d1cce9209598417b67e7cb1a89dba175f76a2101f"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.11.mlp.gate_proj.npz",
+        "sha256": "8ec32601f59c77203d762df0511dba05e7cd37b4010897d5c681cfd7f4cc4a28"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.11.mlp.up_proj.npz",
+        "sha256": "8ec32601f59c77203d762df0511dba05e7cd37b4010897d5c681cfd7f4cc4a28"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.11.mlp.down_proj.npz",
+        "sha256": "9667caed0872b66cb09bef6c76683dbec437b41277b3abf5d026cfad9bb90083"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.12.self_attn.q_proj.npz",
+        "sha256": "39a249ce7d97e8279217b1e48b66806b663bd6996dde65ccff15f88471726c79"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.12.self_attn.k_proj.npz",
+        "sha256": "39a249ce7d97e8279217b1e48b66806b663bd6996dde65ccff15f88471726c79"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.12.self_attn.v_proj.npz",
+        "sha256": "39a249ce7d97e8279217b1e48b66806b663bd6996dde65ccff15f88471726c79"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.12.self_attn.o_proj.npz",
+        "sha256": "1a49065ec00804b881a42ebe1b2a61c5f2125b1d6da75bd96e3e137bad31897f"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.12.mlp.gate_proj.npz",
+        "sha256": "9d21024d0fc4e5f81e883393749316e60f43f94e5abefd364fa9637006371775"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.12.mlp.up_proj.npz",
+        "sha256": "9d21024d0fc4e5f81e883393749316e60f43f94e5abefd364fa9637006371775"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.12.mlp.down_proj.npz",
+        "sha256": "da71c3ba3f4a0d59accbd64194f91ddfe2e1b7d5ffcee59ce0204fd4432ca626"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.13.self_attn.q_proj.npz",
+        "sha256": "4371963fe2622db1e169aa449fac9256d535c978e71bf716d01861aa2e5da5ad"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.13.self_attn.k_proj.npz",
+        "sha256": "4371963fe2622db1e169aa449fac9256d535c978e71bf716d01861aa2e5da5ad"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.13.self_attn.v_proj.npz",
+        "sha256": "4371963fe2622db1e169aa449fac9256d535c978e71bf716d01861aa2e5da5ad"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.13.self_attn.o_proj.npz",
+        "sha256": "53e3a2952335ca25b57298e9fdf4f7972e2287ed620639d2e8a66f983ab269f8"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.13.mlp.gate_proj.npz",
+        "sha256": "c5761ee83f1964d07c3c82478c8bef31fd042eae1f597d3798aa3be4c6e14c41"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.13.mlp.up_proj.npz",
+        "sha256": "c5761ee83f1964d07c3c82478c8bef31fd042eae1f597d3798aa3be4c6e14c41"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.13.mlp.down_proj.npz",
+        "sha256": "d6d31b7ad5fb487372b89bfe0ab0dabda2e43f0c747756a58f702600e8c720a2"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.14.self_attn.q_proj.npz",
+        "sha256": "919c9a5705f3b96e764d0041516cff2cb1ec07225d7dd646f19aa0a9ccc0bf47"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.14.self_attn.k_proj.npz",
+        "sha256": "919c9a5705f3b96e764d0041516cff2cb1ec07225d7dd646f19aa0a9ccc0bf47"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.14.self_attn.v_proj.npz",
+        "sha256": "919c9a5705f3b96e764d0041516cff2cb1ec07225d7dd646f19aa0a9ccc0bf47"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.14.self_attn.o_proj.npz",
+        "sha256": "6350c63e85bbbfebbb318a8fe6d9590dffcb3f2d298de9443adec2c49a88c31a"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.14.mlp.gate_proj.npz",
+        "sha256": "1f344fb436af22ec36f7c60363a049ae8dae4b8a9338329f08fed26140ee7940"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.14.mlp.up_proj.npz",
+        "sha256": "1f344fb436af22ec36f7c60363a049ae8dae4b8a9338329f08fed26140ee7940"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.14.mlp.down_proj.npz",
+        "sha256": "adb2982a4e3863a8932aff06c6a35300e7fbce743951325577c41390dbd1a8e9"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.15.self_attn.q_proj.npz",
+        "sha256": "8a6ccd67e06c47bf5a4e2e72c452b8b6fbd1ee80e08c9e8415651c24ba11a50c"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.15.self_attn.k_proj.npz",
+        "sha256": "8a6ccd67e06c47bf5a4e2e72c452b8b6fbd1ee80e08c9e8415651c24ba11a50c"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.15.self_attn.v_proj.npz",
+        "sha256": "8a6ccd67e06c47bf5a4e2e72c452b8b6fbd1ee80e08c9e8415651c24ba11a50c"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.15.self_attn.o_proj.npz",
+        "sha256": "0568a33f98f848a10914ddb647ff815b775af0c867abb33117f190f7b1cc3288"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.15.mlp.gate_proj.npz",
+        "sha256": "735a0d25ccffd86204731fe18646197707e6f47f554165635523bd31c0b9c70e"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.15.mlp.up_proj.npz",
+        "sha256": "735a0d25ccffd86204731fe18646197707e6f47f554165635523bd31c0b9c70e"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.15.mlp.down_proj.npz",
+        "sha256": "059081f59a25e2a79815b8234016d342253307e11775d7075016d7594a3d21c9"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.16.self_attn.q_proj.npz",
+        "sha256": "73a13c1cc82e93d1005ccdf94559110c95364bf2f2114e4412a6d745f1e921ed"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.16.self_attn.k_proj.npz",
+        "sha256": "73a13c1cc82e93d1005ccdf94559110c95364bf2f2114e4412a6d745f1e921ed"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.16.self_attn.v_proj.npz",
+        "sha256": "73a13c1cc82e93d1005ccdf94559110c95364bf2f2114e4412a6d745f1e921ed"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.16.self_attn.o_proj.npz",
+        "sha256": "fc7774c93612a108e8a8b5ffb989dac5cf7f3547afce88031ce0be01ae9ddb53"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.16.mlp.gate_proj.npz",
+        "sha256": "2a817da20cb7a7c446238c45e145c5fc23c69de6f9f6528e62e74dde87253193"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.16.mlp.up_proj.npz",
+        "sha256": "2a817da20cb7a7c446238c45e145c5fc23c69de6f9f6528e62e74dde87253193"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.16.mlp.down_proj.npz",
+        "sha256": "a3ae79af35bd87e80261ddc1c76e3a3d6bf290e9262fd229b266da2b8b063ff6"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.17.self_attn.q_proj.npz",
+        "sha256": "d8b5306c39c7a06f286ec9fc88055e032badebe6f7ccfe902f5486e660332009"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.17.self_attn.k_proj.npz",
+        "sha256": "d8b5306c39c7a06f286ec9fc88055e032badebe6f7ccfe902f5486e660332009"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.17.self_attn.v_proj.npz",
+        "sha256": "d8b5306c39c7a06f286ec9fc88055e032badebe6f7ccfe902f5486e660332009"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.17.self_attn.o_proj.npz",
+        "sha256": "261eee2a5f1dd8c97ba178c657d1f3aa3d4c02b1e301b176b97966f8a0c6a20f"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.17.mlp.gate_proj.npz",
+        "sha256": "b6b376720022dde5181f97a23a1f004d7bf725ab1bcb58a3bc34afaf0ca0bd2b"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.17.mlp.up_proj.npz",
+        "sha256": "b6b376720022dde5181f97a23a1f004d7bf725ab1bcb58a3bc34afaf0ca0bd2b"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.paligemma_with_expert.gemma_expert.model.layers.17.mlp.down_proj.npz",
+        "sha256": "61430607b4ab383069c84eb1fa931bc4d8d1b4e174a9d076ae29804bee429c7e"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.action_in_proj.npz",
+        "sha256": "1b9d2e7f98cbe65cd1ecf2a886a12ce5bf4a2e9d9dd7218c136d1ccd9f92e9a1"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.action_out_proj.npz",
+        "sha256": "992823a06bb4d83d477cda191e730c1677221120e44887cf1515c9f9c746982a"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.time_mlp_in.npz",
+        "sha256": "ac6ef550c00d1eda0764d9f8fce1530d1939c0a62296e752d0b5e7e673daa5c1"
+      },
+      {
+        "path": "data/alter/moments/guard_practice/model.time_mlp_out.npz",
+        "sha256": "adc55d149f1602a72d57529b1e57af2a122683b753288a77a327cabcb2b31daf"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/meta.json",
+        "sha256": "1ff2553fc9ab4973d0e613a2f41c10dc22438cc2d017c189d5a520903e2b2dc5"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.0.self_attn.q_proj.npz",
+        "sha256": "573b171b0dffa9975c248a6fa3a7556508dc825082ab8137b33df9c87c9370c0"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.0.self_attn.k_proj.npz",
+        "sha256": "573b171b0dffa9975c248a6fa3a7556508dc825082ab8137b33df9c87c9370c0"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.0.self_attn.v_proj.npz",
+        "sha256": "573b171b0dffa9975c248a6fa3a7556508dc825082ab8137b33df9c87c9370c0"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.0.self_attn.o_proj.npz",
+        "sha256": "0dbb49ff1d0ceb70cdd25c7f6e3a1121b51b98d156bc36ce3248da8099331c28"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.0.mlp.gate_proj.npz",
+        "sha256": "b427a1093eeb05cdcac31c5c1ac6b69d8a390b0f954ac366c4975934d11cff6a"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.0.mlp.up_proj.npz",
+        "sha256": "b427a1093eeb05cdcac31c5c1ac6b69d8a390b0f954ac366c4975934d11cff6a"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.0.mlp.down_proj.npz",
+        "sha256": "142c5076bcd897f9725686ac6614a482967663f71bf5e6fd54da6a4904da6085"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.1.self_attn.q_proj.npz",
+        "sha256": "73337a6c946537841016fe7d316f5c86328eadafe71d802cdbc574214185c4d8"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.1.self_attn.k_proj.npz",
+        "sha256": "73337a6c946537841016fe7d316f5c86328eadafe71d802cdbc574214185c4d8"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.1.self_attn.v_proj.npz",
+        "sha256": "73337a6c946537841016fe7d316f5c86328eadafe71d802cdbc574214185c4d8"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.1.self_attn.o_proj.npz",
+        "sha256": "156f240d960e01bf0b4362344ce8d70dcbe0008e1ae012479ba37afc4b03b7f9"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.1.mlp.gate_proj.npz",
+        "sha256": "78ff32b324dd26613ef21ad04ff8f908c501288890fd55bc5072ae34ee48c902"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.1.mlp.up_proj.npz",
+        "sha256": "78ff32b324dd26613ef21ad04ff8f908c501288890fd55bc5072ae34ee48c902"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.1.mlp.down_proj.npz",
+        "sha256": "be2da162861136e0c36ca29c21fc89b0855a5952846f91882a3fa72d11c9ca12"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.2.self_attn.q_proj.npz",
+        "sha256": "3022dc72b93354eec7c9579a21171310a116fa53395e0c8d36126eea8c638130"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.2.self_attn.k_proj.npz",
+        "sha256": "3022dc72b93354eec7c9579a21171310a116fa53395e0c8d36126eea8c638130"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.2.self_attn.v_proj.npz",
+        "sha256": "3022dc72b93354eec7c9579a21171310a116fa53395e0c8d36126eea8c638130"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.2.self_attn.o_proj.npz",
+        "sha256": "95e42d5a2e577ca12a0ae5b383f2255fdfab27ece18b83b8bcb6ac3daec1de5c"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.2.mlp.gate_proj.npz",
+        "sha256": "da6f2a8659fe9122bbd3931fd6ae45e9df5ac25bdb63e1ab16fbbd41a09db7f3"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.2.mlp.up_proj.npz",
+        "sha256": "da6f2a8659fe9122bbd3931fd6ae45e9df5ac25bdb63e1ab16fbbd41a09db7f3"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.2.mlp.down_proj.npz",
+        "sha256": "790b0773813cd30e8b0a67a2f3481180eda028c0ad0f379adebad8cd975535d9"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.3.self_attn.q_proj.npz",
+        "sha256": "36f6f7d78922366cc77ff5eaeb629dea68ec06b937fdd9e216e643f41678b925"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.3.self_attn.k_proj.npz",
+        "sha256": "36f6f7d78922366cc77ff5eaeb629dea68ec06b937fdd9e216e643f41678b925"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.3.self_attn.v_proj.npz",
+        "sha256": "36f6f7d78922366cc77ff5eaeb629dea68ec06b937fdd9e216e643f41678b925"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.3.self_attn.o_proj.npz",
+        "sha256": "81ee3eaf13438781058ff52d1aa47f62520e9214fe371305f61eeffbcd20ce53"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.3.mlp.gate_proj.npz",
+        "sha256": "1a77d251a9868017da5ab8737e1d992441928338b66a1c6848bb5b92fbdffa2e"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.3.mlp.up_proj.npz",
+        "sha256": "1a77d251a9868017da5ab8737e1d992441928338b66a1c6848bb5b92fbdffa2e"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.3.mlp.down_proj.npz",
+        "sha256": "9b0a2cb60c0fabd9c69de29463d1fe408255db01cc9f777aa9bf340abcb2c078"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.4.self_attn.q_proj.npz",
+        "sha256": "10aa9f5f9015f4fc63466fbb2ae1981588a5906ca8ddc0670d2114a4547c4d9b"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.4.self_attn.k_proj.npz",
+        "sha256": "10aa9f5f9015f4fc63466fbb2ae1981588a5906ca8ddc0670d2114a4547c4d9b"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.4.self_attn.v_proj.npz",
+        "sha256": "10aa9f5f9015f4fc63466fbb2ae1981588a5906ca8ddc0670d2114a4547c4d9b"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.4.self_attn.o_proj.npz",
+        "sha256": "21dfa84bb384b472a8c047ee72386267e1260a7f5ba45df64000770398f96c36"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.4.mlp.gate_proj.npz",
+        "sha256": "f235ab5575a8bac6b64f2d4c6c9aecf00cda3f078912895d40f593b3bca024db"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.4.mlp.up_proj.npz",
+        "sha256": "f235ab5575a8bac6b64f2d4c6c9aecf00cda3f078912895d40f593b3bca024db"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.4.mlp.down_proj.npz",
+        "sha256": "baa237b40499407208a9056d9e9f2df56b25af764f0ef8338b999dae5be69401"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.5.self_attn.q_proj.npz",
+        "sha256": "bb3eb7b22c77b700a6a83d3ce23187deea8f1b030f97ff29178ebe6eaed0e1ae"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.5.self_attn.k_proj.npz",
+        "sha256": "bb3eb7b22c77b700a6a83d3ce23187deea8f1b030f97ff29178ebe6eaed0e1ae"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.5.self_attn.v_proj.npz",
+        "sha256": "bb3eb7b22c77b700a6a83d3ce23187deea8f1b030f97ff29178ebe6eaed0e1ae"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.5.self_attn.o_proj.npz",
+        "sha256": "0174088a5acfbe98e17a8bd3fb32428df0fe03467004a22a422ac6e4d9f33abd"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.5.mlp.gate_proj.npz",
+        "sha256": "0997ebc9deb89c1a69715aea63d530d12c49dc3185c6216c8af7e14073134e1c"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.5.mlp.up_proj.npz",
+        "sha256": "0997ebc9deb89c1a69715aea63d530d12c49dc3185c6216c8af7e14073134e1c"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.5.mlp.down_proj.npz",
+        "sha256": "88b62dccaa2e24c1d77e207d62c528cb0024b9261d0d316bc9f2c8e71779033b"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.6.self_attn.q_proj.npz",
+        "sha256": "cc189cd0f416c893a1aee8fb19d2222da17567ef36e6e204a2899f1fcafb5ca4"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.6.self_attn.k_proj.npz",
+        "sha256": "cc189cd0f416c893a1aee8fb19d2222da17567ef36e6e204a2899f1fcafb5ca4"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.6.self_attn.v_proj.npz",
+        "sha256": "cc189cd0f416c893a1aee8fb19d2222da17567ef36e6e204a2899f1fcafb5ca4"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.6.self_attn.o_proj.npz",
+        "sha256": "d2774047a9e929e913066c5ea4b0d7806a594be888e5e89307d3ac40415c8163"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.6.mlp.gate_proj.npz",
+        "sha256": "8fbeffd254d214cdf49ca97fce17ac264188cdb24915a3a9d25994de7e231637"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.6.mlp.up_proj.npz",
+        "sha256": "8fbeffd254d214cdf49ca97fce17ac264188cdb24915a3a9d25994de7e231637"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.6.mlp.down_proj.npz",
+        "sha256": "7ea3f57a1207e796dc7b9e88e80285efc9355353f979bb9e11575ea8baba745e"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.7.self_attn.q_proj.npz",
+        "sha256": "009318f902778c98034d1e9f25bef76af2e6917372d0f8f5ccd038eb958d23a3"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.7.self_attn.k_proj.npz",
+        "sha256": "009318f902778c98034d1e9f25bef76af2e6917372d0f8f5ccd038eb958d23a3"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.7.self_attn.v_proj.npz",
+        "sha256": "009318f902778c98034d1e9f25bef76af2e6917372d0f8f5ccd038eb958d23a3"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.7.self_attn.o_proj.npz",
+        "sha256": "13332d319c02a9bf94e1511815827aab2fa9bb4ad0471f4121a43319f0dd3268"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.7.mlp.gate_proj.npz",
+        "sha256": "2d065ee7790b1af6d21816596e16f3030df08f785986add0b08a33869ee7c02c"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.7.mlp.up_proj.npz",
+        "sha256": "2d065ee7790b1af6d21816596e16f3030df08f785986add0b08a33869ee7c02c"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.7.mlp.down_proj.npz",
+        "sha256": "4796b72b12ce7ecdf3ddfc0ef3b030b0171773135f3949cf6e01a18ebf4e0c78"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.8.self_attn.q_proj.npz",
+        "sha256": "9c4c39cd52863f81a711f9b96d31aae7370c04c534c66dea361184610064ec6a"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.8.self_attn.k_proj.npz",
+        "sha256": "9c4c39cd52863f81a711f9b96d31aae7370c04c534c66dea361184610064ec6a"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.8.self_attn.v_proj.npz",
+        "sha256": "9c4c39cd52863f81a711f9b96d31aae7370c04c534c66dea361184610064ec6a"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.8.self_attn.o_proj.npz",
+        "sha256": "c1f12ca04b25a358456cb5b26e7272da2b41af4f0c9a3a6ff121d935cce079c9"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.8.mlp.gate_proj.npz",
+        "sha256": "ad31e59fe329483f5894fc5ea3710600e41a507ef62be4d3c814c988e1e25251"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.8.mlp.up_proj.npz",
+        "sha256": "ad31e59fe329483f5894fc5ea3710600e41a507ef62be4d3c814c988e1e25251"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.8.mlp.down_proj.npz",
+        "sha256": "4d8aedf84befa732c233e53cfec4a6d95a75d6562b62560fb656cb3f4ea07cc4"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.9.self_attn.q_proj.npz",
+        "sha256": "6f69e36dfeb93ab940c7fc517bef3a6f842588e37023adc5c670707502d04623"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.9.self_attn.k_proj.npz",
+        "sha256": "6f69e36dfeb93ab940c7fc517bef3a6f842588e37023adc5c670707502d04623"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.9.self_attn.v_proj.npz",
+        "sha256": "6f69e36dfeb93ab940c7fc517bef3a6f842588e37023adc5c670707502d04623"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.9.self_attn.o_proj.npz",
+        "sha256": "30ac3861ac685adb7f74412d55d921165125a7a2fbddd31c90f5d598f160dcb1"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.9.mlp.gate_proj.npz",
+        "sha256": "d55c5f9603899d698ed39361f7f48bd2fd0f5856a7c098577215c482ee92290d"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.9.mlp.up_proj.npz",
+        "sha256": "d55c5f9603899d698ed39361f7f48bd2fd0f5856a7c098577215c482ee92290d"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.9.mlp.down_proj.npz",
+        "sha256": "dedc8abf59b957aa28858cca3c6f4d0c37e0d087a5339783e59832e6e3e1c61c"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.10.self_attn.q_proj.npz",
+        "sha256": "c7f9252cfda059ddbc8a5f43df0ee11dd534f7557441b31af78120f18d5faf22"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.10.self_attn.k_proj.npz",
+        "sha256": "c7f9252cfda059ddbc8a5f43df0ee11dd534f7557441b31af78120f18d5faf22"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.10.self_attn.v_proj.npz",
+        "sha256": "c7f9252cfda059ddbc8a5f43df0ee11dd534f7557441b31af78120f18d5faf22"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.10.self_attn.o_proj.npz",
+        "sha256": "ed2fd02595359c4cb977b7dae371abb0a064c5cd70f749dc77677ebe9bc79795"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.10.mlp.gate_proj.npz",
+        "sha256": "03c9bb9e38bc51bf6557fa8642cc4e1dbaa438455d9de3df23bc57cfbc387801"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.10.mlp.up_proj.npz",
+        "sha256": "03c9bb9e38bc51bf6557fa8642cc4e1dbaa438455d9de3df23bc57cfbc387801"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.10.mlp.down_proj.npz",
+        "sha256": "b4f157e803ac88b21d8a77eaccda2b983c14f47d6a51bee32b5b5f420e57cf28"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.11.self_attn.q_proj.npz",
+        "sha256": "6cc9eff3d8d39f711f5bf62cb1719c10c73adefb5a196d55828b1a3c4d2561d2"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.11.self_attn.k_proj.npz",
+        "sha256": "6cc9eff3d8d39f711f5bf62cb1719c10c73adefb5a196d55828b1a3c4d2561d2"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.11.self_attn.v_proj.npz",
+        "sha256": "6cc9eff3d8d39f711f5bf62cb1719c10c73adefb5a196d55828b1a3c4d2561d2"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.11.self_attn.o_proj.npz",
+        "sha256": "1d23bf041775449026518411a875db249af9d47df47a764d341d046b251a2fd3"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.11.mlp.gate_proj.npz",
+        "sha256": "2f4d393aaccd775f8f4b9bbdacf247eff078c0bedb8f334c7d5b87b842fcb561"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.11.mlp.up_proj.npz",
+        "sha256": "2f4d393aaccd775f8f4b9bbdacf247eff078c0bedb8f334c7d5b87b842fcb561"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.11.mlp.down_proj.npz",
+        "sha256": "6384d213136497e523df2b95c5966fb1e4800ac189a8346d5e9c1a27380ff54f"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.12.self_attn.q_proj.npz",
+        "sha256": "8446e2fddd335f0eda7b9a8db64ff6753cfbf5bc93186c5396a1c9a4627fb4e9"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.12.self_attn.k_proj.npz",
+        "sha256": "8446e2fddd335f0eda7b9a8db64ff6753cfbf5bc93186c5396a1c9a4627fb4e9"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.12.self_attn.v_proj.npz",
+        "sha256": "8446e2fddd335f0eda7b9a8db64ff6753cfbf5bc93186c5396a1c9a4627fb4e9"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.12.self_attn.o_proj.npz",
+        "sha256": "e131cdee99809c25ed655e3b5497c448d66dd1cfe8da5ae5c9d6fb0f9b4bea2e"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.12.mlp.gate_proj.npz",
+        "sha256": "95dcaadca2f8870613b90ea38141a32f66f68448d25b59d4e1db5fbac90beea5"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.12.mlp.up_proj.npz",
+        "sha256": "95dcaadca2f8870613b90ea38141a32f66f68448d25b59d4e1db5fbac90beea5"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.12.mlp.down_proj.npz",
+        "sha256": "7be1d1b6ec261a1ab34423382adb00f8be8d3705feda33cbe45785d8e6c2c96a"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.13.self_attn.q_proj.npz",
+        "sha256": "9e0348ebd644b5ed7865add889523d24dc946a64cc482330e1fef1885eba3f35"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.13.self_attn.k_proj.npz",
+        "sha256": "9e0348ebd644b5ed7865add889523d24dc946a64cc482330e1fef1885eba3f35"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.13.self_attn.v_proj.npz",
+        "sha256": "9e0348ebd644b5ed7865add889523d24dc946a64cc482330e1fef1885eba3f35"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.13.self_attn.o_proj.npz",
+        "sha256": "3274d1cb5d3ee2591ef1e4d90165df85008f45119aa3ab19d06108e332f3a492"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.13.mlp.gate_proj.npz",
+        "sha256": "6a4d709a33e9ac94e76e2a0b436fd31e75b73ccff212ffa7b602ea6b63d298d4"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.13.mlp.up_proj.npz",
+        "sha256": "6a4d709a33e9ac94e76e2a0b436fd31e75b73ccff212ffa7b602ea6b63d298d4"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.13.mlp.down_proj.npz",
+        "sha256": "907ad31564b93735cf6a7665f92e8cebffce8db15b2d7142e52881ddf3ae586f"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.14.self_attn.q_proj.npz",
+        "sha256": "6c69ba46daf44fc9a9fe5a89ad2e58d7019403901018b1478cc0e37c7dd172ca"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.14.self_attn.k_proj.npz",
+        "sha256": "6c69ba46daf44fc9a9fe5a89ad2e58d7019403901018b1478cc0e37c7dd172ca"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.14.self_attn.v_proj.npz",
+        "sha256": "6c69ba46daf44fc9a9fe5a89ad2e58d7019403901018b1478cc0e37c7dd172ca"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.14.self_attn.o_proj.npz",
+        "sha256": "a6e5e28d1ed858622daeef3256fe7392d1e814087253ef4835331803e7fd025a"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.14.mlp.gate_proj.npz",
+        "sha256": "d596e1a9e05a1d0db6045b63b919ff8dc023f85eec4fba1f749ae5fae1add827"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.14.mlp.up_proj.npz",
+        "sha256": "d596e1a9e05a1d0db6045b63b919ff8dc023f85eec4fba1f749ae5fae1add827"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.14.mlp.down_proj.npz",
+        "sha256": "40878d3307b0246aa9f593f4f694cb91e813219c3bad0a56185e053729ef2148"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.15.self_attn.q_proj.npz",
+        "sha256": "b15cb2548893186af6a4588a3c940919c6d9e76028d374de29999285089349a5"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.15.self_attn.k_proj.npz",
+        "sha256": "b15cb2548893186af6a4588a3c940919c6d9e76028d374de29999285089349a5"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.15.self_attn.v_proj.npz",
+        "sha256": "b15cb2548893186af6a4588a3c940919c6d9e76028d374de29999285089349a5"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.15.self_attn.o_proj.npz",
+        "sha256": "6bd8c56866566cb400ce1993d63c34563cb424b88bdd357b84cb8f2ef49496ed"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.15.mlp.gate_proj.npz",
+        "sha256": "6964074a5dd166bdfdb07a9f6e0be10bc471497f6d7aac45afb8f5cc25bc7452"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.15.mlp.up_proj.npz",
+        "sha256": "6964074a5dd166bdfdb07a9f6e0be10bc471497f6d7aac45afb8f5cc25bc7452"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.15.mlp.down_proj.npz",
+        "sha256": "dbbf1ca118e296e5ec42e67d624552178756a8f925bb8b7f01497feb828bde66"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.16.self_attn.q_proj.npz",
+        "sha256": "394d81ad9ecbee58e998d988d8d97f44ae3d2eb758d8356417508129859c9408"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.16.self_attn.k_proj.npz",
+        "sha256": "394d81ad9ecbee58e998d988d8d97f44ae3d2eb758d8356417508129859c9408"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.16.self_attn.v_proj.npz",
+        "sha256": "394d81ad9ecbee58e998d988d8d97f44ae3d2eb758d8356417508129859c9408"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.16.self_attn.o_proj.npz",
+        "sha256": "2d14331f7b7dd3ce6ca0ebe094867c34ba182549b06c158a8708be184b14924d"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.16.mlp.gate_proj.npz",
+        "sha256": "780490025a10cab01891bc3d12680740042249da613579fa2f10c537dd4d11f2"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.16.mlp.up_proj.npz",
+        "sha256": "780490025a10cab01891bc3d12680740042249da613579fa2f10c537dd4d11f2"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.16.mlp.down_proj.npz",
+        "sha256": "12e72c116163ca99a87089bb19e8629de413623401fa4b87971e55900c333d41"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.17.self_attn.q_proj.npz",
+        "sha256": "0a88899fb684777648b314f7b7c69d687dd7b9bc118ebb0e9aef03459a2d9f32"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.17.self_attn.k_proj.npz",
+        "sha256": "0a88899fb684777648b314f7b7c69d687dd7b9bc118ebb0e9aef03459a2d9f32"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.17.self_attn.v_proj.npz",
+        "sha256": "0a88899fb684777648b314f7b7c69d687dd7b9bc118ebb0e9aef03459a2d9f32"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.17.self_attn.o_proj.npz",
+        "sha256": "5dca5bdd3f0c188f25ffc7108a8da24813ff9cac6f4cbeff3bd3cc75cfda1b08"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.17.mlp.gate_proj.npz",
+        "sha256": "c17bec5f1419a13d9ba7c51d504b181f7a7e2ce1302cabfd4f1dfb800702c5a4"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.17.mlp.up_proj.npz",
+        "sha256": "c17bec5f1419a13d9ba7c51d504b181f7a7e2ce1302cabfd4f1dfb800702c5a4"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.paligemma_with_expert.gemma_expert.model.layers.17.mlp.down_proj.npz",
+        "sha256": "00ed39a5639315b8c83be0ce8bff118a7bac1e2ce7e2e3d139335aabbbe6f32d"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.action_in_proj.npz",
+        "sha256": "2359e79c3e4a80b6e425703bc54577f6afe3ba3e39c98bcf4d7b785604aa32e0"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.action_out_proj.npz",
+        "sha256": "75a3fce0d80d226a439fb27fad1ecc9c58ae6de649571f20b7a810ea43a166ee"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.time_mlp_in.npz",
+        "sha256": "cca2b16bfb97239971b9afe86a2919838b96c342429970573d3a61fe5b35fdda"
+      },
+      {
+        "path": "data/alter/moments/guard_practice_a/model.time_mlp_out.npz",
+        "sha256": "89c1fd5851aacb561099e2b2bc4bcf4056b7ffae1fc1907a8314990bd739a9f1"
+      },
+      {
+        "path": "data/alter/moments/newtask/meta.json",
+        "sha256": "3931db1333fb9109615dce1038a50281230d91dd5a5bab4b6b5424f78565f942"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.0.self_attn.q_proj.npz",
+        "sha256": "b6b9db3be277107aa868f155ecff78d94e1f8681e9305800c19d3138d6bee776"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.0.self_attn.k_proj.npz",
+        "sha256": "b6b9db3be277107aa868f155ecff78d94e1f8681e9305800c19d3138d6bee776"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.0.self_attn.v_proj.npz",
+        "sha256": "b6b9db3be277107aa868f155ecff78d94e1f8681e9305800c19d3138d6bee776"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.0.self_attn.o_proj.npz",
+        "sha256": "a35a38fdc97ade4a73fbf5025c7ebb29bcc7c83c47b3c2222574a98907f0c8ea"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.0.mlp.gate_proj.npz",
+        "sha256": "0292c9b56b7d3214620124ee056e5f07e9138248da96ac95e997d4907e81cd23"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.0.mlp.up_proj.npz",
+        "sha256": "0292c9b56b7d3214620124ee056e5f07e9138248da96ac95e997d4907e81cd23"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.0.mlp.down_proj.npz",
+        "sha256": "9f6e9444ad2a60ae5cf40d6a9feea4d0a29ede50ba070a0ccacc1b7419448892"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.1.self_attn.q_proj.npz",
+        "sha256": "8fac8c5100a8653027dc9564fb9282e6ee8ccc6824973c150b61deca6925a567"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.1.self_attn.k_proj.npz",
+        "sha256": "8fac8c5100a8653027dc9564fb9282e6ee8ccc6824973c150b61deca6925a567"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.1.self_attn.v_proj.npz",
+        "sha256": "8fac8c5100a8653027dc9564fb9282e6ee8ccc6824973c150b61deca6925a567"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.1.self_attn.o_proj.npz",
+        "sha256": "83d35750b12e6a0a8a019e51b68c8dcb16c4c3b7c94be1dcf084d18172d0c14b"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.1.mlp.gate_proj.npz",
+        "sha256": "02b99b316fb8e42e7c169568ae7d3abdc05ae772691918c972346b8f65399789"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.1.mlp.up_proj.npz",
+        "sha256": "02b99b316fb8e42e7c169568ae7d3abdc05ae772691918c972346b8f65399789"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.1.mlp.down_proj.npz",
+        "sha256": "4e756929fe7fa63da8fc2b86d75cea9ef71fb2fe42b4854bbd866f8fde870040"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.2.self_attn.q_proj.npz",
+        "sha256": "b8bfc87c5cd3e155b59dbd97fbe9da16414e2f2675f69b6735b28a12fa9f8c1d"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.2.self_attn.k_proj.npz",
+        "sha256": "b8bfc87c5cd3e155b59dbd97fbe9da16414e2f2675f69b6735b28a12fa9f8c1d"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.2.self_attn.v_proj.npz",
+        "sha256": "b8bfc87c5cd3e155b59dbd97fbe9da16414e2f2675f69b6735b28a12fa9f8c1d"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.2.self_attn.o_proj.npz",
+        "sha256": "edd6512ca38a45f3a96dcd0c066f2e13274f4559f754acb8d335035ea5bc27a7"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.2.mlp.gate_proj.npz",
+        "sha256": "ed72d73748c8c67e702f44d215e82c2cfcd1e8f9d362878c7eaa8f73211ce870"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.2.mlp.up_proj.npz",
+        "sha256": "ed72d73748c8c67e702f44d215e82c2cfcd1e8f9d362878c7eaa8f73211ce870"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.2.mlp.down_proj.npz",
+        "sha256": "44d49f55f91d60adf7f1b8fbd26d043cc98637d6124aac74747139735a6499d4"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.3.self_attn.q_proj.npz",
+        "sha256": "4ea607b764dc7863f7989d483970ee36a34f6c21f0c8bc0afd943dd8fbccbdbc"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.3.self_attn.k_proj.npz",
+        "sha256": "4ea607b764dc7863f7989d483970ee36a34f6c21f0c8bc0afd943dd8fbccbdbc"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.3.self_attn.v_proj.npz",
+        "sha256": "4ea607b764dc7863f7989d483970ee36a34f6c21f0c8bc0afd943dd8fbccbdbc"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.3.self_attn.o_proj.npz",
+        "sha256": "75a5189a6026bd07176d0373b6cc5d10e8a4dc93eec9770e4da91ead367d868d"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.3.mlp.gate_proj.npz",
+        "sha256": "b32351ef0eefc3d2910341012da2a64a525315796493ab2bc21518a38cd97b80"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.3.mlp.up_proj.npz",
+        "sha256": "b32351ef0eefc3d2910341012da2a64a525315796493ab2bc21518a38cd97b80"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.3.mlp.down_proj.npz",
+        "sha256": "4f5440075a1fc93dab3903971e3f9d5deb8e93ceb051dd3f2881b58ce052b0df"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.4.self_attn.q_proj.npz",
+        "sha256": "65c57c57cb1e4a08a7454410a463cca43fc3631ffc8b322abd681d795918851c"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.4.self_attn.k_proj.npz",
+        "sha256": "65c57c57cb1e4a08a7454410a463cca43fc3631ffc8b322abd681d795918851c"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.4.self_attn.v_proj.npz",
+        "sha256": "65c57c57cb1e4a08a7454410a463cca43fc3631ffc8b322abd681d795918851c"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.4.self_attn.o_proj.npz",
+        "sha256": "8b5fc8747c72b27343ec01f1612e15ab4a35475deb1c55139fd81963cf18a41d"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.4.mlp.gate_proj.npz",
+        "sha256": "cd67e183678ca6b8d6eed341ca74951916ed135b4ccf1c2ba8ca5deaaac53bed"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.4.mlp.up_proj.npz",
+        "sha256": "cd67e183678ca6b8d6eed341ca74951916ed135b4ccf1c2ba8ca5deaaac53bed"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.4.mlp.down_proj.npz",
+        "sha256": "47bb0ff2e8cb6a67be7bf28f1fb315f8d6b88a51527a33e397d6579618bb0ea6"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.5.self_attn.q_proj.npz",
+        "sha256": "2b562f1857f2f3962a2a957450c74654069e6bf79895a0689d6170d5bd273742"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.5.self_attn.k_proj.npz",
+        "sha256": "2b562f1857f2f3962a2a957450c74654069e6bf79895a0689d6170d5bd273742"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.5.self_attn.v_proj.npz",
+        "sha256": "2b562f1857f2f3962a2a957450c74654069e6bf79895a0689d6170d5bd273742"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.5.self_attn.o_proj.npz",
+        "sha256": "7089de6c581f8c6b6125962e8c3334e8ce81b7aa7df4fb6f09d7706b45c16486"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.5.mlp.gate_proj.npz",
+        "sha256": "7db538f7738752a97209955fdb285dde2025e241958af211efae711dcab344b9"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.5.mlp.up_proj.npz",
+        "sha256": "7db538f7738752a97209955fdb285dde2025e241958af211efae711dcab344b9"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.5.mlp.down_proj.npz",
+        "sha256": "39f00610291d198f666c0667894b466b1ceea39525dd028ca330ef28a1ef745a"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.6.self_attn.q_proj.npz",
+        "sha256": "46c32603ac0e828278b91cc9a166ce082a5e4f1d83372fac307e49ee1a62ec38"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.6.self_attn.k_proj.npz",
+        "sha256": "46c32603ac0e828278b91cc9a166ce082a5e4f1d83372fac307e49ee1a62ec38"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.6.self_attn.v_proj.npz",
+        "sha256": "46c32603ac0e828278b91cc9a166ce082a5e4f1d83372fac307e49ee1a62ec38"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.6.self_attn.o_proj.npz",
+        "sha256": "c560d54bb7c3520bf9d716158720b6f7364f4a07d20b22ba2392582179c38615"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.6.mlp.gate_proj.npz",
+        "sha256": "e8afa93d119697236b7eaff55c888f7304378de5706f5c0a30a23159bb9fdf81"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.6.mlp.up_proj.npz",
+        "sha256": "e8afa93d119697236b7eaff55c888f7304378de5706f5c0a30a23159bb9fdf81"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.6.mlp.down_proj.npz",
+        "sha256": "200077cdda75df85a1f2f1e3a16519e6ed6102c93940301cc0442d076b97212a"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.7.self_attn.q_proj.npz",
+        "sha256": "bdd0a8765e5f08bfc173664ff2420d68e782319ff7e7fbaafdb8a310bace133f"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.7.self_attn.k_proj.npz",
+        "sha256": "bdd0a8765e5f08bfc173664ff2420d68e782319ff7e7fbaafdb8a310bace133f"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.7.self_attn.v_proj.npz",
+        "sha256": "bdd0a8765e5f08bfc173664ff2420d68e782319ff7e7fbaafdb8a310bace133f"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.7.self_attn.o_proj.npz",
+        "sha256": "589ff84a2e5cf781b7e880731104b72cc8e21c4ddd4f0a513d516c9a7ceda81c"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.7.mlp.gate_proj.npz",
+        "sha256": "ed6cd72e2021d6ddb666ba8a72e45531258dc4cb7ca23e29d0d1dcb9161cb72c"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.7.mlp.up_proj.npz",
+        "sha256": "ed6cd72e2021d6ddb666ba8a72e45531258dc4cb7ca23e29d0d1dcb9161cb72c"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.7.mlp.down_proj.npz",
+        "sha256": "8dfc6abb89eae6f0d48781a0486055bad74f1bc19b8ff3cee3a8c1af520c64d5"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.8.self_attn.q_proj.npz",
+        "sha256": "c4af2d17ea830a68b1964255bbfe52256030487b083c71f0d6e312254e79f6f6"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.8.self_attn.k_proj.npz",
+        "sha256": "c4af2d17ea830a68b1964255bbfe52256030487b083c71f0d6e312254e79f6f6"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.8.self_attn.v_proj.npz",
+        "sha256": "c4af2d17ea830a68b1964255bbfe52256030487b083c71f0d6e312254e79f6f6"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.8.self_attn.o_proj.npz",
+        "sha256": "05e056a0b91eceba85f4af986080df884310100ac3581969ddd82bc236397a8a"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.8.mlp.gate_proj.npz",
+        "sha256": "e22d68ec5a48e0bd991e2692ade942754cb20081d3c2d5d9c767f79356a45265"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.8.mlp.up_proj.npz",
+        "sha256": "e22d68ec5a48e0bd991e2692ade942754cb20081d3c2d5d9c767f79356a45265"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.8.mlp.down_proj.npz",
+        "sha256": "2d1abe58692da8e95b839ca69ab52a260969941eb4a484bc56d03178d7ef0cb2"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.9.self_attn.q_proj.npz",
+        "sha256": "87e372d614892308401f74971b1e16fcd9de94cb3ae09e449b81d8db2751bb7d"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.9.self_attn.k_proj.npz",
+        "sha256": "87e372d614892308401f74971b1e16fcd9de94cb3ae09e449b81d8db2751bb7d"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.9.self_attn.v_proj.npz",
+        "sha256": "87e372d614892308401f74971b1e16fcd9de94cb3ae09e449b81d8db2751bb7d"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.9.self_attn.o_proj.npz",
+        "sha256": "15616dd80783410168ad680cea143f85f0ccea2b96e2108f03bd81483568a18f"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.9.mlp.gate_proj.npz",
+        "sha256": "0658e89d8344baba1a3f5752b8b841df5b4975be6929e76b0ff4d265e015cfe1"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.9.mlp.up_proj.npz",
+        "sha256": "0658e89d8344baba1a3f5752b8b841df5b4975be6929e76b0ff4d265e015cfe1"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.9.mlp.down_proj.npz",
+        "sha256": "0adabb6f4b2d6f49d2a8faedce9c427029a363732e4403f2f77c1a0fcd933334"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.10.self_attn.q_proj.npz",
+        "sha256": "dfc9c8983c4517062418364f9d9d69a5e49b7b72e32d0c6c74e4773f5d058883"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.10.self_attn.k_proj.npz",
+        "sha256": "dfc9c8983c4517062418364f9d9d69a5e49b7b72e32d0c6c74e4773f5d058883"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.10.self_attn.v_proj.npz",
+        "sha256": "dfc9c8983c4517062418364f9d9d69a5e49b7b72e32d0c6c74e4773f5d058883"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.10.self_attn.o_proj.npz",
+        "sha256": "c542722efa2aefd309994f70f8b3d0d4f5cab7dbe7bdc1f7cf08ee1b618c500d"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.10.mlp.gate_proj.npz",
+        "sha256": "b0f44e896e9eab860a78753632fa77dc29baf5b4bfa45973a5fffb4913c7c619"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.10.mlp.up_proj.npz",
+        "sha256": "b0f44e896e9eab860a78753632fa77dc29baf5b4bfa45973a5fffb4913c7c619"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.10.mlp.down_proj.npz",
+        "sha256": "17c6d67194dab3d2842a9790141a6ec23a104d8169900e369eac5d572c920d84"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.11.self_attn.q_proj.npz",
+        "sha256": "0375fa75229f1e69f4d3713a0a7fbba50355dc0fb1ab1159c88f49296e73c6a6"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.11.self_attn.k_proj.npz",
+        "sha256": "0375fa75229f1e69f4d3713a0a7fbba50355dc0fb1ab1159c88f49296e73c6a6"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.11.self_attn.v_proj.npz",
+        "sha256": "0375fa75229f1e69f4d3713a0a7fbba50355dc0fb1ab1159c88f49296e73c6a6"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.11.self_attn.o_proj.npz",
+        "sha256": "d42f9087cc31257866680e00ba09b0d0bf79ec6af95783b8607aeb0e91882c4b"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.11.mlp.gate_proj.npz",
+        "sha256": "e83ec188f056e5985a29919ce52e0d709e4725274ae2743f25f88c1541d420ef"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.11.mlp.up_proj.npz",
+        "sha256": "e83ec188f056e5985a29919ce52e0d709e4725274ae2743f25f88c1541d420ef"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.11.mlp.down_proj.npz",
+        "sha256": "1d4764c280ebcd5e1651c877e203b6824b80756749642b63b8712e854451c5ff"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.12.self_attn.q_proj.npz",
+        "sha256": "7ccf60f8edc16d049a7c6e5d645cedd3ad549c13e34ead02e40a19c77338847d"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.12.self_attn.k_proj.npz",
+        "sha256": "7ccf60f8edc16d049a7c6e5d645cedd3ad549c13e34ead02e40a19c77338847d"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.12.self_attn.v_proj.npz",
+        "sha256": "7ccf60f8edc16d049a7c6e5d645cedd3ad549c13e34ead02e40a19c77338847d"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.12.self_attn.o_proj.npz",
+        "sha256": "d251ba4be56e73fcc45307c0d9330f534583536d3768af1cd5b9621fd9c98ebe"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.12.mlp.gate_proj.npz",
+        "sha256": "c91d5d1ec9d39184721e5349b430ff9c474ea7113559578a5998fee6bea6f3d6"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.12.mlp.up_proj.npz",
+        "sha256": "c91d5d1ec9d39184721e5349b430ff9c474ea7113559578a5998fee6bea6f3d6"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.12.mlp.down_proj.npz",
+        "sha256": "1b6b5e83a0fbfa71f73d40d0488fe98853cb13e3a9769dee5c12e7d06e54d552"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.13.self_attn.q_proj.npz",
+        "sha256": "fb5375b91c11de9b854bbd84d2859621ac065376e3b567018221b09a54118b89"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.13.self_attn.k_proj.npz",
+        "sha256": "fb5375b91c11de9b854bbd84d2859621ac065376e3b567018221b09a54118b89"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.13.self_attn.v_proj.npz",
+        "sha256": "fb5375b91c11de9b854bbd84d2859621ac065376e3b567018221b09a54118b89"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.13.self_attn.o_proj.npz",
+        "sha256": "f693e951fa180e7ae3ba33212fd1337dacca4845b8ab6e0b56a626e8be242bbd"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.13.mlp.gate_proj.npz",
+        "sha256": "e823af0ca0bcc865509b12f601bb64dc17c092d4f1cd9703b16a76cff5a2194a"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.13.mlp.up_proj.npz",
+        "sha256": "e823af0ca0bcc865509b12f601bb64dc17c092d4f1cd9703b16a76cff5a2194a"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.13.mlp.down_proj.npz",
+        "sha256": "25922b15fc07546cb97c7bd7b70767689e097aa79aecc62a00218bb202289b04"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.14.self_attn.q_proj.npz",
+        "sha256": "5728a83a357b9be3a5948f2fe155f729d1c419d26f7d90c42b155477f763363a"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.14.self_attn.k_proj.npz",
+        "sha256": "5728a83a357b9be3a5948f2fe155f729d1c419d26f7d90c42b155477f763363a"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.14.self_attn.v_proj.npz",
+        "sha256": "5728a83a357b9be3a5948f2fe155f729d1c419d26f7d90c42b155477f763363a"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.14.self_attn.o_proj.npz",
+        "sha256": "e51b4386ecebc94bd0825efa491b8b056876c9de140db004d55ed85f1bfefbf7"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.14.mlp.gate_proj.npz",
+        "sha256": "06b84f459f0e938f273f85737d19153bbd9eafaa64c5e4b5caf391a9f357b2c3"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.14.mlp.up_proj.npz",
+        "sha256": "06b84f459f0e938f273f85737d19153bbd9eafaa64c5e4b5caf391a9f357b2c3"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.14.mlp.down_proj.npz",
+        "sha256": "4adb28b8b4044a409d7bbc35eb6cdd4d9ff19f5d9fb4060f2dbe1c8e664b1e71"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.15.self_attn.q_proj.npz",
+        "sha256": "3e5306c0029f24fc90675e5c47e05a0ece1759b616a50a93c179ca0011f46327"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.15.self_attn.k_proj.npz",
+        "sha256": "3e5306c0029f24fc90675e5c47e05a0ece1759b616a50a93c179ca0011f46327"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.15.self_attn.v_proj.npz",
+        "sha256": "3e5306c0029f24fc90675e5c47e05a0ece1759b616a50a93c179ca0011f46327"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.15.self_attn.o_proj.npz",
+        "sha256": "bf0210bcad620ed7371e414e5d6f013ea22bd95c8a1436baf8d55917115812d7"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.15.mlp.gate_proj.npz",
+        "sha256": "1dd1839e885989f5e4bdc3ed92e83bdfbf01698a74745fea8f108a702d642c2e"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.15.mlp.up_proj.npz",
+        "sha256": "1dd1839e885989f5e4bdc3ed92e83bdfbf01698a74745fea8f108a702d642c2e"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.15.mlp.down_proj.npz",
+        "sha256": "f474aa70f7e879fe8ff3be4cc113695efe85184e789d44ced3624a8ffd83c54b"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.16.self_attn.q_proj.npz",
+        "sha256": "6693334d9b976f3af76faa53793819478c97612ec3af800386532bd853736fde"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.16.self_attn.k_proj.npz",
+        "sha256": "6693334d9b976f3af76faa53793819478c97612ec3af800386532bd853736fde"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.16.self_attn.v_proj.npz",
+        "sha256": "6693334d9b976f3af76faa53793819478c97612ec3af800386532bd853736fde"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.16.self_attn.o_proj.npz",
+        "sha256": "57864c20bf3ed68b07664854909bff95ef5e438e4c401461845f395ee6ddde58"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.16.mlp.gate_proj.npz",
+        "sha256": "0da11c7d397ac711d1abd734bcbdc2ed899f98b1eff20c0abdefc20f834e81b8"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.16.mlp.up_proj.npz",
+        "sha256": "0da11c7d397ac711d1abd734bcbdc2ed899f98b1eff20c0abdefc20f834e81b8"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.16.mlp.down_proj.npz",
+        "sha256": "e69316d2393d3dd8220f10db406a3ceb0ed883a27b1ba1dc39edfec6b32b8cd4"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.17.self_attn.q_proj.npz",
+        "sha256": "ee7e6da77dd94027c67daf6574b6db9e9aabe3621f279edc5372e83d24db383f"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.17.self_attn.k_proj.npz",
+        "sha256": "ee7e6da77dd94027c67daf6574b6db9e9aabe3621f279edc5372e83d24db383f"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.17.self_attn.v_proj.npz",
+        "sha256": "ee7e6da77dd94027c67daf6574b6db9e9aabe3621f279edc5372e83d24db383f"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.17.self_attn.o_proj.npz",
+        "sha256": "d8992a8f99f54a79d6c11f96ef6d85ec2da8ecf2d2e8bff633aa31599bcd8e26"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.17.mlp.gate_proj.npz",
+        "sha256": "eca4742f9261870e1c7059b4028fe4cbbbbc1a33a438dda8ec5f1fa37a87b427"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.17.mlp.up_proj.npz",
+        "sha256": "eca4742f9261870e1c7059b4028fe4cbbbbc1a33a438dda8ec5f1fa37a87b427"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.paligemma_with_expert.gemma_expert.model.layers.17.mlp.down_proj.npz",
+        "sha256": "7dbac4f0aceb83903af57cb77527e201e0fcbd16376460f1307d193786cae141"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.action_in_proj.npz",
+        "sha256": "80a6b3d58e5538e25844e3e1dd3f69f6f64ead4a112f5a54a01f9c3d541961f7"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.action_out_proj.npz",
+        "sha256": "ad822ce98c77a208a83ad10bc2551b7128db06535fbebb7f3bf965275b47fe59"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.time_mlp_in.npz",
+        "sha256": "7345ee9a031304fe135c7e566c14214280ada4717e19a3bfcafb14eca90fbfe1"
+      },
+      {
+        "path": "data/alter/moments/newtask/model.time_mlp_out.npz",
+        "sha256": "f49602468ab249dfe82d280c2dbfd9b0fb975cf329e1b237e4e49ddce4a6bb15"
+      }
+    ],
+    "kernel_inputs": [],
+    "native_runtime_lock": [
+      {
+        "path": "data/alter/sim/runtime.lock",
+        "sha256": "6b9281f7c49e922c6ae67b1c2cb41ca3485655d3943d21e744146bcc421872a6"
+      }
+    ],
+    "native_adapter_review": []
+  },
+  "integration_evidence": {
+    "hot_swap_equivalence_check": null,
+    "worker_launcher_supervisor": null,
+    "starting_adapter_probe_generator": {
+      "path": "artifacts/alter-moments-S-001/receipt.json",
+      "sha256": "1913b4362cac148f77a3c5d21945119ee2345cf8bd3dab714ad99efff8ed3b17"
+    },
+    "isolated_agent_driver": null,
+    "direct_qwen_outer_evaluator": null
+  },
+  "fresh_comparison": {
+    "arms": [
+      "astra_reference",
+      "qwen_base",
+      "qwen_direct"
+    ],
+    "matched_robot_start": true,
+    "matched_tools_observations": true,
+    "matched_practice_budget": true,
+    "fresh_isolated_contexts": true,
+    "heldout_hidden": true,
+    "published_programs_hidden": true,
+    "fixed_qwen_across_final_tasks": true,
+    "paper_replay_separate": true,
+    "registered_protocol": null,
+    "registered_budget": null,
+    "registered_cohorts": null,
+    "frozen_editor_identities": null,
+    "independent_integration_review": null,
+    "native_single_editor_no_added_reviewer": true,
+    "submitted_policy_selection": true,
+    "native_permitted_reference_inputs_preserved": true,
+    "published_solution_hyperparameters_hidden": true,
+    "outer_editor_final_outcomes_hidden": true,
+    "exclude_setup_smoke_candidate": true
+  },
+  "status": "baseline_registered_execution_blocked",
+  "setup_evidence": {
+    "cpu_toy": [
+      {
+        "path": "artifacts/alter-reproduction-001/upstream-tests.log",
+        "sha256": "5da9043f2c2dad252a1f59108f814691f867904840bce518178b1dcef88755a4"
+      },
+      {
+        "path": "artifacts/alter-reproduction-001/minimal-ridge.log",
+        "sha256": "889d1e7f061f948b758a3c39e1b0221cdedd11848a5d53e108f49559ab9c99b1"
+      }
+    ],
+    "released_record_analysis": [
+      {
+        "path": "artifacts/alter-reproduction-001/download-manifest.json",
+        "sha256": "2ffb81ff29434587a7c411c924a0b554c0c0d4f917fac085c2e2a4dc1ab3748f"
+      },
+      {
+        "path": "artifacts/alter-reproduction-001/analysis/receipt.json",
+        "sha256": "705efef36e374c87fdf253b85e0e4292f063cc12509902233e2fafef104b1d3e"
+      }
+    ]
+  },
+  "analysis": {
+    "primary_estimator": "Native ALTER L new-task gain vs v044 and R equal-weight tiers a,b1,b2,c; d separate",
+    "uncertainty": "Paired layout/init-state cluster bootstrap within each task",
+    "frontier": "Frozen reference arms defined before fresh editor outcomes",
+    "generic_comparison_analyzer": "Not a drop-in reproduction of native ALTER estimates",
+    "claim_boundary": "Known released tasks establish replication, not unseen-family transfer"
+  },
+  "original_editor": "GPT-6 Astra",
+  "reference_editor": {
+    "requested_model": "gpt-6.3-astra",
+    "status": "version_adaptation_native_interface_unverified"
+  },
+  "local_practice_inventory": {
+    "scope": "Adapted practice runtime, selected released layouts and LIBERO assets only. Complete LIBERO-PRO coverage remains unverified.",
+    "inventory": [
+      {
+        "path": "data/alter/asset-manifest.json",
+        "sha256": "afe2030138551c91858886e46da55cb1c2c5b4ab128878f3fa98647a7ba89951"
+      },
+      {
+        "path": "data/alter/adapter-derivation.json",
+        "sha256": "45f4fda894dce6c014d45ae0394f46d27094b25c4989c8e744b5e11177459922"
+      },
+      {
+        "path": "data/alter/sim/assets-verified.json",
+        "sha256": "d1bb19607085f9872265846a8fac74ac1f7a583678e418370231ab0483f3f173"
+      },
+      {
+        "path": "artifacts/alter-editor-dev-001/strict.json",
+        "sha256": "22d4bf7e739fa3c93fb1ac80ce9398ace72720ebfe2b9246c42036fb2cd5e144"
+      },
+      {
+        "path": "artifacts/alter-live-controls-001/editor-review.json",
+        "sha256": "ed471c67598d87069ef6698adfcde2664a526c81655e12b23eff18ea3e403a8f"
+      }
+    ]
+  }
+}

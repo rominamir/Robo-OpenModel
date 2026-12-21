@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "study_kind": "direct_pretrained_editor",
+  "evidence_kind": "research",
+  "study": "Direct Qwen weight edits for robotics WSP, compared with OpenAI Astra",
+  "novelty_status": "candidate_gap_not_established_priority",
+  "qwen_update_method": "direct_non_gradient_pretrained_weights",
+  "editor": {
+    "model_id": "Qwen/Qwen3.5-9B",
+    "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "checkpoint_path": "/home/rmir/.cache/huggingface/hub/models--Qwen--Qwen3.5-9B/snapshots/c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "checkpoint_manifest": {
+      "path": "artifacts/direct-study-readiness-001/qwen-original-manifest.json",
+      "sha256": "0cac3e40afeaf7735ca1c041e34051cb84401309241b2d3054b7b21c860b6673"
+    },
+    "allowed_tensors": [],
+    "step_limits": null,
+    "cumulative_limits": null
+  },
+  "endpoints": {
+    "astra": {
+      "provider": "openai",
+      "model": "gpt-6.3-astra",
+      "snapshot": null,
+      "base_url": null,
+      "transport": "codex_subscription",
+      "auth_env": null,
+      "paid": false,
+      "verification": null,
+      "note": "Bounded subscription text-access probe succeeded. Native image/tool adapter remains unverified; provider alias is not an immutable snapshot.",
+      "identity_policy": "provider_alias_recorded",
+      "command": [
+        "codex",
+        "exec",
+        "--model",
+        "gpt-6.3-astra"
+      ],
+      "access_probe": {
+        "path": "artifacts/astra-access-probe-001/receipt.json",
+        "sha256": "f8d895f916b0ec4793e95def7b787419a2d3c36fa47701b8d4883b215ac4aa6b"
+      }
+    },
+    "qwen_base": {
+      "provider": "local",
+      "model": "qwen-wsp-base",
+      "snapshot": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+      "base_url": "http://127.0.0.1:8017/v1",
+      "transport": "openai_compatible",
+      "auth_env": null,
+      "paid": false,
+      "verification": null,
+      "identity_policy": "checkpoint_revision"
+    },
+    "qwen_direct": {
+      "provider": "local",
+      "model": "qwen-wsp-direct",
+      "snapshot": null,
+      "base_url": "http://127.0.0.1:8018/v1",
+      "transport": "openai_compatible",
+      "auth_env": null,
+      "paid": false,
+      "verification": null,
+      "identity_policy": "checkpoint_revision"
+    }
+  },
+  "arms": {
+    "astra_reference": {
+      "enabled": true,
+      "endpoint": "astra",
+      "role": "robot_policy_editor_reference"
+    },
+    "qwen_base": {
+      "enabled": true,
+      "endpoint": "qwen_base",
+      "role": "unmodified_robot_policy_editor"
+    },
+    "qwen_direct": {
+      "enabled": true,
+      "endpoint": "qwen_direct",
+      "role": "directly_weight_edited_robot_policy_editor"
+    },
+    "qwen_random_edit": {
+      "enabled": false,
+      "endpoint": null,
+      "status": "required_control_not_integrated"
+    },
+    "qwen_sft": {
+      "enabled": false,
+      "endpoint": null,
+      "status": "comparison_not_main_update_method"
+    }
+  },
+  "outer_proposer": {
+    "mode": "fixed_editor",
+    "endpoint": "astra",
+    "role": "offline_qwen_weight_patch_proposer",
+    "separate_context_and_cost_ledger": true,
+    "final_test_access": false,
+    "note": "Same Astra model may serve reference and proposer roles, with separate contexts; its offline assistance is disclosed."
+  },
+  "reviewer": {
+    "endpoint": "qwen_base",
+    "frozen": true,
+    "authority": "advisory",
+    "application": "repair_comparisons_only"
+  },
+  "budgets": {
+    "max_outer_candidates": 3,
+    "max_total_episodes": null,
+    "max_total_model_calls": null,
+    "max_total_output_tokens": null,
+    "wall_time_seconds": null,
+    "api_usd_cap": null
+  },
+  "cohorts": {
+    "development": [],
+    "selection": [],
+    "final": []
+  },
+  "frozen_release": null,
+  "benchmarks": [
+    {
+      "id": "smolvla-repair",
+      "paper_url": "https://arxiv.org/abs/2612.10458",
+      "status": "blocked",
+      "blocked_reason": "Exact SO-101 policy/environment and native tool integration not verified",
+      "selection": "registered_repair_gate",
+      "editor_feedback": "paper_permitted_practice_evidence",
+      "reviewer_mode": "fixed_qwen_advisory",
+      "max_episodes_per_trial": null,
+      "max_editor_calls_per_trial": null,
+      "protocol": null,
+      "adapter_command": [],
+      "assets": [],
+      "integration_review": null
+    },
+    {
+      "id": "wisp-synthesis",
+      "paper_url": "https://arxiv.org/abs/2612.29333",
+      "status": "blocked",
+      "blocked_reason": "Native visual/sensor architecture-synthesis interface and released simulator assets not integrated",
+      "selection": "last_policy",
+      "editor_feedback": "visual_sensor_only",
+      "reviewer_mode": "native_no_scalar_checker",
+      "max_episodes_per_trial": null,
+      "max_editor_calls_per_trial": null,
+      "protocol": null,
+      "adapter_command": [],
+      "assets": [],
+      "integration_review": null
+    }
+  ],
+  "comparison_protocol": {
+    "same_tools_per_benchmark": true,
+    "same_episode_budget": true,
+    "separate_agent_contexts": true,
+    "fixed_qwen_deployment": true
+  },
+  "promotion_gate": {
+    "min_target_gain": null,
+    "max_retention_regression": null,
+    "max_invalid_rate": null
+  }
+}

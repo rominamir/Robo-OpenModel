@@ -1,0 +1,380 @@
+{
+  "schema_version": 1,
+  "study": "SmolVLA-first pilot: base Qwen, reviewed training, updated Qwen",
+  "scope": "controlled_reimplementation; not paper reproduction until exact assets and full tools are verified",
+  "training_source": "baseline",
+  "training_benchmarks": [
+    "smolvla-repair"
+  ],
+  "agents": {
+    "baseline": {
+      "base_url": "http://127.0.0.1:8017/v1",
+      "model": "qwen-wsp-base",
+      "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+      "max_tokens": 2048,
+      "temperature": 0.2,
+      "extra_body": {
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      },
+      "server": {
+        "command": [
+          "/home/rmir/.venvs/vllm/bin/python",
+          "-m",
+          "vllm.entrypoints.openai.api_server",
+          "--model",
+          "Qwen/Qwen3.5-9B",
+          "--revision",
+          "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+          "--served-model-name",
+          "qwen-wsp-base",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "8017",
+          "--max-model-len",
+          "16384",
+          "--gpu-memory-utilization",
+          "0.75",
+          "--enforce-eager"
+        ],
+        "env": {
+          "CUDA_VISIBLE_DEVICES": "0"
+        },
+        "startup_timeout_seconds": 900
+      }
+    },
+    "reviewer": {
+      "base_url": "http://127.0.0.1:8017/v1",
+      "model": "qwen-wsp-base",
+      "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+      "max_tokens": 2048,
+      "temperature": 0.0,
+      "extra_body": {
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      }
+    },
+    "updated": {
+      "base_url": "http://127.0.0.1:8018/v1",
+      "model": "qwen-wsp-v1",
+      "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+      "max_tokens": 2048,
+      "temperature": 0.2,
+      "extra_body": {
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      },
+      "server": {
+        "command": [
+          "/home/rmir/.venvs/vllm/bin/python",
+          "-m",
+          "vllm.entrypoints.openai.api_server",
+          "--model",
+          "Qwen/Qwen3.5-9B",
+          "--revision",
+          "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+          "--served-model-name",
+          "qwen-base-with-adapter",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "8018",
+          "--max-model-len",
+          "16384",
+          "--gpu-memory-utilization",
+          "0.75",
+          "--enforce-eager",
+          "--enable-lora",
+          "--max-lora-rank",
+          "16",
+          "--lora-modules",
+          "qwen-wsp-v1={adapter_dir}"
+        ],
+        "env": {
+          "CUDA_VISIBLE_DEVICES": "1"
+        },
+        "startup_timeout_seconds": 900
+      }
+    }
+  },
+  "settings": {
+    "editor_seeds": [
+      11,
+      23,
+      37
+    ],
+    "max_proposals": 8,
+    "max_episodes_per_trial": 560,
+    "adapter_timeout_seconds": 1800,
+    "min_training_examples_per_benchmark": 20,
+    "training_review_mode": "llm",
+    "gate": {
+      "min_improvement": 0.05,
+      "max_regression": 0.02
+    },
+    "patch_limits": {
+      "max_changed": 4096,
+      "max_abs_delta": 2.0,
+      "max_l2_delta": 25.0,
+      "random_changed": 16
+    }
+  },
+  "training": {
+    "python": "/home/rmir/Projects/OpenModels-robotics/.venv-train/bin/python",
+    "model": "Qwen/Qwen3.5-9B",
+    "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "steps": 100,
+    "max_length": 16384,
+    "rank": 8,
+    "seed": 42,
+    "env": {
+      "CUDA_VISIBLE_DEVICES": "1"
+    },
+    "timeout_seconds": 14400
+  },
+  "benchmarks": [
+    {
+      "id": "smolvla-repair",
+      "paper_url": "https://arxiv.org/abs/2612.10458",
+      "description": "SmolVLA / simulated SO-101 grasping calibration repair",
+      "original_editor": "Claude Opus 5.5",
+      "kind": "robotics",
+      "status": "blocked",
+      "blocked_reason": "Exact author checkpoint, simulator variant and harness bundle not located; see docs/benchmark-audit.md",
+      "fidelity": "controlled_reimplementation",
+      "deviations": [
+        "Bounded JSON patch actions and fixed observations differ from paper Python/tool interfaces",
+        "Same Qwen reviewer for base and updated editors",
+        "Text-only diagnostic observation pilot"
+      ],
+      "checkpoint": null,
+      "checkpoint_sha256": null,
+      "adapter_command": [],
+      "allowed_tensors": [],
+      "assets": []
+    }
+  ],
+  "tasks": [
+    {
+      "id": "smolvla-repair/train-family-001",
+      "benchmark_id": "smolvla-repair",
+      "partition": "train",
+      "leakage_group": "smolvla-repair/UNSPECIFIED-train",
+      "description": "PLACEHOLDER: define a distinct verified failure family before running",
+      "condition": {
+        "status": "unconfigured"
+      },
+      "practice_seeds": [
+        100000,
+        100001,
+        100002,
+        100003,
+        100004,
+        100005,
+        100006,
+        100007
+      ],
+      "selection_seeds": [
+        101000,
+        101001,
+        101002,
+        101003,
+        101004,
+        101005,
+        101006,
+        101007,
+        101008,
+        101009,
+        101010,
+        101011,
+        101012,
+        101013,
+        101014,
+        101015
+      ],
+      "test_seeds": [
+        102000,
+        102001,
+        102002,
+        102003,
+        102004,
+        102005,
+        102006,
+        102007,
+        102008,
+        102009,
+        102010,
+        102011,
+        102012,
+        102013,
+        102014,
+        102015,
+        102016,
+        102017,
+        102018,
+        102019,
+        102020,
+        102021,
+        102022,
+        102023,
+        102024,
+        102025,
+        102026,
+        102027,
+        102028,
+        102029,
+        102030,
+        102031
+      ]
+    },
+    {
+      "id": "smolvla-repair/validation-family-001",
+      "benchmark_id": "smolvla-repair",
+      "partition": "validation",
+      "leakage_group": "smolvla-repair/UNSPECIFIED-validation",
+      "description": "PLACEHOLDER: define a distinct verified failure family before running",
+      "condition": {
+        "status": "unconfigured"
+      },
+      "practice_seeds": [
+        110000,
+        110001,
+        110002,
+        110003,
+        110004,
+        110005,
+        110006,
+        110007
+      ],
+      "selection_seeds": [
+        111000,
+        111001,
+        111002,
+        111003,
+        111004,
+        111005,
+        111006,
+        111007,
+        111008,
+        111009,
+        111010,
+        111011,
+        111012,
+        111013,
+        111014,
+        111015
+      ],
+      "test_seeds": [
+        112000,
+        112001,
+        112002,
+        112003,
+        112004,
+        112005,
+        112006,
+        112007,
+        112008,
+        112009,
+        112010,
+        112011,
+        112012,
+        112013,
+        112014,
+        112015,
+        112016,
+        112017,
+        112018,
+        112019,
+        112020,
+        112021,
+        112022,
+        112023,
+        112024,
+        112025,
+        112026,
+        112027,
+        112028,
+        112029,
+        112030,
+        112031
+      ]
+    },
+    {
+      "id": "smolvla-repair/test-family-001",
+      "benchmark_id": "smolvla-repair",
+      "partition": "test",
+      "leakage_group": "smolvla-repair/UNSPECIFIED-test",
+      "description": "PLACEHOLDER: define a distinct verified failure family before running",
+      "condition": {
+        "status": "unconfigured"
+      },
+      "practice_seeds": [
+        120000,
+        120001,
+        120002,
+        120003,
+        120004,
+        120005,
+        120006,
+        120007
+      ],
+      "selection_seeds": [
+        121000,
+        121001,
+        121002,
+        121003,
+        121004,
+        121005,
+        121006,
+        121007,
+        121008,
+        121009,
+        121010,
+        121011,
+        121012,
+        121013,
+        121014,
+        121015
+      ],
+      "test_seeds": [
+        122000,
+        122001,
+        122002,
+        122003,
+        122004,
+        122005,
+        122006,
+        122007,
+        122008,
+        122009,
+        122010,
+        122011,
+        122012,
+        122013,
+        122014,
+        122015,
+        122016,
+        122017,
+        122018,
+        122019,
+        122020,
+        122021,
+        122022,
+        122023,
+        122024,
+        122025,
+        122026,
+        122027,
+        122028,
+        122029,
+        122030,
+        122031
+      ]
+    }
+  ],
+  "study_mode": "single_benchmark_pilot"
+}

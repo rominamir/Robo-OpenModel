@@ -1,0 +1,7 @@
+# Resolve in the isolated training environment; do not upgrade the serving env.
+torch==2.14.0
+transformers==5.22.2
+peft>=0.17
+accelerate>=1.2
+numpy==2.4.6
+safetensors==0.8.0
