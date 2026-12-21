@@ -1,0 +1,381 @@
+{
+  "authors": {
+    "first": {
+      "author": "df77b4be88cb5401d49137ad1833107a10fb72436fbdaacf46d764fcf244289f",
+      "parent": "df77b4be88cb5401d49137ad1833107a10fb72436fbdaacf46d764fcf244289f",
+      "child": "e400f62dfc68894a6323be620dbf078e087fb4fa6b98db6fc7df0daeeb4a441c",
+      "choice": {
+        "layer": 15,
+        "scale": 0.25
+      },
+      "step": {
+        "changed_parameters": 65536,
+        "changed_per_tensor": {
+          "model.language_model.layers.15.mlp.down_proj.weight": 65536
+        },
+        "max_abs_delta": 0.19921875,
+        "l2_delta": 2.052580896231075
+      },
+      "cumulative": {
+        "changed_parameters": 65536,
+        "changed_per_tensor": {
+          "model.language_model.layers.15.mlp.down_proj.weight": 65536
+        },
+        "max_abs_delta": 0.19921875,
+        "l2_delta": 2.052580896231075
+      },
+      "changed_program": false,
+      "preview_match": true
+    },
+    "self2": {
+      "author": "e400f62dfc68894a6323be620dbf078e087fb4fa6b98db6fc7df0daeeb4a441c",
+      "parent": "e400f62dfc68894a6323be620dbf078e087fb4fa6b98db6fc7df0daeeb4a441c",
+      "child": "216fbed69cb9308c5007821d6f9ebb9a7f553472c9039ffa51b7e0dc7cc8dda1",
+      "choice": {
+        "layer": 23,
+        "scale": 1.75
+      },
+      "step": {
+        "changed_parameters": 65536,
+        "changed_per_tensor": {
+          "model.language_model.layers.23.mlp.down_proj.weight": 65536
+        },
+        "max_abs_delta": 0.0419921875,
+        "l2_delta": 2.246120367919678
+      },
+      "cumulative": {
+        "changed_parameters": 131072,
+        "changed_per_tensor": {
+          "model.language_model.layers.15.mlp.down_proj.weight": 65536,
+          "model.language_model.layers.23.mlp.down_proj.weight": 65536
+        },
+        "max_abs_delta": 0.19921875,
+        "l2_delta": 3.0427200072889375
+      },
+      "changed_program": true,
+      "preview_match": true
+    },
+    "teacher2": {
+      "author": "df77b4be88cb5401d49137ad1833107a10fb72436fbdaacf46d764fcf244289f",
+      "parent": "e400f62dfc68894a6323be620dbf078e087fb4fa6b98db6fc7df0daeeb4a441c",
+      "child": "216fbed69cb9308c5007821d6f9ebb9a7f553472c9039ffa51b7e0dc7cc8dda1",
+      "choice": {
+        "layer": 23,
+        "scale": 1.75
+      },
+      "step": {
+        "changed_parameters": 65536,
+        "changed_per_tensor": {
+          "model.language_model.layers.23.mlp.down_proj.weight": 65536
+        },
+        "max_abs_delta": 0.0419921875,
+        "l2_delta": 2.246120367919678
+      },
+      "cumulative": {
+        "changed_parameters": 131072,
+        "changed_per_tensor": {
+          "model.language_model.layers.15.mlp.down_proj.weight": 65536,
+          "model.language_model.layers.23.mlp.down_proj.weight": 65536
+        },
+        "max_abs_delta": 0.19921875,
+        "l2_delta": 3.0427200072889375
+      },
+      "changed_program": true,
+      "preview_match": true
+    },
+    "astra2": {
+      "author": "gpt-6.3-astra",
+      "parent": "e400f62dfc68894a6323be620dbf078e087fb4fa6b98db6fc7df0daeeb4a441c",
+      "child": "0ac0bbae56db3d189b9fd4e1f88a77e1e9fde4bd150bb7702975da2915decd43",
+      "choice": {
+        "layer": 23,
+        "scale": 0.25
+      },
+      "step": {
+        "changed_parameters": 65536,
+        "changed_per_tensor": {
+          "model.language_model.layers.23.mlp.down_proj.weight": 65536
+        },
+        "max_abs_delta": 0.041748046875,
+        "l2_delta": 2.245984707902387
+      },
+      "cumulative": {
+        "changed_parameters": 131072,
+        "changed_per_tensor": {
+          "model.language_model.layers.15.mlp.down_proj.weight": 65536,
+          "model.language_model.layers.23.mlp.down_proj.weight": 65536
+        },
+        "max_abs_delta": 0.19921875,
+        "l2_delta": 3.0426198651333576
+      },
+      "changed_program": true,
+      "preview_match": true
+    },
+    "random2": {
+      "author": "random:11",
+      "parent": "e400f62dfc68894a6323be620dbf078e087fb4fa6b98db6fc7df0daeeb4a441c",
+      "child": "121e2c896b414a85025747def01b3c5774e5362d0680f853feee817b86af3cb3",
+      "choice": {
+        "layer": 23,
+        "scale": 1.75
+      },
+      "step": {
+        "changed_parameters": 65536,
+        "changed_per_tensor": {
+          "model.language_model.layers.23.mlp.down_proj.weight": 65536
+        },
+        "max_abs_delta": 0.04248046875,
+        "l2_delta": 2.2854577779995844
+      },
+      "cumulative": {
+        "changed_parameters": 131072,
+        "changed_per_tensor": {
+          "model.language_model.layers.15.mlp.down_proj.weight": 65536,
+          "model.language_model.layers.23.mlp.down_proj.weight": 65536
+        },
+        "max_abs_delta": 0.19921875,
+        "l2_delta": 3.0718733031477004
+      },
+      "changed_program": false,
+      "preview_match": null
+    }
+  },
+  "ss0": {
+    "original": {
+      "same_actions": 0,
+      "gains": [
+        "libero_spatial:0:2:1"
+      ],
+      "losses": [
+        "libero_spatial_swap_wide_dev:0:1155:0",
+        "libero_spatial_swap_wide_dev:0:1160:0",
+        "libero_10:3:0:0"
+      ],
+      "scores": {
+        "new": 0,
+        "a": 2,
+        "anchor": 1
+      },
+      "same_robot_weights": false
+    },
+    "trained": {
+      "same_actions": 0,
+      "gains": [],
+      "losses": [
+        "libero_spatial_swap_wide_dev:0:1155:0",
+        "libero_spatial:0:5:0",
+        "libero_10:1:0:0",
+        "libero_10:3:0:0"
+      ],
+      "scores": {
+        "new": 1,
+        "a": 0,
+        "anchor": 0
+      },
+      "same_robot_weights": false
+    },
+    "base": {
+      "same_actions": 6,
+      "gains": [],
+      "losses": [],
+      "scores": {
+        "new": 2,
+        "a": 1,
+        "anchor": 2
+      },
+      "same_robot_weights": true
+    },
+    "astra": {
+      "same_actions": 0,
+      "gains": [],
+      "losses": [],
+      "scores": {
+        "new": 2,
+        "a": 1,
+        "anchor": 2
+      },
+      "same_robot_weights": false
+    },
+    "first": {
+      "same_actions": 6,
+      "gains": [],
+      "losses": [],
+      "scores": {
+        "new": 2,
+        "a": 1,
+        "anchor": 2
+      },
+      "same_robot_weights": true
+    },
+    "self2": {
+      "same_actions": 0,
+      "gains": [
+        "libero_spatial:0:2:1"
+      ],
+      "losses": [
+        "libero_spatial_swap_wide_dev:0:1155:0"
+      ],
+      "scores": {
+        "new": 1,
+        "a": 2,
+        "anchor": 2
+      },
+      "same_robot_weights": false
+    },
+    "teacher2": {
+      "same_actions": 0,
+      "gains": [
+        "libero_spatial:0:2:1"
+      ],
+      "losses": [
+        "libero_spatial_swap_wide_dev:0:1155:0"
+      ],
+      "scores": {
+        "new": 1,
+        "a": 2,
+        "anchor": 2
+      },
+      "same_robot_weights": false
+    },
+    "astra2": {
+      "same_actions": 0,
+      "gains": [
+        "libero_spatial:0:2:1"
+      ],
+      "losses": [],
+      "scores": {
+        "new": 2,
+        "a": 2,
+        "anchor": 2
+      },
+      "same_robot_weights": false
+    },
+    "random2": {
+      "same_actions": 6,
+      "gains": [],
+      "losses": [],
+      "scores": {
+        "new": 2,
+        "a": 1,
+        "anchor": 2
+      },
+      "same_robot_weights": true
+    }
+  },
+  "gs1": {
+    "original": {
+      "same_actions": 0,
+      "gains": [
+        "libero_goal:1:1:0",
+        "libero_object:0:0:0"
+      ],
+      "losses": [
+        "libero_goal_swap_wide_dev:1:1150:0",
+        "libero_goal_swap_wide_dev:1:1153:0"
+      ],
+      "scores": {
+        "new": 0,
+        "a": 2,
+        "anchor": 2
+      },
+      "same_robot_weights": false
+    },
+    "trained": {
+      "same_actions": 0,
+      "gains": [
+        "libero_goal:1:1:0",
+        "libero_object:0:0:0"
+      ],
+      "losses": [
+        "libero_goal_swap_wide_dev:1:1153:0"
+      ],
+      "scores": {
+        "new": 1,
+        "a": 2,
+        "anchor": 2
+      },
+      "same_robot_weights": false
+    },
+    "astra": {
+      "same_actions": 0,
+      "gains": [
+        "libero_goal:1:1:0"
+      ],
+      "losses": [
+        "libero_goal_swap_wide_dev:1:1150:0"
+      ],
+      "scores": {
+        "new": 1,
+        "a": 2,
+        "anchor": 1
+      },
+      "same_robot_weights": false
+    },
+    "base": {
+      "same_actions": 6,
+      "gains": [],
+      "losses": [],
+      "scores": {
+        "new": 2,
+        "a": 1,
+        "anchor": 1
+      },
+      "same_robot_weights": true
+    },
+    "first": {
+      "same_actions": 6,
+      "gains": [],
+      "losses": [],
+      "scores": {
+        "new": 2,
+        "a": 1,
+        "anchor": 1
+      },
+      "same_robot_weights": true
+    },
+    "self2": {
+      "same_actions": 6,
+      "gains": [],
+      "losses": [],
+      "scores": {
+        "new": 2,
+        "a": 1,
+        "anchor": 1
+      },
+      "same_robot_weights": true
+    },
+    "teacher2": {
+      "same_actions": 6,
+      "gains": [],
+      "losses": [],
+      "scores": {
+        "new": 2,
+        "a": 1,
+        "anchor": 1
+      },
+      "same_robot_weights": true
+    },
+    "astra2": {
+      "same_actions": 6,
+      "gains": [],
+      "losses": [],
+      "scores": {
+        "new": 2,
+        "a": 1,
+        "anchor": 1
+      },
+      "same_robot_weights": true
+    },
+    "random2": {
+      "same_actions": 6,
+      "gains": [],
+      "losses": [],
+      "scores": {
+        "new": 2,
+        "a": 1,
+        "anchor": 1
+      },
+      "same_robot_weights": true
+    }
+  }
+}

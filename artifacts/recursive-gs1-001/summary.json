@@ -1,0 +1,51 @@
+{
+  "scores": {
+    "original": {
+      "new": 0,
+      "a": 2,
+      "anchor": 2
+    },
+    "trained": {
+      "new": 1,
+      "a": 2,
+      "anchor": 2
+    },
+    "astra": {
+      "new": 1,
+      "a": 2,
+      "anchor": 1
+    },
+    "base": {
+      "new": 2,
+      "a": 1,
+      "anchor": 1
+    },
+    "first": {
+      "new": 2,
+      "a": 1,
+      "anchor": 1
+    },
+    "self2": {
+      "new": 2,
+      "a": 1,
+      "anchor": 1
+    },
+    "teacher2": {
+      "new": 2,
+      "a": 1,
+      "anchor": 1
+    },
+    "astra2": {
+      "new": 2,
+      "a": 1,
+      "anchor": 1
+    },
+    "random2": {
+      "new": 2,
+      "a": 1,
+      "anchor": 1
+    }
+  },
+  "invalid": [],
+  "scope": "transfer diagnostics, no promotion"
+}

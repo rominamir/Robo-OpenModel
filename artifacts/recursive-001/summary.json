@@ -1,0 +1,77 @@
+{
+  "scores": {
+    "original": {
+      "new": 0,
+      "a": 2,
+      "anchor": 1
+    },
+    "trained": {
+      "new": 1,
+      "a": 0,
+      "anchor": 0
+    },
+    "base": {
+      "new": 2,
+      "a": 1,
+      "anchor": 2
+    },
+    "astra": {
+      "new": 2,
+      "a": 1,
+      "anchor": 2
+    },
+    "first": {
+      "new": 2,
+      "a": 1,
+      "anchor": 2
+    },
+    "self2": {
+      "new": 1,
+      "a": 2,
+      "anchor": 2
+    },
+    "teacher2": {
+      "new": 1,
+      "a": 2,
+      "anchor": 2
+    },
+    "astra2": {
+      "new": 2,
+      "a": 2,
+      "anchor": 2
+    },
+    "random2": {
+      "new": 2,
+      "a": 1,
+      "anchor": 2
+    }
+  },
+  "decisions": {
+    "self2": {
+      "valid": true,
+      "improved": false,
+      "eligible": false,
+      "unchanged": false
+    },
+    "teacher2": {
+      "valid": true,
+      "improved": false,
+      "eligible": false,
+      "unchanged": false
+    },
+    "astra2": {
+      "valid": true,
+      "improved": false,
+      "eligible": false,
+      "unchanged": false
+    },
+    "random2": {
+      "valid": true,
+      "improved": false,
+      "eligible": false,
+      "unchanged": true
+    }
+  },
+  "self_incumbent": "df77b4be88cb5401d49137ad1833107a10fb72436fbdaacf46d764fcf244289f",
+  "release": false
+}
