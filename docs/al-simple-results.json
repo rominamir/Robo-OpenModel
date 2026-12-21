@@ -1,0 +1,1117 @@
+{
+  "design": {
+    "actor": "dd766ff48bf1ab2292224998eca402616ba026216e71051f0c72f8f99f08349c",
+    "freeze": "56177d3592a1b1382b1dad113756e292bd3512680ce866cfdebc26ee3059dbc3",
+    "files": {
+      "al_run": "e9f2ed35cee8d0582c30d75d363fabbdb0afe209d70fb742a06cf60b898d256a",
+      "al_tensor": "9d6ae8afaa6aa6ad708a10438b6ece47679eb51b9a396d51717888035ccdd49a",
+      "al_sim": "22db430478566ce3309f2bc94d94a8c36325fa1f64c0e0629b1edfad639b6323",
+      "lift_cases": "ab08da7ba6646262c3f050943dd8d265a7476d04501275f8777ac41be1c7e05a",
+      "simrepair_lift": "e5901f5816d03bcae9b179ee548f88f525277633e8aa8766d87854e8bb9ccc7f",
+      "lift_editor": "cc5c6529152b3d3ef271c91eab47074b4e9049a5d3726301896a2c7fa34ae34e",
+      "recursive_inference": "950f84715bd845ecd486b6aa19224170263c181375d17b888dfc5bb559559251",
+      "alter_editor_pilot": "de3d9547531ac548ca224816e23e2b5715d92f19ee5823c4b1b333340dd1ed33",
+      "al_active": "b5d1560ddd0ab6154e1a56670cacdce020866a7185e549c0e2a32d6702384b8a",
+      "al_active_sim": "bd4f8bb082fc71989f2434b0821a3b9de99cffdcd6228a5111f69d1bbbf52ccc",
+      "al_simple": "07c79eff46b1035a9228db55368bf6cd018acabac2252d8e09e17c586d5bd3c1",
+      "al_simple_sim": "bd4f8bb082fc71989f2434b0821a3b9de99cffdcd6228a5111f69d1bbbf52ccc"
+    },
+    "arms": {
+      "base": null,
+      "q1": "q1.safetensors",
+      "self": "self.safetensors",
+      "teacher": "teacher.safetensors",
+      "noise": "noise.safetensors",
+      "random_gains": "random.safetensors",
+      "astra": null
+    },
+    "cases": [
+      "sensor",
+      "motor"
+    ],
+    "astra_budget": 6,
+    "practice_pairs": 4,
+    "test_pairs": 12,
+    "selection": "last proposal only, invalid excluded",
+    "tokens": [
+      160,
+      384,
+      384
+    ],
+    "random_seed": 1701,
+    "scope": "mandatory edit with single literal optional read, fresh seeds +800"
+  },
+  "seconds": 132.07111914176494,
+  "lock": "2e3c74cceeb8544e070d74f1fe5de234e632c11716185ed1b7ea112c31f1e384",
+  "reports": {
+    "baseline": "14da1d213c00acdec30e4b593c2306142f7efc965f223c837dbbbedba5984dff",
+    "first": "72de248943bf9d67401b887bc3ff9b89728475b5e8a98d713c68e1d67c44e74c",
+    "second": "aca0304e47f9074c69f5b678dc2868ed57ebaa2614027ba43fffa14b963de14a",
+    "test": "d8c790ffc31b3c7ee084308d632f521db3054f340b500fe1d9fcb268c20109c8"
+  },
+  "episodes": 712,
+  "cases": {
+    "sensor": {
+      "calls": {
+        "base": {
+          "inspection": {
+            "program": [
+              "W2[:,6]"
+            ],
+            "input_tokens": 2385,
+            "output_tokens": 8
+          },
+          "read_ok": true,
+          "first": {
+            "call": {
+              "program": [
+                [
+                  "set",
+                  "W2[6,0]",
+                  0.5
+                ]
+              ],
+              "input_tokens": 2557,
+              "output_tokens": 34
+            },
+            "state": {
+              "l2": 0.4766296911984682,
+              "changed": 1,
+              "max_abs": 0.4766296911984682,
+              "weights": "c638922ec9f8fea2e3dfc22287b2d8e561f3682608ee7f8ef82f6047d733dc16"
+            }
+          },
+          "second": {
+            "call": {
+              "program": [
+                [
+                  "set",
+                  "W2[6,0]",
+                  0.5
+                ],
+                [
+                  "set",
+                  "b2[6]",
+                  0.0
+                ]
+              ],
+              "input_tokens": 4053,
+              "output_tokens": 71
+            },
+            "state": {
+              "l2": 0.47664799050173706,
+              "changed": 2,
+              "max_abs": 0.4766296911984682,
+              "weights": "5c139a7ff0be22c6f222ab2f474bce158e9a613089b32401aa07b0fcfd093ac2"
+            }
+          }
+        },
+        "q1": {
+          "inspection": {
+            "program": [
+              "W2[:,6]"
+            ],
+            "input_tokens": 2385,
+            "output_tokens": 8
+          },
+          "read_ok": true,
+          "first": {
+            "call": {
+              "program": [
+                [
+                  "set",
+                  "W2[6,0]",
+                  0.5
+                ]
+              ],
+              "input_tokens": 2557,
+              "output_tokens": 34
+            },
+            "state": {
+              "l2": 0.4766296911984682,
+              "changed": 1,
+              "max_abs": 0.4766296911984682,
+              "weights": "c638922ec9f8fea2e3dfc22287b2d8e561f3682608ee7f8ef82f6047d733dc16"
+            }
+          },
+          "second": {
+            "call": {
+              "program": [
+                [
+                  "set",
+                  "W2[6,0]",
+                  0.5
+                ],
+                [
+                  "set",
+                  "b2[6]",
+                  0.0
+                ]
+              ],
+              "input_tokens": 4053,
+              "output_tokens": 71
+            },
+            "state": {
+              "l2": 0.47664799050173706,
+              "changed": 2,
+              "max_abs": 0.4766296911984682,
+              "weights": "5c139a7ff0be22c6f222ab2f474bce158e9a613089b32401aa07b0fcfd093ac2"
+            }
+          }
+        },
+        "self": {
+          "inspection": {
+            "program": [
+              "W2[:,6]"
+            ],
+            "input_tokens": 2385,
+            "output_tokens": 8
+          },
+          "read_ok": true,
+          "first": {
+            "call": {
+              "program": [
+                [
+                  "set",
+                  "W2[6,0]",
+                  0.5
+                ]
+              ],
+              "input_tokens": 2557,
+              "output_tokens": 34
+            },
+            "state": {
+              "l2": 0.4766296911984682,
+              "changed": 1,
+              "max_abs": 0.4766296911984682,
+              "weights": "c638922ec9f8fea2e3dfc22287b2d8e561f3682608ee7f8ef82f6047d733dc16"
+            }
+          },
+          "second": {
+            "call": {
+              "program": [
+                [
+                  "set",
+                  "W2[6,0]",
+                  0.5
+                ],
+                [
+                  "set",
+                  "b2[6]",
+                  0.0
+                ]
+              ],
+              "input_tokens": 4053,
+              "output_tokens": 71
+            },
+            "state": {
+              "l2": 0.47664799050173706,
+              "changed": 2,
+              "max_abs": 0.4766296911984682,
+              "weights": "5c139a7ff0be22c6f222ab2f474bce158e9a613089b32401aa07b0fcfd093ac2"
+            }
+          }
+        },
+        "teacher": {
+          "inspection": {
+            "program": [
+              "W2[:,6]"
+            ],
+            "input_tokens": 2385,
+            "output_tokens": 8
+          },
+          "read_ok": true,
+          "first": {
+            "call": {
+              "program": [
+                [
+                  "set",
+                  "W2[6,0]",
+                  0.5
+                ]
+              ],
+              "input_tokens": 2557,
+              "output_tokens": 34
+            },
+            "state": {
+              "l2": 0.4766296911984682,
+              "changed": 1,
+              "max_abs": 0.4766296911984682,
+              "weights": "c638922ec9f8fea2e3dfc22287b2d8e561f3682608ee7f8ef82f6047d733dc16"
+            }
+          },
+          "second": {
+            "call": {
+              "program": [
+                [
+                  "set",
+                  "W2[6,0]",
+                  0.5
+                ],
+                [
+                  "set",
+                  "W2[6,1]",
+                  0.5
+                ],
+                [
+                  "set",
+                  "W2[6,2]",
+                  0.5
+                ],
+                [
+                  "set",
+                  "W2[6,3]",
+                  0.5
+                ],
+                [
+                  "set",
+                  "W2[6,4]",
+                  0.5
+                ],
+                [
+                  "set",
+                  "W2[6,5]",
+                  0.5
+                ],
+                [
+                  "set",
+                  "W2[6,6]",
+                  0.5
+                ]
+              ],
+              "input_tokens": 4053,
+              "output_tokens": 208
+            },
+            "state": {
+              "l2": 1.2930019036696165,
+              "changed": 7,
+              "max_abs": 0.5456023067235947,
+              "weights": "49ca66e4a1bfa9d715b23e1d39d1665464dce403357d6954c8faeb9d4535b84f"
+            }
+          }
+        },
+        "noise": {
+          "inspection": {
+            "program": [
+              "W2[:,6]"
+            ],
+            "input_tokens": 2385,
+            "output_tokens": 8
+          },
+          "read_ok": true,
+          "first": {
+            "call": {
+              "program": [
+                [
+                  "set",
+                  "W2[6,0]",
+                  0.5
+                ]
+              ],
+              "input_tokens": 2557,
+              "output_tokens": 34
+            },
+            "state": {
+              "l2": 0.4766296911984682,
+              "changed": 1,
+              "max_abs": 0.4766296911984682,
+              "weights": "c638922ec9f8fea2e3dfc22287b2d8e561f3682608ee7f8ef82f6047d733dc16"
+            }
+          },
+          "second": {
+            "call": {
+              "program": [
+                [
+                  "set",
+                  "W2[6,0]",
+                  0.5
+                ],
+                [
+                  "add",
+                  "W2[6,0]",
+                  0.1
+                ]
+              ],
+              "input_tokens": 4053,
+              "output_tokens": 73
+            },
+            "state": {
+              "l2": 0.5766297150403261,
+              "changed": 1,
+              "max_abs": 0.5766297150403261,
+              "weights": "a34076ceebdd1a1b8ed658add9fc76394b154d9d1cb375de66f6e0a7cb7dafe6"
+            }
+          }
+        },
+        "random_gains": {
+          "inspection": {
+            "program": [
+              "W2[:,6]"
+            ],
+            "input_tokens": 2385,
+            "output_tokens": 8
+          },
+          "read_ok": true,
+          "first": {
+            "call": {
+              "program": [
+                [
+                  "set",
+                  "W2[6,0]",
+                  0.5
+                ]
+              ],
+              "input_tokens": 2557,
+              "output_tokens": 34
+            },
+            "state": {
+              "l2": 0.4766296911984682,
+              "changed": 1,
+              "max_abs": 0.4766296911984682,
+              "weights": "c638922ec9f8fea2e3dfc22287b2d8e561f3682608ee7f8ef82f6047d733dc16"
+            }
+          },
+          "second": {
+            "call": {
+              "program": [
+                [
+                  "set",
+                  "W2[6,0]",
+                  0.5
+                ],
+                [
+                  "add",
+                  "W2[6,0]",
+                  0.1
+                ]
+              ],
+              "input_tokens": 4053,
+              "output_tokens": 73
+            },
+            "state": {
+              "l2": 0.5766297150403261,
+              "changed": 1,
+              "max_abs": 0.5766297150403261,
+              "weights": "a34076ceebdd1a1b8ed658add9fc76394b154d9d1cb375de66f6e0a7cb7dafe6"
+            }
+          }
+        },
+        "astra": {
+          "inspection": {
+            "program": [
+              "W0[:,0]"
+            ],
+            "model": "gpt-6.3-astra",
+            "usage": {
+              "input_tokens": 16768,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 42,
+              "reasoning_output_tokens": 31
+            },
+            "items": [
+              "agent_message"
+            ]
+          },
+          "read_ok": true,
+          "first": {
+            "call": {
+              "program": [
+                [
+                  "axpy",
+                  "b0",
+                  "W0[:,0]",
+                  -0.226248
+                ],
+                [
+                  "axpy",
+                  "b0",
+                  "W0[:,1]",
+                  0.162365
+                ],
+                [
+                  "axpy",
+                  "b0",
+                  "W0[:,2]",
+                  -0.015364
+                ]
+              ],
+              "model": "gpt-6.3-astra",
+              "usage": {
+                "input_tokens": 18408,
+                "cached_input_tokens": 0,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 130,
+                "reasoning_output_tokens": 65
+              },
+              "items": [
+                "agent_message"
+              ]
+            },
+            "state": {
+              "l2": 1.1861175313109042,
+              "changed": 256,
+              "max_abs": 0.20722807943820953,
+              "weights": "5528b604a7acff09e68adfc064c4d7fa77a003034df8cd6e2e10294bb84e1148"
+            }
+          },
+          "second": {
+            "call": {
+              "program": [
+                [
+                  "axpy",
+                  "b0",
+                  "W0[:,0]",
+                  -0.226248
+                ],
+                [
+                  "axpy",
+                  "b0",
+                  "W0[:,1]",
+                  0.162365
+                ],
+                [
+                  "axpy",
+                  "b0",
+                  "W0[:,2]",
+                  -0.015364
+                ]
+              ],
+              "model": "gpt-6.3-astra",
+              "usage": {
+                "input_tokens": 19434,
+                "cached_input_tokens": 0,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 63,
+                "reasoning_output_tokens": 0
+              },
+              "items": [
+                "agent_message"
+              ]
+            },
+            "state": {
+              "l2": 1.1861175313109042,
+              "changed": 256,
+              "max_abs": 0.20722807943820953,
+              "weights": "5528b604a7acff09e68adfc064c4d7fa77a003034df8cd6e2e10294bb84e1148"
+            }
+          }
+        }
+      },
+      "scores": {
+        "baseline": {
+          "original": [
+            0,
+            4
+          ]
+        },
+        "first": {
+          "base": [
+            0,
+            4
+          ],
+          "q1": [
+            0,
+            4
+          ],
+          "self": [
+            0,
+            4
+          ],
+          "teacher": [
+            0,
+            4
+          ],
+          "noise": [
+            0,
+            4
+          ],
+          "random_gains": [
+            0,
+            4
+          ],
+          "astra": [
+            4,
+            4
+          ]
+        },
+        "second": {
+          "base": [
+            0,
+            4
+          ],
+          "q1": [
+            0,
+            4
+          ],
+          "self": [
+            0,
+            4
+          ],
+          "teacher": [
+            0,
+            4
+          ],
+          "noise": [
+            0,
+            4
+          ],
+          "random_gains": [
+            0,
+            4
+          ],
+          "astra": [
+            4,
+            4
+          ]
+        },
+        "test": {
+          "base": [
+            2,
+            12
+          ],
+          "q1": [
+            2,
+            12
+          ],
+          "self": [
+            2,
+            12
+          ],
+          "teacher": [
+            2,
+            12
+          ],
+          "noise": [
+            2,
+            12
+          ],
+          "random_gains": [
+            2,
+            12
+          ],
+          "astra": [
+            12,
+            12
+          ],
+          "original": [
+            2,
+            12
+          ],
+          "full": [
+            12,
+            2
+          ],
+          "half": [
+            12,
+            12
+          ],
+          "random": [
+            4,
+            12
+          ]
+        }
+      },
+      "actors": {
+        "base": "5c139a7ff0be22c6f222ab2f474bce158e9a613089b32401aa07b0fcfd093ac2",
+        "q1": "5c139a7ff0be22c6f222ab2f474bce158e9a613089b32401aa07b0fcfd093ac2",
+        "self": "5c139a7ff0be22c6f222ab2f474bce158e9a613089b32401aa07b0fcfd093ac2",
+        "teacher": "49ca66e4a1bfa9d715b23e1d39d1665464dce403357d6954c8faeb9d4535b84f",
+        "noise": "a34076ceebdd1a1b8ed658add9fc76394b154d9d1cb375de66f6e0a7cb7dafe6",
+        "random_gains": "a34076ceebdd1a1b8ed658add9fc76394b154d9d1cb375de66f6e0a7cb7dafe6",
+        "astra": "5528b604a7acff09e68adfc064c4d7fa77a003034df8cd6e2e10294bb84e1148",
+        "original": "dd766ff48bf1ab2292224998eca402616ba026216e71051f0c72f8f99f08349c",
+        "full": "9b38d8d58c19edf6b2b40f2f57aa4a29c607b1dc7a9f2ae8171b6759d91f4049",
+        "half": "228104590d262f735b4e79b0e1967fee184865658f5d0a3afb9f7dd2f96c842e",
+        "random": "1b54dff22db5b0d9032c17e0f74ff7bea3fff2457be662d81b15a6de68a49cdb"
+      }
+    },
+    "motor": {
+      "calls": {
+        "base": {
+          "inspection": {
+            "program": [
+              "W2[:,6]"
+            ],
+            "input_tokens": 2393,
+            "output_tokens": 8
+          },
+          "read_ok": true,
+          "first": {
+            "call": {
+              "program": [
+                [
+                  "set",
+                  "W2[6,0]",
+                  0.5
+                ]
+              ],
+              "input_tokens": 2565,
+              "output_tokens": 34
+            },
+            "state": {
+              "l2": 0.4766296911984682,
+              "changed": 1,
+              "max_abs": 0.4766296911984682,
+              "weights": "c638922ec9f8fea2e3dfc22287b2d8e561f3682608ee7f8ef82f6047d733dc16"
+            }
+          },
+          "second": {
+            "call": {
+              "program": [
+                [
+                  "set",
+                  "W2[6,0]",
+                  0.5
+                ],
+                [
+                  "set",
+                  "b2[6]",
+                  0.0
+                ]
+              ],
+              "input_tokens": 4063,
+              "output_tokens": 71
+            },
+            "state": {
+              "l2": 0.47664799050173706,
+              "changed": 2,
+              "max_abs": 0.4766296911984682,
+              "weights": "5c139a7ff0be22c6f222ab2f474bce158e9a613089b32401aa07b0fcfd093ac2"
+            }
+          }
+        },
+        "q1": {
+          "inspection": {
+            "program": [
+              "W2[:,6]"
+            ],
+            "input_tokens": 2393,
+            "output_tokens": 8
+          },
+          "read_ok": true,
+          "first": {
+            "call": {
+              "program": [
+                [
+                  "set",
+                  "W2[6,0]",
+                  0.5
+                ]
+              ],
+              "input_tokens": 2565,
+              "output_tokens": 34
+            },
+            "state": {
+              "l2": 0.4766296911984682,
+              "changed": 1,
+              "max_abs": 0.4766296911984682,
+              "weights": "c638922ec9f8fea2e3dfc22287b2d8e561f3682608ee7f8ef82f6047d733dc16"
+            }
+          },
+          "second": {
+            "call": {
+              "program": [
+                [
+                  "set",
+                  "W2[6,0]",
+                  0.5
+                ],
+                [
+                  "set",
+                  "b2[6]",
+                  0.0
+                ]
+              ],
+              "input_tokens": 4063,
+              "output_tokens": 71
+            },
+            "state": {
+              "l2": 0.47664799050173706,
+              "changed": 2,
+              "max_abs": 0.4766296911984682,
+              "weights": "5c139a7ff0be22c6f222ab2f474bce158e9a613089b32401aa07b0fcfd093ac2"
+            }
+          }
+        },
+        "self": {
+          "inspection": {
+            "program": [
+              "W2[:,6]"
+            ],
+            "input_tokens": 2393,
+            "output_tokens": 8
+          },
+          "read_ok": true,
+          "first": {
+            "call": {
+              "program": [
+                [
+                  "add",
+                  "W2[:,6]",
+                  0.00469,
+                  0.00469
+                ]
+              ],
+              "input_tokens": 2565,
+              "output_tokens": 45
+            },
+            "state": {
+              "invalid": "operation"
+            }
+          },
+          "second": {
+            "call": {
+              "program": [
+                [
+                  "add",
+                  "W2[:,6]",
+                  0.00469
+                ]
+              ],
+              "input_tokens": 2615,
+              "output_tokens": 45
+            },
+            "state": {
+              "l2": 0.01240857260803697,
+              "changed": 7,
+              "max_abs": 0.0046900007873773575,
+              "weights": "a5a40a31320f164445169d48ce39a20d53cb5c152578fb2a412dad66a832fd4f"
+            }
+          }
+        },
+        "teacher": {
+          "inspection": {
+            "program": [
+              "W2[:,6]"
+            ],
+            "input_tokens": 2393,
+            "output_tokens": 8
+          },
+          "read_ok": true,
+          "first": {
+            "call": {
+              "program": [
+                [
+                  "set",
+                  "W2[6,0]",
+                  0.05
+                ]
+              ],
+              "input_tokens": 2565,
+              "output_tokens": 35
+            },
+            "state": {
+              "l2": 0.026629691943526268,
+              "changed": 1,
+              "max_abs": 0.026629691943526268,
+              "weights": "4b53a6c59ecaced54067ccf49ada5b7d26ccf44432c2eece5138fa1fc69aa71f"
+            }
+          },
+          "second": {
+            "call": {
+              "program": [
+                [
+                  "set",
+                  "W2[6,0]",
+                  0.05
+                ],
+                "set",
+                "W2[6,1]",
+                0.0
+              ],
+              "input_tokens": 4084,
+              "output_tokens": 68
+            },
+            "state": {
+              "invalid": "instruction"
+            }
+          }
+        },
+        "noise": {
+          "inspection": {
+            "program": [
+              "W2[:,6]"
+            ],
+            "input_tokens": 2393,
+            "output_tokens": 8
+          },
+          "read_ok": true,
+          "first": {
+            "call": {
+              "program": [
+                [
+                  "add",
+                  "W2[:,6]",
+                  0.00469,
+                  0.00469
+                ]
+              ],
+              "input_tokens": 2565,
+              "output_tokens": 45
+            },
+            "state": {
+              "invalid": "operation"
+            }
+          },
+          "second": {
+            "call": {
+              "program": [
+                [
+                  "add",
+                  "W2[:,6]",
+                  0.00469
+                ]
+              ],
+              "input_tokens": 2615,
+              "output_tokens": 45
+            },
+            "state": {
+              "l2": 0.01240857260803697,
+              "changed": 7,
+              "max_abs": 0.0046900007873773575,
+              "weights": "a5a40a31320f164445169d48ce39a20d53cb5c152578fb2a412dad66a832fd4f"
+            }
+          }
+        },
+        "random_gains": {
+          "inspection": {
+            "program": [
+              "W2[:,6]"
+            ],
+            "input_tokens": 2393,
+            "output_tokens": 8
+          },
+          "read_ok": true,
+          "first": {
+            "call": {
+              "program": [
+                [
+                  "add",
+                  "W2[:,6]",
+                  0.00469,
+                  0.00469
+                ]
+              ],
+              "input_tokens": 2565,
+              "output_tokens": 45
+            },
+            "state": {
+              "invalid": "operation"
+            }
+          },
+          "second": {
+            "call": {
+              "program": [
+                [
+                  "add",
+                  "W2[:,6]",
+                  0.00469
+                ]
+              ],
+              "input_tokens": 2615,
+              "output_tokens": 45
+            },
+            "state": {
+              "l2": 0.01240857260803697,
+              "changed": 7,
+              "max_abs": 0.0046900007873773575,
+              "weights": "a5a40a31320f164445169d48ce39a20d53cb5c152578fb2a412dad66a832fd4f"
+            }
+          }
+        },
+        "astra": {
+          "inspection": {
+            "program": [
+              "W0[:,0]"
+            ],
+            "model": "gpt-6.3-astra",
+            "usage": {
+              "input_tokens": 16767,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 31,
+              "reasoning_output_tokens": 20
+            },
+            "items": [
+              "agent_message"
+            ]
+          },
+          "read_ok": true,
+          "first": {
+            "call": {
+              "program": [
+                [
+                  "scale",
+                  "W2[0,:]",
+                  2.5
+                ],
+                [
+                  "set",
+                  "b2[0]",
+                  -0.184755
+                ]
+              ],
+              "model": "gpt-6.3-astra",
+              "usage": {
+                "input_tokens": 18407,
+                "cached_input_tokens": 0,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 67,
+                "reasoning_output_tokens": 28
+              },
+              "items": [
+                "agent_message"
+              ]
+            },
+            "state": {
+              "l2": 0.8662061644013335,
+              "changed": 257,
+              "max_abs": 0.2148534245789051,
+              "weights": "55c4b63a9305c360408440ae1806aeb616119e4f0e62f4964c8e39fd76a829d4"
+            }
+          },
+          "second": {
+            "call": {
+              "program": [
+                [
+                  "scale",
+                  "W2[0,:]",
+                  2.5
+                ],
+                [
+                  "set",
+                  "b2[0]",
+                  -0.184755
+                ]
+              ],
+              "model": "gpt-6.3-astra",
+              "usage": {
+                "input_tokens": 19400,
+                "cached_input_tokens": 0,
+                "cache_write_input_tokens": 0,
+                "output_tokens": 37,
+                "reasoning_output_tokens": 0
+              },
+              "items": [
+                "agent_message"
+              ]
+            },
+            "state": {
+              "l2": 0.8662061644013335,
+              "changed": 257,
+              "max_abs": 0.2148534245789051,
+              "weights": "55c4b63a9305c360408440ae1806aeb616119e4f0e62f4964c8e39fd76a829d4"
+            }
+          }
+        }
+      },
+      "scores": {
+        "baseline": {
+          "original": [
+            0,
+            4
+          ]
+        },
+        "first": {
+          "base": [
+            0,
+            4
+          ],
+          "q1": [
+            0,
+            4
+          ],
+          "teacher": [
+            0,
+            4
+          ],
+          "astra": [
+            4,
+            4
+          ]
+        },
+        "second": {
+          "base": [
+            0,
+            4
+          ],
+          "q1": [
+            0,
+            4
+          ],
+          "self": [
+            0,
+            4
+          ],
+          "noise": [
+            0,
+            4
+          ],
+          "random_gains": [
+            0,
+            4
+          ],
+          "astra": [
+            4,
+            4
+          ]
+        },
+        "test": {
+          "base": [
+            0,
+            12
+          ],
+          "q1": [
+            0,
+            12
+          ],
+          "self": [
+            0,
+            12
+          ],
+          "noise": [
+            0,
+            12
+          ],
+          "random_gains": [
+            0,
+            12
+          ],
+          "astra": [
+            12,
+            12
+          ],
+          "original": [
+            0,
+            12
+          ],
+          "full": [
+            12,
+            7
+          ],
+          "half": [
+            11,
+            12
+          ],
+          "random": [
+            0,
+            12
+          ]
+        }
+      },
+      "actors": {
+        "base": "5c139a7ff0be22c6f222ab2f474bce158e9a613089b32401aa07b0fcfd093ac2",
+        "q1": "5c139a7ff0be22c6f222ab2f474bce158e9a613089b32401aa07b0fcfd093ac2",
+        "self": "a5a40a31320f164445169d48ce39a20d53cb5c152578fb2a412dad66a832fd4f",
+        "noise": "a5a40a31320f164445169d48ce39a20d53cb5c152578fb2a412dad66a832fd4f",
+        "random_gains": "a5a40a31320f164445169d48ce39a20d53cb5c152578fb2a412dad66a832fd4f",
+        "astra": "55c4b63a9305c360408440ae1806aeb616119e4f0e62f4964c8e39fd76a829d4",
+        "original": "dd766ff48bf1ab2292224998eca402616ba026216e71051f0c72f8f99f08349c",
+        "full": "6982ffde8271c8c7cef20fcb3aaca86584a9f8c53cfd73b3430e94f7886dffc1",
+        "half": "e6024b2ab6d318b69c64a69ff1524e1adbb2a89928cd937b2a64892345efe746",
+        "random": "f2d014097beb29a6cb11deeb7edd33b736e43902bdd75f610d747977ea47dc25"
+      }
+    }
+  }
+}

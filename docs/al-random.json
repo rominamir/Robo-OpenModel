@@ -1,0 +1,167 @@
+{
+  "design": {
+    "code": "379d6465e094f69d7438226ef7648f298d2a9c87f254511f04ae0287421eafb5",
+    "source": "bb80ea78d7d6701dcfb785b714d38de2f81a09720cb7c77a14882d5c48bfa26b",
+    "changes": {
+      "sensor": {
+        "original": {
+          "l2": 0.0,
+          "changed": 0,
+          "max_abs": 0.0
+        },
+        "astra": {
+          "l2": 3.3958903955749995,
+          "changed": 1024,
+          "max_abs": 0.36382126808166504
+        },
+        "shuffle0": {
+          "l2": 3.3958904017307794,
+          "changed": 1024,
+          "max_abs": 0.36382123827934265
+        },
+        "shuffle1": {
+          "l2": 3.395890376878306,
+          "changed": 1024,
+          "max_abs": 0.36382128298282623
+        },
+        "shuffle2": {
+          "l2": 3.395890408801901,
+          "changed": 1024,
+          "max_abs": 0.36382126808166504
+        }
+      },
+      "motor": {
+        "original": {
+          "l2": 0.0,
+          "changed": 0,
+          "max_abs": 0.0
+        },
+        "astra": {
+          "l2": 1.2458972190505926,
+          "changed": 257,
+          "max_abs": 0.3110967129468918
+        },
+        "shuffle0": {
+          "l2": 1.2458972229578211,
+          "changed": 257,
+          "max_abs": 0.3110967129468918
+        },
+        "shuffle1": {
+          "l2": 1.2458972233369259,
+          "changed": 257,
+          "max_abs": 0.3110967054963112
+        },
+        "shuffle2": {
+          "l2": 1.2458972182469534,
+          "changed": 257,
+          "max_abs": 0.3110967054963112
+        }
+      }
+    },
+    "scope": "post hoc shuffled Astra deltas on fresh seeds, no model calls"
+  },
+  "simulation": {
+    "inputs": "69dc4eea4875c0cfdb344fb8cdcb0dd0a63c0c28c7959f670a954d91b9a04a25",
+    "split": "test",
+    "actors": {
+      "sensor": {
+        "original": "dd766ff48bf1ab2292224998eca402616ba026216e71051f0c72f8f99f08349c",
+        "astra": "6ce24686a3f77e99364ec7e29b389278a51ab5e5aa5f5428151cee9eedc59b22",
+        "shuffle0": "100dd2d43b01e1d04abf87f0c4296affc9b3d40f876250598b6101990f673bd7",
+        "shuffle1": "e47b96889bc88dd2870c549b07c92cf5af00baa5cc99b22493f3605e9f078f7e",
+        "shuffle2": "fd38323fa9881e2d7ba74a7ec3d08948de7d1a4bde42031532907ef5cd788ecc"
+      },
+      "motor": {
+        "original": "dd766ff48bf1ab2292224998eca402616ba026216e71051f0c72f8f99f08349c",
+        "astra": "685bcfa8d0ab4ade26a3907d87ee43776426e3251e8652a574698a80d803b21c",
+        "shuffle0": "5f3a879dda4f3a42032f74af573ea94402f65710d7192f1505696d243857467c",
+        "shuffle1": "c82f14759a4ed15e1650f6e6a64aa969ac9e8e009192db3ae33282ca0e503cce",
+        "shuffle2": "b1a4bff8dc597ad39e7029c858392c3c2828bbf330c343822649f2df6f7cbb74"
+      }
+    },
+    "seeds": {
+      "sensor": [
+        3720,
+        3721,
+        3722,
+        3723,
+        3724,
+        3725,
+        3726,
+        3727,
+        3728,
+        3729,
+        3730,
+        3731
+      ],
+      "motor": [
+        3820,
+        3821,
+        3822,
+        3823,
+        3824,
+        3825,
+        3826,
+        3827,
+        3828,
+        3829,
+        3830,
+        3831
+      ]
+    },
+    "files": {
+      "al_sim.py": "22db430478566ce3309f2bc94d94a8c36325fa1f64c0e0629b1edfad639b6323",
+      "simrepair_lift.py": "e5901f5816d03bcae9b179ee548f88f525277633e8aa8766d87854e8bb9ccc7f",
+      "lift_cases.py": "ab08da7ba6646262c3f050943dd8d265a7476d04501275f8777ac41be1c7e05a"
+    },
+    "environment": "f8ad7d86e8f935af02b5ef6caee08fce7e4aa6cae43e20760630f170d5e07791"
+  },
+  "scores": {
+    "sensor": {
+      "original": [
+        6,
+        12
+      ],
+      "astra": [
+        12,
+        12
+      ],
+      "shuffle0": [
+        5,
+        12
+      ],
+      "shuffle1": [
+        2,
+        12
+      ],
+      "shuffle2": [
+        0,
+        12
+      ]
+    },
+    "motor": {
+      "original": [
+        0,
+        12
+      ],
+      "astra": [
+        12,
+        12
+      ],
+      "shuffle0": [
+        0,
+        12
+      ],
+      "shuffle1": [
+        0,
+        12
+      ],
+      "shuffle2": [
+        1,
+        1
+      ]
+    }
+  },
+  "report": "d46fb6ae6e7e5c0b497e2cf7124a7ca6ceeafac35f6d05979b67e65456efaa37",
+  "episodes": 240
+}
