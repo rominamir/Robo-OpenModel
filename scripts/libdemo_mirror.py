@@ -38,7 +38,7 @@ def main():
     stats=json.loads((D/"mirror/meta/stats.json").read_text())
     model=Path.home()/".cache/huggingface/hub/models--lerobot--smolvla_libero/snapshots"/MODEL
     checks={}
-    for path in model.glob("policy_*processor_step*.safetensors"):
+    for path in sorted(model.glob("policy_*processor_step*.safetensors")):
         stored=load_file(path)
         errors=[np.max(np.abs(stored[k+"."+stat]-stats[k][stat])) for k in ("action","observation.state") for stat in ("mean","std")]
         if not max(errors)<1e-6:
