@@ -4,6 +4,8 @@ Can one frozen Qwen checkpoint diagnose a robot failure, edit another network's 
 
 ## Current evidence
 
+[Causal localization and frozen Qwen transfer](docs/rewrite.md) found that the new editor generated six valid programs on six task and policy pairs with no examples in its prompt. It scored 33/36, compared with 34/36 unchanged and 35/36 for direct Astra. [Confirmation evidence](docs/rewrite-confirm.json)
+
 [SmolVLA repair on public LIBERO demonstrations](docs/libpatch.md) ran 204 episodes on three tasks and two checkpoints. A fixed padding edit scored 23/24 on paired tests. The original policies, direct Astra and base Qwen each scored 22/24. Neither revised Qwen checkpoint passed. [Programs and paired outcomes](docs/libpatch-results.json)
 
 [Yellow-block grasp reconstruction](docs/yellow-grasp.md) compares Astra and frozen Qwen editors with architecture-wide tensor programs, feedback and independent placement checks. No edit passed. The alternative SmolVLA checkpoint rarely reached the block. [Release audit](docs/grasp-release.md) · [Per-episode records](docs/yellow-results.json)
