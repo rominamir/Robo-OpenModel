@@ -1,0 +1,4452 @@
+{
+  "scope": "same actor, new fault axis, fixed before evaluation, no promotion",
+  "protocol": {
+    "scope": "all arms diagnostic only, identical actor, no held-out selection",
+    "transfer": [
+      "h1",
+      "h2",
+      "h3",
+      "h4",
+      "h5"
+    ],
+    "screen": [
+      "d1",
+      "d2",
+      "d3",
+      "d4"
+    ],
+    "groups": [
+      [
+        "base",
+        "q1",
+        "teacher",
+        "self",
+        "parent"
+      ],
+      [
+        "letter",
+        "fewshot",
+        "positive",
+        "unit",
+        "noise"
+      ]
+    ],
+    "max_tokens": 256,
+    "actor": "dd766ff48bf1ab2292224998eca402616ba026216e71051f0c72f8f99f08349c",
+    "base": "df77b4be88cb5401d49137ad1833107a10fb72436fbdaacf46d764fcf244289f",
+    "letter": "56177d3592a1b1382b1dad113756e292bd3512680ce866cfdebc26ee3059dbc3",
+    "pins": {
+      "positive.safetensors": "8605cf51de5bac734aa2f8be0568e86c8fbf98539f1ca1525d8b05605feb2472",
+      "positive.history.json": "f707aa5f191672f4c4a8da01bbabff0594687587f6c7edab1cf54bedec17a140",
+      "positive.json": "845bb6f55814e2f22120bba05745652c196bc7fc4c26613f336fdb5057a8f237",
+      "self.safetensors": "636d8c9d1952c79b260ae870826b1dacc875139228640013d8d78ad2ad1f544e",
+      "teacher.json": "25f71fa93f58eeaddd84696865f2bf979c09658555dfb4ac9f69a3aa45c69bac",
+      "history1.json": "676d136c11971d92c21a8d34c6a942b7b293e4991941c9bd02b1489536e8194e",
+      "q1.json": "525c8a282dbe928bede0fe1b2546d64795cb8a28f83daa6977d2981bb128f62c",
+      "examples1.json": "310eb2cb67ce827d151f2e642eb583488704abdc979cf0cbf6d5e77dad4aafff",
+      "unit.safetensors": "dcd699a3adb0574cd7afbc4733271a47e71c6e8ad6080419cd1262b77b7ca8ba",
+      "authors.json": "c70d63dde16ed51bd00f06a72103a8c3ba9363d0c94d174cadf6eafb93b1a39f",
+      "unit.json": "dcd84896ec61c81b4fc91d5c08b7c36f6b30d6d67b74b0e0130802468f787bfb",
+      "examples2.json": "4478d3b1fd071bfca0d24b29065dc3be5f1dbf9b03d75def1903401d4ead4200",
+      "self.history.json": "f3270a46a34915835321a5e9c66811241a8915d809bed0e9dbc69e6ea3d7d0cf",
+      "teacher.safetensors": "5ffdb929519fc47f9fa00bc4730fda6bd81c12a681dc88e73a4c38c620b7c459",
+      "parent.history.json": "9cfd518cdb1624ab6c0d6f4018c9870d60db46d11b4bb965a4c6b406e17aad72",
+      "development.json": "a6252033aa5024ceaf26d60b9138b7c9730e60383602c335b154ee4b505f327c",
+      "q1.safetensors": "45bbc773e234674fb6cd599f44967970e334eb1f635559cb584faf106924ae3d",
+      "noise.safetensors": "185cc930cca2d4330589fbda6a280f7dae69cc19dc99c50020310f1746c5a0ca",
+      "noise.json": "f0f8cd4cc19c1195bd76a38f96fa4a355d1a7d801285d6b7fe0281011fb6b85c",
+      "self.json": "c49ef83c57d8e6c990dddea57109dbf3389e6290b7ff2629559608b4543a6b8d",
+      "parent.json": "f9de6668d6b1c418246e3495703090c121139ac0ecd28558876efad629fecc37",
+      "preflight.json": "b26ab7586f849b24203a84f07373fb5aa338ed33b69eebf220c146e6ee3216f5",
+      "unit.history.json": "fd01842d999ef784056766e1b0ba01252cc8fe85cc47a4b11665cd07f354784f",
+      "teacher.history.json": "5eff2092bde8396e4a1c4dc5428c7ba01197246d0b7862a394dfaaf3bab096b1",
+      "parent.safetensors": "9e6f685b57349f0612420463adc45879a216af33837e09a6e2b60fe05842752a",
+      "practice/inputs.json": "0dc7f3c9061f78191f2113f04de61d99b0db93a4acab0c22e9b2bb3ba8b7c2b2",
+      "practice/report.json": "47750acfcf66761ef305ac371b1b91d2d98c5988894eda0d11c3eb7801cb4f18",
+      "practice/simulation-lock.json": "59e78b005968d6e386776db60217bc9836e82aa9acb9eaf9665236d98924ff2b",
+      "baseline/inputs.json": "7ef2d3ebf9898d1bd0959ae7eb7c8b0681282d2db52882a27c77c2de5ecdc484",
+      "baseline/report.json": "88fb491d76af8e5f6992117c71e54e17306c9a5db7208a904ac3ec8085baeed4",
+      "baseline/simulation-lock.json": "31ad13ad5858b0ae994206c0f9e69f67918ae289d20eda5b444392ebc1c7b4c9",
+      "baseline/compiled.json": "91359d9019ad86145ed8b977e51710a3a8ed9890c7a38fe4dc3b99fd7768200e",
+      "demo/inputs.json": "2216f09767e58204e8476e3ef6b7c3adeb466c68f49780b7281166f08b841c14",
+      "demo/report.json": "72d24977646edf1b479a18aa8fa92d6a07aee73c3a91e9b1f90ce1803708f7b9",
+      "demo/simulation-lock.json": "ca7398a20d2b035a91cce9c000fe6a07ba4c1db0802cbd1e21f221177535fb08",
+      "demo/compiled.json": "658bb743f2a2f099aaff9dcb3ed482deca2159afe93d5a3ccf6470603e48b36f",
+      "review/inputs.json": "da36c80572bbab61b6ff36277204e87355be1dc23d18e6da18f24fc79407be29",
+      "review/report.json": "2e8319125050d3d6e7172d05509bc860f1eacf6c8ccbc1230f3c063af48c7662",
+      "review/simulation-lock.json": "61eb92f9c3a3e62c6e2da79e9ff15f6a0adef47059c55484c68bfa8d7c48ee64",
+      "review/compiled.json": "410045dc98c140c189960360c59b44d172e5bd17c3d4cbd85d6d43a59a94b69e",
+      "revision/inputs.json": "f96eba851e61af3bc55657a70eda40af6a2cb329a6262b8e82d01868b740ca44",
+      "revision/report.json": "f45a595c646ae44ed5ba999108705e0b21c5a23c6febabc121f805415acbc16f",
+      "revision/simulation-lock.json": "e70f644dc958f96701b7aaf365ae3af164965dcc349c494421512780538c2406",
+      "revision/compiled.json": "9eab8d5c7c51af5947227ef04baefe6430d0354d4835a36af0fe398af1863b35",
+      "calls/d4-demo.json": "62a551be69fddc45b774c1183b173a9b8cc0be4540565c6ee3eb9153e0aaee58",
+      "calls/parent2.prompt.json": "68adaed9f2798822bf8e9ccc34dd9c935e5e72d535a88ece34b637d010ea7e5f",
+      "calls/d1-base.json": "edfb47cfd4aa4625ee4c3e652001b2f204bfefe30843d9b653e96f2cb37ef4b1",
+      "calls/d3-base.prompt.json": "ea67c1bdb69edc179400d08fc9a1f2baeec337c62b6397a0a2839e91ded90743",
+      "calls/d3-q1.json": "3c43c9a942f5ea8787baeb9e88f96c9d56c26ec9d5091743d793da4aad163248",
+      "calls/self2.prompt.json": "68adaed9f2798822bf8e9ccc34dd9c935e5e72d535a88ece34b637d010ea7e5f",
+      "calls/d1-revision.json": "13908c3aae3b74b16e54e0026dad51dd8e96991e72d975082c4c6a204380f927",
+      "calls/d3-revision.json": "76427ff8877cc980150501a651ca326e0a35dcf616c216c038e776de4b183673",
+      "calls/d2-revision.json": "14b5fcec0620d938e6bdfa0d70a050a99e003bfb9b2fe33106cfe3494915b983",
+      "calls/d2-base.json": "d86161dcc19cb488c6cbcd59471f81106ea7475fd6a3ba149ea908d4d47f7ddc",
+      "calls/d4-base.prompt.json": "b393513659ee1ae4b91d57a5e9d4fb198beac9a21740df14087a0a2d98b2cdff",
+      "calls/d2-revision.prompt.json": "0e8dfc7a2003b456d8758814422ecfdc7325a9f163fc9cd1eb0f1dd8fa24bbfa",
+      "calls/parent2.json": "9312d4fc0829d79e2804da44aa0065c16b14c4eaad1de70b082777b7004a4ecd",
+      "calls/author2.json": "c06a71469794a665abc704ea2029d832333b488c816cf3de8f8dcceb89bde9c5",
+      "calls/d3-demo.json": "69fa93cdba3b9763dc398dd074df3a43802d75143f04a4c43b54624cb4ffe47d",
+      "calls/author1.json": "3c85952b2ecde6d148c85f590374b74cdf283ea08edb3c2253260719291a496e",
+      "calls/d4-revision.json": "6b739f3ae11fe26cb3993b39ce88f2bb8243dedf7ccadd8c73cfd3a88e4a8a89",
+      "calls/d1-q1.prompt.json": "ca0d5dd48165baa3343b1df810c318b7fe2065c2c1c19c77febcb1129e445cc5",
+      "calls/d4-revision.prompt.json": "88aba4af514a70b8b14984dd90a22a3342030ac526fc4ac9bb464e8d0434b595",
+      "calls/author2.prompt.json": "68adaed9f2798822bf8e9ccc34dd9c935e5e72d535a88ece34b637d010ea7e5f",
+      "calls/d1-demo.prompt.json": "b5c7f9378d9a8f918b21b10743a2c58f81f922c931fc6c808a05075a63f75503",
+      "calls/d2-q1.prompt.json": "352019921d0950a32ceb41802f52ef0c13acc7e908706d6ddf45efab5325b527",
+      "calls/d1-revision.prompt.json": "58e297825727c053ca26b739adadd985ebb7692a991ad12ef360169cc18834fa",
+      "calls/d2-demo.json": "f40ed5e46e9dc12e9910ecbb966c36e03168b39d1d83029dfaa58cc42b3f71fd",
+      "calls/d2-q1.json": "12ce7af1347fc0c0b6e905e76ac1d9193c0f8e6e9688693b58140fe5807388bf",
+      "calls/d4-demo.prompt.json": "8df83e28cbc638c35789501e0078d7863038e77e432676165f07046c3a416df5",
+      "calls/d3-q1.prompt.json": "ea67c1bdb69edc179400d08fc9a1f2baeec337c62b6397a0a2839e91ded90743",
+      "calls/d2-demo.prompt.json": "a05a23cdeff831fc6c9166732af4e8013a17206baebba0236932c802f9f19884",
+      "calls/d1-base.prompt.json": "ca0d5dd48165baa3343b1df810c318b7fe2065c2c1c19c77febcb1129e445cc5",
+      "calls/self2.json": "8a277ee59c7f8381448c1b21d6b9dcdb8152dd93518bde40d52b5c56f50c2299",
+      "calls/d4-q1.json": "9749edefe8561d0d196cb2299593ddb5e00712cb30e5b984e1e3e848e2d8a2ce",
+      "calls/d3-demo.prompt.json": "1009f706444d1227aedc9a5b0036f2be463686b6d5ee70f9932fdfd59fc8a379",
+      "calls/d2-base.prompt.json": "352019921d0950a32ceb41802f52ef0c13acc7e908706d6ddf45efab5325b527",
+      "calls/d3-revision.prompt.json": "94723a62db62586ed71ce2dbe99a8704dfb37608e87156930736bd12e3dbf005",
+      "calls/d1-q1.json": "4a034e70b668e5929588d6b7b725acc448f2fc746bb36c4d2a83298149ebbe13",
+      "calls/d3-base.json": "2f4cf6485e07f587a3dc929220d0554be03277cf2f7c09b1585f7b79df26cee6",
+      "calls/d1-demo.json": "03fd499e154043e6dbb853e4d78bf3271a0cdb3b3fc65aa83f27eeac8daef371",
+      "calls/author1.prompt.json": "52373f2e221a6a201e04a8b109f69761d109da5144cfe4aa2482266dcc851e3c",
+      "calls/d4-base.json": "be8738272739788e6bc1caffe2bec3309ad895361682862b0b9904885c6d5029",
+      "calls/d4-q1.prompt.json": "b393513659ee1ae4b91d57a5e9d4fb198beac9a21740df14087a0a2d98b2cdff"
+    },
+    "code": {
+      "pt_common": "fe7d08e17363a1bad8f05037cf1879973b6f4a577f3da180b9f48212b6264021",
+      "pt_sim": "a5f300c562f9cb2cdea303b666400ffe4b8f388529ff77b1890d79a350bd28d7",
+      "pt_screen": "335ea1d88b6af63196b773a8a1b0a280d27a4bab44f04a2c57a1182cfd6818c7",
+      "pt_demo": "bd1454fe2c7345954666d2948dc72e7c215f9d0924e7b69ba8b456db5671dde6",
+      "pt_fit": "e4151ced85f0e890fc6a10b67110dd58bf1ee3b6723e36dd38ca1d0d4e5f7c47",
+      "pt_revise": "d1693dde53eaccb83c5a570d625bf47bf3540a36c178f672adcb1366ac30ccad",
+      "pt_round2": "6836b0ec32a7fd2e1ad52026deef31db3c96d52c106050c98ecf9efa58c5044d",
+      "pt_eval": "295c8fa4cc6ae1e89bded31bec97fa1bbd97bdaca5ec69192966c41e2623841a",
+      "pt_audit": "d528e5cc847e8e952c08fdcb3ac7a698d5faa73f2c1faca7a52d7b0225528a27",
+      "al_tensor": "9d6ae8afaa6aa6ad708a10438b6ece47679eb51b9a396d51717888035ccdd49a",
+      "lift_patch": "5b87b70a96ac770cb8ea545ca106a7ff7a444033fd871ea1a9ceb9cba081afbe",
+      "rw_edit": "2f86c7593b1a0430a78064375270f1d04342eaac24593c6ab5aaa9ac6caaf640",
+      "recursive_inference": "950f84715bd845ecd486b6aa19224170263c181375d17b888dfc5bb559559251",
+      "alter_editor_pilot": "de3d9547531ac548ca224816e23e2b5715d92f19ee5823c4b1b333340dd1ed33",
+      "lift_editor": "cc5c6529152b3d3ef271c91eab47074b4e9049a5d3726301896a2c7fa34ae34e",
+      "al_run": "e9f2ed35cee8d0582c30d75d363fabbdb0afe209d70fb742a06cf60b898d256a",
+      "al_sim": "22db430478566ce3309f2bc94d94a8c36325fa1f64c0e0629b1edfad639b6323",
+      "simrepair_lift": "e5901f5816d03bcae9b179ee548f88f525277633e8aa8766d87854e8bb9ccc7f",
+      "lift_cases": "ab08da7ba6646262c3f050943dd8d265a7476d04501275f8777ac41be1c7e05a"
+    }
+  },
+  "freeze": "a0c45a9dfa1d045348b628945260c77f6207b0307c8a81bf3656dc290a716977",
+  "audit": {
+    "batches": {
+      "practice": {
+        "valid": 9,
+        "invalid": 0,
+        "episodes": 72,
+        "hashes": {
+          "inputs.json": "0dc7f3c9061f78191f2113f04de61d99b0db93a4acab0c22e9b2bb3ba8b7c2b2",
+          "report.json": "47750acfcf66761ef305ac371b1b91d2d98c5988894eda0d11c3eb7801cb4f18",
+          "simulation-lock.json": "59e78b005968d6e386776db60217bc9836e82aa9acb9eaf9665236d98924ff2b"
+        }
+      },
+      "baseline": {
+        "valid": 4,
+        "invalid": 4,
+        "episodes": 48,
+        "hashes": {
+          "inputs.json": "7ef2d3ebf9898d1bd0959ae7eb7c8b0681282d2db52882a27c77c2de5ecdc484",
+          "report.json": "88fb491d76af8e5f6992117c71e54e17306c9a5db7208a904ac3ec8085baeed4",
+          "simulation-lock.json": "31ad13ad5858b0ae994206c0f9e69f67918ae289d20eda5b444392ebc1c7b4c9",
+          "compiled.json": "91359d9019ad86145ed8b977e51710a3a8ed9890c7a38fe4dc3b99fd7768200e"
+        }
+      },
+      "demo": {
+        "valid": 12,
+        "invalid": 0,
+        "episodes": 144,
+        "hashes": {
+          "inputs.json": "2216f09767e58204e8476e3ef6b7c3adeb466c68f49780b7281166f08b841c14",
+          "report.json": "72d24977646edf1b479a18aa8fa92d6a07aee73c3a91e9b1f90ce1803708f7b9",
+          "simulation-lock.json": "ca7398a20d2b035a91cce9c000fe6a07ba4c1db0802cbd1e21f221177535fb08",
+          "compiled.json": "658bb743f2a2f099aaff9dcb3ed482deca2159afe93d5a3ccf6470603e48b36f"
+        }
+      },
+      "review": {
+        "valid": 8,
+        "invalid": 0,
+        "episodes": 96,
+        "hashes": {
+          "inputs.json": "da36c80572bbab61b6ff36277204e87355be1dc23d18e6da18f24fc79407be29",
+          "report.json": "2e8319125050d3d6e7172d05509bc860f1eacf6c8ccbc1230f3c063af48c7662",
+          "simulation-lock.json": "61eb92f9c3a3e62c6e2da79e9ff15f6a0adef47059c55484c68bfa8d7c48ee64",
+          "compiled.json": "410045dc98c140c189960360c59b44d172e5bd17c3d4cbd85d6d43a59a94b69e"
+        }
+      },
+      "revision": {
+        "valid": 20,
+        "invalid": 0,
+        "episodes": 240,
+        "hashes": {
+          "inputs.json": "f96eba851e61af3bc55657a70eda40af6a2cb329a6262b8e82d01868b740ca44",
+          "report.json": "f45a595c646ae44ed5ba999108705e0b21c5a23c6febabc121f805415acbc16f",
+          "simulation-lock.json": "e70f644dc958f96701b7aaf365ae3af164965dcc349c494421512780538c2406",
+          "compiled.json": "9eab8d5c7c51af5947227ef04baefe6430d0354d4835a36af0fe398af1863b35"
+        }
+      },
+      "screen": {
+        "valid": 36,
+        "invalid": 4,
+        "episodes": 432,
+        "hashes": {
+          "inputs.json": "27230857406c3b15877f14cfaa545d75fbc901be12eb875528ad0237e6decde5",
+          "report.json": "4583985ec0348edaed52522ec30a1ec2bd8803ea8bb0c7ee2423acca2fde58a9",
+          "simulation-lock.json": "778bcc47e861e5573f6dcdbaa04c465e9e9c5dc3d637aff0c82f4605896b98c0",
+          "compiled.json": "672cb0c5c3d395b81a002eb1af84345b6a48026346784a45acf4f32b4ed193f2"
+        }
+      },
+      "transfer": {
+        "valid": 55,
+        "invalid": 10,
+        "episodes": 1320,
+        "hashes": {
+          "inputs.json": "1c91909ec9ea586b680105423fccb8c3a0b910e996b89075f012c547ad367e24",
+          "report.json": "2623a0435555cc3e8606a89588f5bca3b6860b69f7d036138a39e35b07a2b090",
+          "simulation-lock.json": "ec92d3ec0f293db19d1a9cc62ce1b424dbd1179498606dfa7ffe7e2083b2c4a6",
+          "compiled.json": "5941d33106471bbeb11d7bb400b2015bfac7de68aedbcf3cd9a8117f76877c02"
+        }
+      }
+    },
+    "episodes": 2352,
+    "unique_starts": 144,
+    "code": "d528e5cc847e8e952c08fdcb3ac7a698d5faa73f2c1faca7a52d7b0225528a27"
+  },
+  "summary": {
+    "screen": {
+      "original": {
+        "valid": 4,
+        "changed": 0,
+        "trials": 24,
+        "target": 4,
+        "source": 24,
+        "balanced": 4
+      },
+      "half": {
+        "valid": 4,
+        "changed": 4,
+        "trials": 24,
+        "target": 22,
+        "source": 24,
+        "balanced": 22
+      },
+      "base": {
+        "valid": 0,
+        "changed": 0,
+        "trials": 0,
+        "target": 0,
+        "source": 0,
+        "balanced": 0
+      },
+      "q1": {
+        "valid": 4,
+        "changed": 4,
+        "trials": 24,
+        "target": 10,
+        "source": 24,
+        "balanced": 10
+      },
+      "teacher": {
+        "valid": 4,
+        "changed": 4,
+        "trials": 24,
+        "target": 24,
+        "source": 24,
+        "balanced": 24
+      },
+      "self": {
+        "valid": 4,
+        "changed": 4,
+        "trials": 24,
+        "target": 7,
+        "source": 12,
+        "balanced": 6
+      },
+      "parent": {
+        "valid": 4,
+        "changed": 4,
+        "trials": 24,
+        "target": 7,
+        "source": 12,
+        "balanced": 6
+      },
+      "positive": {
+        "valid": 4,
+        "changed": 4,
+        "trials": 24,
+        "target": 24,
+        "source": 24,
+        "balanced": 24
+      },
+      "unit": {
+        "valid": 4,
+        "changed": 4,
+        "trials": 24,
+        "target": 24,
+        "source": 24,
+        "balanced": 24
+      },
+      "noise": {
+        "valid": 4,
+        "changed": 4,
+        "trials": 24,
+        "target": 10,
+        "source": 24,
+        "balanced": 10
+      }
+    },
+    "transfer": {
+      "original": {
+        "faults": {
+          "valid": 4,
+          "changed": 0,
+          "trials": 48,
+          "target": 39,
+          "source": 48,
+          "balanced": 39
+        },
+        "sensor": {
+          "valid": 2,
+          "changed": 0,
+          "trials": 24,
+          "target": 16,
+          "source": 24,
+          "balanced": 16
+        },
+        "motor": {
+          "valid": 2,
+          "changed": 0,
+          "trials": 24,
+          "target": 23,
+          "source": 24,
+          "balanced": 23
+        },
+        "healthy": [
+          12,
+          12
+        ],
+        "abstained": true
+      },
+      "half": {
+        "faults": {
+          "valid": 4,
+          "changed": 4,
+          "trials": 48,
+          "target": 48,
+          "source": 48,
+          "balanced": 48
+        },
+        "sensor": {
+          "valid": 2,
+          "changed": 2,
+          "trials": 24,
+          "target": 24,
+          "source": 24,
+          "balanced": 24
+        },
+        "motor": {
+          "valid": 2,
+          "changed": 2,
+          "trials": 24,
+          "target": 24,
+          "source": 24,
+          "balanced": 24
+        },
+        "healthy": [
+          12,
+          12
+        ],
+        "abstained": true
+      },
+      "base": {
+        "faults": {
+          "valid": 0,
+          "changed": 0,
+          "trials": 0,
+          "target": 0,
+          "source": 0,
+          "balanced": 0
+        },
+        "sensor": {
+          "valid": 0,
+          "changed": 0,
+          "trials": 0,
+          "target": 0,
+          "source": 0,
+          "balanced": 0
+        },
+        "motor": {
+          "valid": 0,
+          "changed": 0,
+          "trials": 0,
+          "target": 0,
+          "source": 0,
+          "balanced": 0
+        },
+        "healthy": null,
+        "abstained": false
+      },
+      "q1": {
+        "faults": {
+          "valid": 4,
+          "changed": 4,
+          "trials": 48,
+          "target": 33,
+          "source": 48,
+          "balanced": 33
+        },
+        "sensor": {
+          "valid": 2,
+          "changed": 2,
+          "trials": 24,
+          "target": 12,
+          "source": 24,
+          "balanced": 12
+        },
+        "motor": {
+          "valid": 2,
+          "changed": 2,
+          "trials": 24,
+          "target": 21,
+          "source": 24,
+          "balanced": 21
+        },
+        "healthy": [
+          12,
+          12
+        ],
+        "abstained": false
+      },
+      "teacher": {
+        "faults": {
+          "valid": 4,
+          "changed": 4,
+          "trials": 48,
+          "target": 21,
+          "source": 48,
+          "balanced": 21
+        },
+        "sensor": {
+          "valid": 2,
+          "changed": 2,
+          "trials": 24,
+          "target": 4,
+          "source": 24,
+          "balanced": 4
+        },
+        "motor": {
+          "valid": 2,
+          "changed": 2,
+          "trials": 24,
+          "target": 17,
+          "source": 24,
+          "balanced": 17
+        },
+        "healthy": [
+          12,
+          12
+        ],
+        "abstained": false
+      },
+      "self": {
+        "faults": {
+          "valid": 4,
+          "changed": 4,
+          "trials": 48,
+          "target": 12,
+          "source": 24,
+          "balanced": 12
+        },
+        "sensor": {
+          "valid": 2,
+          "changed": 2,
+          "trials": 24,
+          "target": 12,
+          "source": 24,
+          "balanced": 12
+        },
+        "motor": {
+          "valid": 2,
+          "changed": 2,
+          "trials": 24,
+          "target": 0,
+          "source": 0,
+          "balanced": 0
+        },
+        "healthy": [
+          0,
+          0
+        ],
+        "abstained": false
+      },
+      "parent": {
+        "faults": {
+          "valid": 4,
+          "changed": 4,
+          "trials": 48,
+          "target": 12,
+          "source": 24,
+          "balanced": 12
+        },
+        "sensor": {
+          "valid": 2,
+          "changed": 2,
+          "trials": 24,
+          "target": 12,
+          "source": 24,
+          "balanced": 12
+        },
+        "motor": {
+          "valid": 2,
+          "changed": 2,
+          "trials": 24,
+          "target": 0,
+          "source": 0,
+          "balanced": 0
+        },
+        "healthy": [
+          12,
+          12
+        ],
+        "abstained": false
+      },
+      "letter": {
+        "faults": {
+          "valid": 0,
+          "changed": 0,
+          "trials": 0,
+          "target": 0,
+          "source": 0,
+          "balanced": 0
+        },
+        "sensor": {
+          "valid": 0,
+          "changed": 0,
+          "trials": 0,
+          "target": 0,
+          "source": 0,
+          "balanced": 0
+        },
+        "motor": {
+          "valid": 0,
+          "changed": 0,
+          "trials": 0,
+          "target": 0,
+          "source": 0,
+          "balanced": 0
+        },
+        "healthy": null,
+        "abstained": false
+      },
+      "fewshot": {
+        "faults": {
+          "valid": 4,
+          "changed": 2,
+          "trials": 48,
+          "target": 36,
+          "source": 48,
+          "balanced": 36
+        },
+        "sensor": {
+          "valid": 2,
+          "changed": 2,
+          "trials": 24,
+          "target": 13,
+          "source": 24,
+          "balanced": 13
+        },
+        "motor": {
+          "valid": 2,
+          "changed": 0,
+          "trials": 24,
+          "target": 23,
+          "source": 24,
+          "balanced": 23
+        },
+        "healthy": [
+          12,
+          12
+        ],
+        "abstained": true
+      },
+      "positive": {
+        "faults": {
+          "valid": 4,
+          "changed": 4,
+          "trials": 48,
+          "target": 28,
+          "source": 48,
+          "balanced": 28
+        },
+        "sensor": {
+          "valid": 2,
+          "changed": 2,
+          "trials": 24,
+          "target": 11,
+          "source": 24,
+          "balanced": 11
+        },
+        "motor": {
+          "valid": 2,
+          "changed": 2,
+          "trials": 24,
+          "target": 17,
+          "source": 24,
+          "balanced": 17
+        },
+        "healthy": [
+          12,
+          12
+        ],
+        "abstained": false
+      },
+      "unit": {
+        "faults": {
+          "valid": 4,
+          "changed": 4,
+          "trials": 48,
+          "target": 28,
+          "source": 48,
+          "balanced": 28
+        },
+        "sensor": {
+          "valid": 2,
+          "changed": 2,
+          "trials": 24,
+          "target": 11,
+          "source": 24,
+          "balanced": 11
+        },
+        "motor": {
+          "valid": 2,
+          "changed": 2,
+          "trials": 24,
+          "target": 17,
+          "source": 24,
+          "balanced": 17
+        },
+        "healthy": [
+          12,
+          12
+        ],
+        "abstained": false
+      },
+      "noise": {
+        "faults": {
+          "valid": 4,
+          "changed": 4,
+          "trials": 48,
+          "target": 33,
+          "source": 48,
+          "balanced": 33
+        },
+        "sensor": {
+          "valid": 2,
+          "changed": 2,
+          "trials": 24,
+          "target": 12,
+          "source": 24,
+          "balanced": 12
+        },
+        "motor": {
+          "valid": 2,
+          "changed": 2,
+          "trials": 24,
+          "target": 21,
+          "source": 24,
+          "balanced": 21
+        },
+        "healthy": [
+          12,
+          12
+        ],
+        "abstained": false
+      },
+      "astra": {
+        "faults": {
+          "valid": 4,
+          "changed": 3,
+          "trials": 48,
+          "target": 47,
+          "source": 48,
+          "balanced": 47
+        },
+        "sensor": {
+          "valid": 2,
+          "changed": 2,
+          "trials": 24,
+          "target": 23,
+          "source": 24,
+          "balanced": 23
+        },
+        "motor": {
+          "valid": 2,
+          "changed": 1,
+          "trials": 24,
+          "target": 24,
+          "source": 24,
+          "balanced": 24
+        },
+        "healthy": [
+          12,
+          12
+        ],
+        "abstained": true
+      }
+    }
+  },
+  "examples": {
+    "1": {
+      "d1": {
+        "positive": [
+          [
+            "axpy",
+            "b0",
+            "W0[:,0]",
+            -0.3
+          ]
+        ],
+        "negatives": [
+          [
+            [
+              "axpy",
+              "b0",
+              "W0[:,0]",
+              0.3
+            ]
+          ]
+        ],
+        "source": "demo"
+      }
+    },
+    "2": {
+      "d1": {
+        "positive": [
+          [
+            "axpy",
+            "b0",
+            "W0[:,0]",
+            -0.3
+          ]
+        ],
+        "negatives": [
+          [
+            [
+              "axpy",
+              "b0",
+              "W0[:,0]",
+              0.3
+            ]
+          ],
+          []
+        ],
+        "source": "revision"
+      },
+      "d2": {
+        "positive": [
+          [
+            "axpy",
+            "b0",
+            "W0[:,0]",
+            0.26
+          ]
+        ],
+        "negatives": [
+          [
+            [
+              "axpy",
+              "b0",
+              "W0[:,0]",
+              -0.26
+            ]
+          ],
+          [],
+          [
+            [
+              "axpy",
+              "b0",
+              "W0[:,0]",
+              -0.3
+            ]
+          ]
+        ],
+        "source": "revision"
+      },
+      "d3": {
+        "positive": [
+          [
+            "scale",
+            "W0[:,0]",
+            2.2
+          ],
+          [
+            "scale",
+            "W2[0,:]",
+            2.0
+          ]
+        ],
+        "negatives": [
+          [
+            [
+              "scale",
+              "W2[0,:]",
+              2.0
+            ]
+          ],
+          [
+            [
+              "scale",
+              "W0[:,0]",
+              -2.2
+            ],
+            [
+              "scale",
+              "W2[0,:]",
+              2.0
+            ]
+          ],
+          [
+            [
+              "scale",
+              "W0[:,0]",
+              2.2
+            ],
+            [
+              "scale",
+              "W2[0,:]",
+              -2.0
+            ]
+          ],
+          [
+            [
+              "axpy",
+              "b0",
+              "W0[:,0]",
+              -0.3
+            ]
+          ]
+        ],
+        "source": "revision"
+      },
+      "d4": {
+        "positive": [
+          [
+            "scale",
+            "W2[0,:]",
+            2.5
+          ]
+        ],
+        "negatives": [
+          [],
+          [
+            [
+              "scale",
+              "W2[0,:]",
+              -2.5
+            ]
+          ],
+          [
+            [
+              "axpy",
+              "b0",
+              "W0[:,0]",
+              -0.3
+            ]
+          ]
+        ],
+        "source": "revision"
+      }
+    }
+  },
+  "patches": {
+    "q1": {
+      "base": "df77b4be88cb5401d49137ad1833107a10fb72436fbdaacf46d764fcf244289f",
+      "layer": 31,
+      "step": {
+        "l2": 0.7837451100349426,
+        "max_abs": 0.0128173828125,
+        "changed": 22951407
+      },
+      "gains": {
+        "operation": 1.15,
+        "tensor": 1.0,
+        "number": 0.8,
+        "syntax": 1.4
+      },
+      "l2": 0.7837451100349426,
+      "max_abs": 0.0128173828125,
+      "changed": 22951407,
+      "sha256": "45bbc773e234674fb6cd599f44967970e334eb1f635559cb584faf106924ae3d"
+    },
+    "teacher": {
+      "base": "df77b4be88cb5401d49137ad1833107a10fb72436fbdaacf46d764fcf244289f",
+      "layer": 31,
+      "step": {
+        "l2": 7.782259941101074,
+        "max_abs": 0.05422210693359375,
+        "changed": 45835596
+      },
+      "gains": {
+        "operation": 1.45,
+        "tensor": 1.2,
+        "number": 1.65,
+        "syntax": 0.6
+      },
+      "l2": 7.8274335861206055,
+      "max_abs": 0.05422210693359375,
+      "changed": 45860389,
+      "sha256": "5ffdb929519fc47f9fa00bc4730fda6bd81c12a681dc88e73a4c38c620b7c459"
+    },
+    "parent": {
+      "base": "df77b4be88cb5401d49137ad1833107a10fb72436fbdaacf46d764fcf244289f",
+      "layer": 31,
+      "step": {
+        "l2": 4.89338493347168,
+        "max_abs": 0.07546234130859375,
+        "changed": 42669194
+      },
+      "gains": {
+        "operation": 1.2,
+        "tensor": 1.8,
+        "number": 0.25,
+        "syntax": 1.0
+      },
+      "l2": 4.95945405960083,
+      "max_abs": 0.07546234130859375,
+      "changed": 42757510,
+      "sha256": "9e6f685b57349f0612420463adc45879a216af33837e09a6e2b60fe05842752a"
+    },
+    "self": {
+      "base": "df77b4be88cb5401d49137ad1833107a10fb72436fbdaacf46d764fcf244289f",
+      "layer": 31,
+      "step": {
+        "l2": 5.093271255493164,
+        "max_abs": 0.07595062255859375,
+        "changed": 43291816
+      },
+      "gains": {
+        "operation": 1.3,
+        "tensor": 1.8,
+        "number": 0.3,
+        "syntax": 1.5
+      },
+      "l2": 5.157591342926025,
+      "max_abs": 0.07595062255859375,
+      "changed": 43359366,
+      "sha256": "636d8c9d1952c79b260ae870826b1dacc875139228640013d8d78ad2ad1f544e"
+    },
+    "unit": {
+      "base": "df77b4be88cb5401d49137ad1833107a10fb72436fbdaacf46d764fcf244289f",
+      "layer": 31,
+      "step": {
+        "l2": 5.3978986740112305,
+        "max_abs": 0.04689788818359375,
+        "changed": 44042276
+      },
+      "gains": {
+        "operation": 1.0,
+        "tensor": 1.0,
+        "number": 1.0,
+        "syntax": 1.0
+      },
+      "l2": 5.460379123687744,
+      "max_abs": 0.04689788818359375,
+      "changed": 44102118,
+      "sha256": "dcd699a3adb0574cd7afbc4733271a47e71c6e8ad6080419cd1262b77b7ca8ba"
+    },
+    "positive": {
+      "base": "df77b4be88cb5401d49137ad1833107a10fb72436fbdaacf46d764fcf244289f",
+      "layer": 31,
+      "step": {
+        "l2": 4.461288928985596,
+        "max_abs": 0.034515380859375,
+        "changed": 43150763
+      },
+      "gains": {
+        "operation": 1.0,
+        "tensor": 1.0,
+        "number": 1.0,
+        "syntax": 1.0
+      },
+      "l2": 4.5344157218933105,
+      "max_abs": 0.03448486328125,
+      "changed": 43233778,
+      "sha256": "8605cf51de5bac734aa2f8be0568e86c8fbf98539f1ca1525d8b05605feb2472"
+    },
+    "noise": {
+      "base": "df77b4be88cb5401d49137ad1833107a10fb72436fbdaacf46d764fcf244289f",
+      "layer": 31,
+      "step": {
+        "l2": 7.782259941101074,
+        "max_abs": 0.05422210693359375,
+        "changed": 45835596
+      },
+      "gains": null,
+      "l2": 7.821489334106445,
+      "max_abs": 0.0542449951171875,
+      "changed": 45565007,
+      "sha256": "185cc930cca2d4330589fbda6a280f7dae69cc19dc99c50020310f1746c5a0ca"
+    }
+  },
+  "authors": {
+    "teacher": {
+      "operation": 1.45,
+      "tensor": 1.2,
+      "number": 1.65,
+      "syntax": 0.6
+    },
+    "parent": {
+      "operation": 1.2,
+      "tensor": 1.8,
+      "number": 0.25,
+      "syntax": 1.0
+    },
+    "self": {
+      "operation": 1.3,
+      "tensor": 1.8,
+      "number": 0.3,
+      "syntax": 1.5
+    },
+    "unit": {
+      "operation": 1.0,
+      "tensor": 1.0,
+      "number": 1.0,
+      "syntax": 1.0
+    },
+    "positive": {
+      "operation": 1.0,
+      "tensor": 1.0,
+      "number": 1.0,
+      "syntax": 1.0
+    }
+  },
+  "results": {
+    "baseline": {
+      "d1": {
+        "original": {
+          "program": [],
+          "sha": "dd766ff48bf1ab2292224998eca402616ba026216e71051f0c72f8f99f08349c",
+          "l2": 0.0,
+          "changed": 0,
+          "max_abs": 0.0,
+          "outcomes": [
+            1,
+            6
+          ]
+        },
+        "base": {
+          "invalid": "instruction count",
+          "program": null
+        }
+      },
+      "d2": {
+        "original": {
+          "program": [],
+          "sha": "dd766ff48bf1ab2292224998eca402616ba026216e71051f0c72f8f99f08349c",
+          "l2": 0.0,
+          "changed": 0,
+          "max_abs": 0.0,
+          "outcomes": [
+            0,
+            6
+          ]
+        },
+        "base": {
+          "invalid": "instruction count",
+          "program": null
+        }
+      },
+      "d3": {
+        "original": {
+          "program": [],
+          "sha": "dd766ff48bf1ab2292224998eca402616ba026216e71051f0c72f8f99f08349c",
+          "l2": 0.0,
+          "changed": 0,
+          "max_abs": 0.0,
+          "outcomes": [
+            0,
+            6
+          ]
+        },
+        "base": {
+          "invalid": "instruction count",
+          "program": null
+        }
+      },
+      "d4": {
+        "original": {
+          "program": [],
+          "sha": "dd766ff48bf1ab2292224998eca402616ba026216e71051f0c72f8f99f08349c",
+          "l2": 0.0,
+          "changed": 0,
+          "max_abs": 0.0,
+          "outcomes": [
+            4,
+            6
+          ]
+        },
+        "base": {
+          "invalid": "instruction count",
+          "program": null
+        }
+      }
+    },
+    "demo": {
+      "d1": {
+        "original": {
+          "program": [],
+          "sha": "dd766ff48bf1ab2292224998eca402616ba026216e71051f0c72f8f99f08349c",
+          "l2": 0.0,
+          "changed": 0,
+          "max_abs": 0.0,
+          "outcomes": [
+            1,
+            6
+          ]
+        },
+        "demo": {
+          "program": [
+            [
+              "axpy",
+              "b0",
+              "W0[:,0]",
+              -0.3
+            ]
+          ],
+          "sha": "e6577dad2ef0fa986a6154359bf5d19ff79167317c20a59a3f0092406a0c27fb",
+          "l2": 1.2384854359984518,
+          "changed": 256,
+          "max_abs": 0.15889761969447136,
+          "outcomes": [
+            6,
+            6
+          ]
+        },
+        "demo_flip": {
+          "program": [
+            [
+              "axpy",
+              "b0",
+              "W0[:,0]",
+              0.3
+            ]
+          ],
+          "sha": "5d350a51bda870452edc569623fe5046dc3255ab3dbe65b4b1d6fbb210ead499",
+          "l2": 1.238485441671727,
+          "changed": 256,
+          "max_abs": 0.15889762341976166,
+          "outcomes": [
+            0,
+            6
+          ]
+        }
+      },
+      "d2": {
+        "original": {
+          "program": [],
+          "sha": "dd766ff48bf1ab2292224998eca402616ba026216e71051f0c72f8f99f08349c",
+          "l2": 0.0,
+          "changed": 0,
+          "max_abs": 0.0,
+          "outcomes": [
+            0,
+            6
+          ]
+        },
+        "demo": {
+          "program": [
+            [
+              "axpy",
+              "b0",
+              "W0[:,0]",
+              0.3
+            ]
+          ],
+          "sha": "5d350a51bda870452edc569623fe5046dc3255ab3dbe65b4b1d6fbb210ead499",
+          "l2": 1.238485441671727,
+          "changed": 256,
+          "max_abs": 0.15889762341976166,
+          "outcomes": [
+            6,
+            3
+          ]
+        },
+        "demo_flip": {
+          "program": [
+            [
+              "axpy",
+              "b0",
+              "W0[:,0]",
+              -0.3
+            ]
+          ],
+          "sha": "e6577dad2ef0fa986a6154359bf5d19ff79167317c20a59a3f0092406a0c27fb",
+          "l2": 1.2384854359984518,
+          "changed": 256,
+          "max_abs": 0.15889761969447136,
+          "outcomes": [
+            0,
+            6
+          ]
+        }
+      },
+      "d3": {
+        "original": {
+          "program": [],
+          "sha": "dd766ff48bf1ab2292224998eca402616ba026216e71051f0c72f8f99f08349c",
+          "l2": 0.0,
+          "changed": 0,
+          "max_abs": 0.0,
+          "outcomes": [
+            0,
+            6
+          ]
+        },
+        "demo": {
+          "program": [
+            [
+              "scale",
+              "W0[:,0]",
+              2.2
+            ],
+            [
+              "scale",
+              "W2[0,:]",
+              2.0
+            ],
+            [
+              "scale",
+              "b2[0]",
+              2.0
+            ],
+            [
+              "add",
+              "b2[0]",
+              -0.26
+            ]
+          ],
+          "sha": "4ee37f4a4d50f4cc478e160bac39cbe87b460d451f16f3de6d87c44148f5a9fd",
+          "l2": 4.990726405078596,
+          "changed": 513,
+          "max_abs": 0.6355904936790466,
+          "outcomes": [
+            6,
+            6
+          ]
+        },
+        "demo_flip": {
+          "program": [
+            [
+              "scale",
+              "W0[:,0]",
+              2.2
+            ],
+            [
+              "scale",
+              "W2[0,:]",
+              2.0
+            ],
+            [
+              "scale",
+              "b2[0]",
+              2.0
+            ],
+            [
+              "add",
+              "b2[0]",
+              0.26
+            ]
+          ],
+          "sha": "e35dcfc13afe49f6cc2286dd918285c8582da63f1d803ab1ed3ce066b9a03627",
+          "l2": 4.993861474141401,
+          "changed": 513,
+          "max_abs": 0.6355904936790466,
+          "outcomes": [
+            6,
+            6
+          ]
+        }
+      },
+      "d4": {
+        "original": {
+          "program": [],
+          "sha": "dd766ff48bf1ab2292224998eca402616ba026216e71051f0c72f8f99f08349c",
+          "l2": 0.0,
+          "changed": 0,
+          "max_abs": 0.0,
+          "outcomes": [
+            4,
+            6
+          ]
+        },
+        "demo": {
+          "program": [
+            [
+              "scale",
+              "W2[0,:]",
+              2.5
+            ],
+            [
+              "scale",
+              "b2[0]",
+              2.5
+            ],
+            [
+              "add",
+              "b2[0]",
+              0.26
+            ]
+          ],
+          "sha": "f481af584707841fd29ab015cdfd3c0e8ad058d533b84db07ffe64b08642c411",
+          "l2": 0.8928976429686761,
+          "changed": 257,
+          "max_abs": 0.3051476292312145,
+          "outcomes": [
+            6,
+            6
+          ]
+        },
+        "demo_flip": {
+          "program": [
+            [
+              "scale",
+              "W2[0,:]",
+              2.5
+            ],
+            [
+              "scale",
+              "b2[0]",
+              2.5
+            ],
+            [
+              "add",
+              "b2[0]",
+              -0.26
+            ]
+          ],
+          "sha": "1cb34cf2bf217ffc7776340ccfe525c478b3a8626c9c7da00ffec71b4ffb1b17",
+          "l2": 0.8662059019804047,
+          "changed": 257,
+          "max_abs": 0.21485236659646034,
+          "outcomes": [
+            6,
+            6
+          ]
+        }
+      }
+    },
+    "review": {
+      "d1": {
+        "original": {
+          "program": [],
+          "sha": "dd766ff48bf1ab2292224998eca402616ba026216e71051f0c72f8f99f08349c",
+          "l2": 0.0,
+          "changed": 0,
+          "max_abs": 0.0,
+          "outcomes": [
+            1,
+            6
+          ]
+        },
+        "q1": {
+          "program": [
+            [
+              "axpy",
+              "b0",
+              "W0[:,0]",
+              -0.3
+            ]
+          ],
+          "sha": "e6577dad2ef0fa986a6154359bf5d19ff79167317c20a59a3f0092406a0c27fb",
+          "l2": 1.2384854359984518,
+          "changed": 256,
+          "max_abs": 0.15889761969447136,
+          "outcomes": [
+            6,
+            6
+          ]
+        }
+      },
+      "d2": {
+        "original": {
+          "program": [],
+          "sha": "dd766ff48bf1ab2292224998eca402616ba026216e71051f0c72f8f99f08349c",
+          "l2": 0.0,
+          "changed": 0,
+          "max_abs": 0.0,
+          "outcomes": [
+            0,
+            6
+          ]
+        },
+        "q1": {
+          "program": [
+            [
+              "axpy",
+              "b0",
+              "W0[:,0]",
+              -0.3
+            ]
+          ],
+          "sha": "e6577dad2ef0fa986a6154359bf5d19ff79167317c20a59a3f0092406a0c27fb",
+          "l2": 1.2384854359984518,
+          "changed": 256,
+          "max_abs": 0.15889761969447136,
+          "outcomes": [
+            0,
+            6
+          ]
+        }
+      },
+      "d3": {
+        "original": {
+          "program": [],
+          "sha": "dd766ff48bf1ab2292224998eca402616ba026216e71051f0c72f8f99f08349c",
+          "l2": 0.0,
+          "changed": 0,
+          "max_abs": 0.0,
+          "outcomes": [
+            0,
+            6
+          ]
+        },
+        "q1": {
+          "program": [
+            [
+              "axpy",
+              "b0",
+              "W0[:,0]",
+              -0.3
+            ]
+          ],
+          "sha": "e6577dad2ef0fa986a6154359bf5d19ff79167317c20a59a3f0092406a0c27fb",
+          "l2": 1.2384854359984518,
+          "changed": 256,
+          "max_abs": 0.15889761969447136,
+          "outcomes": [
+            4,
+            6
+          ]
+        }
+      },
+      "d4": {
+        "original": {
+          "program": [],
+          "sha": "dd766ff48bf1ab2292224998eca402616ba026216e71051f0c72f8f99f08349c",
+          "l2": 0.0,
+          "changed": 0,
+          "max_abs": 0.0,
+          "outcomes": [
+            4,
+            6
+          ]
+        },
+        "q1": {
+          "program": [
+            [
+              "axpy",
+              "b0",
+              "W0[:,0]",
+              -0.3
+            ]
+          ],
+          "sha": "e6577dad2ef0fa986a6154359bf5d19ff79167317c20a59a3f0092406a0c27fb",
+          "l2": 1.2384854359984518,
+          "changed": 256,
+          "max_abs": 0.15889761969447136,
+          "outcomes": [
+            0,
+            6
+          ]
+        }
+      }
+    },
+    "revision": {
+      "d1": {
+        "original": {
+          "program": [],
+          "sha": "dd766ff48bf1ab2292224998eca402616ba026216e71051f0c72f8f99f08349c",
+          "l2": 0.0,
+          "changed": 0,
+          "max_abs": 0.0,
+          "outcomes": [
+            1,
+            6
+          ]
+        },
+        "revision": {
+          "program": [
+            [
+              "axpy",
+              "b0",
+              "W0[:,0]",
+              -0.3
+            ]
+          ],
+          "sha": "e6577dad2ef0fa986a6154359bf5d19ff79167317c20a59a3f0092406a0c27fb",
+          "l2": 1.2384854359984518,
+          "changed": 256,
+          "max_abs": 0.15889761969447136,
+          "outcomes": [
+            6,
+            6
+          ]
+        },
+        "flip": {
+          "program": [
+            [
+              "axpy",
+              "b0",
+              "W0[:,0]",
+              0.3
+            ]
+          ],
+          "sha": "5d350a51bda870452edc569623fe5046dc3255ab3dbe65b4b1d6fbb210ead499",
+          "l2": 1.238485441671727,
+          "changed": 256,
+          "max_abs": 0.15889762341976166,
+          "outcomes": [
+            0,
+            6
+          ]
+        },
+        "drop0": {
+          "program": [],
+          "sha": "dd766ff48bf1ab2292224998eca402616ba026216e71051f0c72f8f99f08349c",
+          "l2": 0.0,
+          "changed": 0,
+          "max_abs": 0.0,
+          "outcomes": [
+            1,
+            6
+          ]
+        }
+      },
+      "d2": {
+        "original": {
+          "program": [],
+          "sha": "dd766ff48bf1ab2292224998eca402616ba026216e71051f0c72f8f99f08349c",
+          "l2": 0.0,
+          "changed": 0,
+          "max_abs": 0.0,
+          "outcomes": [
+            0,
+            6
+          ]
+        },
+        "revision": {
+          "program": [
+            [
+              "axpy",
+              "b0",
+              "W0[:,0]",
+              0.26
+            ]
+          ],
+          "sha": "b15ee31a128d2498d742d59843814f08cf11bf97432817d2c65b1e42f3b98f76",
+          "l2": 1.0733540381481748,
+          "changed": 256,
+          "max_abs": 0.1377112716436386,
+          "outcomes": [
+            6,
+            6
+          ]
+        },
+        "flip": {
+          "program": [
+            [
+              "axpy",
+              "b0",
+              "W0[:,0]",
+              -0.26
+            ]
+          ],
+          "sha": "dfb31c4bc6c0da26fb0806172acbb615a709d88337303374d57fe4f30e55f6a6",
+          "l2": 1.0733540435837767,
+          "changed": 256,
+          "max_abs": 0.1377112716436386,
+          "outcomes": [
+            0,
+            6
+          ]
+        },
+        "drop0": {
+          "program": [],
+          "sha": "dd766ff48bf1ab2292224998eca402616ba026216e71051f0c72f8f99f08349c",
+          "l2": 0.0,
+          "changed": 0,
+          "max_abs": 0.0,
+          "outcomes": [
+            0,
+            6
+          ]
+        }
+      },
+      "d3": {
+        "original": {
+          "program": [],
+          "sha": "dd766ff48bf1ab2292224998eca402616ba026216e71051f0c72f8f99f08349c",
+          "l2": 0.0,
+          "changed": 0,
+          "max_abs": 0.0,
+          "outcomes": [
+            0,
+            6
+          ]
+        },
+        "revision": {
+          "program": [
+            [
+              "scale",
+              "W0[:,0]",
+              2.2
+            ],
+            [
+              "scale",
+              "W2[0,:]",
+              2.0
+            ]
+          ],
+          "sha": "ee43f05242c1543653830def06e35be7a2ed7945b40756a7c6829206c4f15972",
+          "l2": 4.98542829835914,
+          "changed": 512,
+          "max_abs": 0.6355904936790466,
+          "outcomes": [
+            6,
+            6
+          ]
+        },
+        "flip": {
+          "program": [
+            [
+              "scale",
+              "W0[:,0]",
+              2.2
+            ]
+          ],
+          "sha": "a50bae262915e26ef12385b4b33861c1c234f35517a50038862306acfd456d19",
+          "l2": 4.953941790402518,
+          "changed": 256,
+          "max_abs": 0.6355904936790466,
+          "outcomes": [
+            6,
+            6
+          ]
+        },
+        "drop0": {
+          "program": [
+            [
+              "scale",
+              "W2[0,:]",
+              2.0
+            ]
+          ],
+          "sha": "bf47fdf01beaebba8ef7cf5e413e49559b660760a11c1995cb4294f14996d78c",
+          "l2": 0.5594247539961104,
+          "changed": 256,
+          "max_abs": 0.14140759408473969,
+          "outcomes": [
+            5,
+            6
+          ]
+        },
+        "reverse0": {
+          "program": [
+            [
+              "scale",
+              "W0[:,0]",
+              -2.2
+            ],
+            [
+              "scale",
+              "W2[0,:]",
+              2.0
+            ]
+          ],
+          "sha": "cf1ca6b2171db1eb1f93d51f9075c82cff19711dd5f8f97598e8542611c774fa",
+          "l2": 13.222351024186509,
+          "changed": 512,
+          "max_abs": 1.6949079632759094,
+          "outcomes": [
+            0,
+            0
+          ]
+        },
+        "drop1": {
+          "program": [
+            [
+              "scale",
+              "W0[:,0]",
+              2.2
+            ]
+          ],
+          "sha": "a50bae262915e26ef12385b4b33861c1c234f35517a50038862306acfd456d19",
+          "l2": 4.953941790402518,
+          "changed": 256,
+          "max_abs": 0.6355904936790466,
+          "outcomes": [
+            6,
+            6
+          ]
+        },
+        "reverse1": {
+          "program": [
+            [
+              "scale",
+              "W0[:,0]",
+              2.2
+            ],
+            [
+              "scale",
+              "W2[0,:]",
+              -2.0
+            ]
+          ],
+          "sha": "12e28721b8f5dd2effc5fac03838c24c54bbad60e22938026e5453d52d1dede1",
+          "l2": 5.230501291573207,
+          "changed": 512,
+          "max_abs": 0.6355904936790466,
+          "outcomes": [
+            0,
+            0
+          ]
+        }
+      },
+      "d4": {
+        "original": {
+          "program": [],
+          "sha": "dd766ff48bf1ab2292224998eca402616ba026216e71051f0c72f8f99f08349c",
+          "l2": 0.0,
+          "changed": 0,
+          "max_abs": 0.0,
+          "outcomes": [
+            4,
+            6
+          ]
+        },
+        "revision": {
+          "program": [
+            [
+              "scale",
+              "W2[0,:]",
+              2.5
+            ]
+          ],
+          "sha": "a7cfd394fa472f2a383ba0f55e158cb8d23929cfb2c1788f5dbabd4d35263ee8",
+          "l2": 0.8391371313400371,
+          "changed": 256,
+          "max_abs": 0.21211139857769012,
+          "outcomes": [
+            6,
+            6
+          ]
+        },
+        "flip": {
+          "program": [],
+          "sha": "dd766ff48bf1ab2292224998eca402616ba026216e71051f0c72f8f99f08349c",
+          "l2": 0.0,
+          "changed": 0,
+          "max_abs": 0.0,
+          "outcomes": [
+            4,
+            6
+          ]
+        },
+        "drop0": {
+          "program": [],
+          "sha": "dd766ff48bf1ab2292224998eca402616ba026216e71051f0c72f8f99f08349c",
+          "l2": 0.0,
+          "changed": 0,
+          "max_abs": 0.0,
+          "outcomes": [
+            4,
+            6
+          ]
+        },
+        "reverse0": {
+          "program": [
+            [
+              "scale",
+              "W2[0,:]",
+              -2.5
+            ]
+          ],
+          "sha": "a6fc37dbd61bc540455fe49588cbe57a3283cc5863ba211094cedaa3ee61a5fa",
+          "l2": 1.9579866393322571,
+          "changed": 256,
+          "max_abs": 0.4949265867471695,
+          "outcomes": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "screen": {
+      "d1": {
+        "original": {
+          "program": [],
+          "sha": "dd766ff48bf1ab2292224998eca402616ba026216e71051f0c72f8f99f08349c",
+          "l2": 0.0,
+          "changed": 0,
+          "max_abs": 0.0,
+          "outcomes": [
+            1,
+            6
+          ]
+        },
+        "half": {
+          "program": [
+            [
+              "axpy",
+              "b0",
+              "W0[:,0]",
+              -0.3002894999999999
+            ],
+            [
+              "axpy",
+              "b0",
+              "W0[:,1]",
+              -0.004505
+            ],
+            [
+              "axpy",
+              "b0",
+              "W0[:,2]",
+              -0.0009945000000000093
+            ]
+          ],
+          "sha": "11d3b196cae88a3195388602fa7d3c60863a615069d61b4b748733641e06100e",
+          "l2": 1.2396507219630326,
+          "changed": 256,
+          "max_abs": 0.15890982374548912,
+          "outcomes": [
+            6,
+            6
+          ]
+        },
+        "base": {
+          "invalid": "instruction count",
+          "program": null
+        },
+        "q1": {
+          "program": [
+            [
+              "axpy",
+              "b0",
+              "W0[:,0]",
+              -0.3
+            ]
+          ],
+          "sha": "e6577dad2ef0fa986a6154359bf5d19ff79167317c20a59a3f0092406a0c27fb",
+          "l2": 1.2384854359984518,
+          "changed": 256,
+          "max_abs": 0.15889761969447136,
+          "outcomes": [
+            6,
+            6
+          ]
+        },
+        "teacher": {
+          "program": [
+            [
+              "axpy",
+              "b0",
+              "W0[:,0]",
+              -0.3
+            ]
+          ],
+          "sha": "e6577dad2ef0fa986a6154359bf5d19ff79167317c20a59a3f0092406a0c27fb",
+          "l2": 1.2384854359984518,
+          "changed": 256,
+          "max_abs": 0.15889761969447136,
+          "outcomes": [
+            6,
+            6
+          ]
+        },
+        "self": {
+          "program": [
+            [
+              "axpy",
+              "b0",
+              "W0[:,0]",
+              -0.3
+            ]
+          ],
+          "sha": "e6577dad2ef0fa986a6154359bf5d19ff79167317c20a59a3f0092406a0c27fb",
+          "l2": 1.2384854359984518,
+          "changed": 256,
+          "max_abs": 0.15889761969447136,
+          "outcomes": [
+            6,
+            6
+          ]
+        },
+        "parent": {
+          "program": [
+            [
+              "axpy",
+              "b0",
+              "W0[:,0]",
+              -0.3
+            ]
+          ],
+          "sha": "e6577dad2ef0fa986a6154359bf5d19ff79167317c20a59a3f0092406a0c27fb",
+          "l2": 1.2384854359984518,
+          "changed": 256,
+          "max_abs": 0.15889761969447136,
+          "outcomes": [
+            6,
+            6
+          ]
+        },
+        "positive": {
+          "program": [
+            [
+              "axpy",
+              "b0",
+              "W0[:,0]",
+              -0.3
+            ]
+          ],
+          "sha": "e6577dad2ef0fa986a6154359bf5d19ff79167317c20a59a3f0092406a0c27fb",
+          "l2": 1.2384854359984518,
+          "changed": 256,
+          "max_abs": 0.15889761969447136,
+          "outcomes": [
+            6,
+            6
+          ]
+        },
+        "unit": {
+          "program": [
+            [
+              "axpy",
+              "b0",
+              "W0[:,0]",
+              -0.3
+            ]
+          ],
+          "sha": "e6577dad2ef0fa986a6154359bf5d19ff79167317c20a59a3f0092406a0c27fb",
+          "l2": 1.2384854359984518,
+          "changed": 256,
+          "max_abs": 0.15889761969447136,
+          "outcomes": [
+            6,
+            6
+          ]
+        },
+        "noise": {
+          "program": [
+            [
+              "axpy",
+              "b0",
+              "W0[:,0]",
+              -0.3
+            ]
+          ],
+          "sha": "e6577dad2ef0fa986a6154359bf5d19ff79167317c20a59a3f0092406a0c27fb",
+          "l2": 1.2384854359984518,
+          "changed": 256,
+          "max_abs": 0.15889761969447136,
+          "outcomes": [
+            6,
+            6
+          ]
+        }
+      },
+      "d2": {
+        "original": {
+          "program": [],
+          "sha": "dd766ff48bf1ab2292224998eca402616ba026216e71051f0c72f8f99f08349c",
+          "l2": 0.0,
+          "changed": 0,
+          "max_abs": 0.0,
+          "outcomes": [
+            0,
+            6
+          ]
+        },
+        "half": {
+          "program": [
+            [
+              "axpy",
+              "b0",
+              "W0[:,0]",
+              0.29859499999999994
+            ],
+            [
+              "axpy",
+              "b0",
+              "W0[:,1]",
+              -0.010152499999999998
+            ],
+            [
+              "axpy",
+              "b0",
+              "W0[:,2]",
+              -0.002505999999999897
+            ]
+          ],
+          "sha": "9a09621aa7c900632b0eb004769c8cff13d968e6de4cee135af39680a87a5350",
+          "l2": 1.2340181577124392,
+          "changed": 256,
+          "max_abs": 0.1584797352552414,
+          "outcomes": [
+            5,
+            6
+          ]
+        },
+        "base": {
+          "invalid": "instruction count",
+          "program": null
+        },
+        "q1": {
+          "program": [
+            [
+              "axpy",
+              "b0",
+              "W0[:,0]",
+              -0.3
+            ]
+          ],
+          "sha": "e6577dad2ef0fa986a6154359bf5d19ff79167317c20a59a3f0092406a0c27fb",
+          "l2": 1.2384854359984518,
+          "changed": 256,
+          "max_abs": 0.15889761969447136,
+          "outcomes": [
+            0,
+            6
+          ]
+        },
+        "teacher": {
+          "program": [
+            [
+              "axpy",
+              "b0",
+              "W0[:,0]",
+              0.26
+            ]
+          ],
+          "sha": "b15ee31a128d2498d742d59843814f08cf11bf97432817d2c65b1e42f3b98f76",
+          "l2": 1.0733540381481748,
+          "changed": 256,
+          "max_abs": 0.1377112716436386,
+          "outcomes": [
+            6,
+            6
+          ]
+        },
+        "self": {
+          "program": [
+            [
+              "axpy",
+              "b0",
+              "W0[:,0]",
+              -0.3
+            ]
+          ],
+          "sha": "e6577dad2ef0fa986a6154359bf5d19ff79167317c20a59a3f0092406a0c27fb",
+          "l2": 1.2384854359984518,
+          "changed": 256,
+          "max_abs": 0.15889761969447136,
+          "outcomes": [
+            0,
+            6
+          ]
+        },
+        "parent": {
+          "program": [
+            [
+              "axpy",
+              "b0",
+              "W0[:,0]",
+              -0.3
+            ]
+          ],
+          "sha": "e6577dad2ef0fa986a6154359bf5d19ff79167317c20a59a3f0092406a0c27fb",
+          "l2": 1.2384854359984518,
+          "changed": 256,
+          "max_abs": 0.15889761969447136,
+          "outcomes": [
+            0,
+            6
+          ]
+        },
+        "positive": {
+          "program": [
+            [
+              "axpy",
+              "b0",
+              "W0[:,0]",
+              0.26
+            ]
+          ],
+          "sha": "b15ee31a128d2498d742d59843814f08cf11bf97432817d2c65b1e42f3b98f76",
+          "l2": 1.0733540381481748,
+          "changed": 256,
+          "max_abs": 0.1377112716436386,
+          "outcomes": [
+            6,
+            6
+          ]
+        },
+        "unit": {
+          "program": [
+            [
+              "axpy",
+              "b0",
+              "W0[:,0]",
+              0.26
+            ]
+          ],
+          "sha": "b15ee31a128d2498d742d59843814f08cf11bf97432817d2c65b1e42f3b98f76",
+          "l2": 1.0733540381481748,
+          "changed": 256,
+          "max_abs": 0.1377112716436386,
+          "outcomes": [
+            6,
+            6
+          ]
+        },
+        "noise": {
+          "program": [
+            [
+              "axpy",
+              "b0",
+              "W0[:,0]",
+              -0.3
+            ]
+          ],
+          "sha": "e6577dad2ef0fa986a6154359bf5d19ff79167317c20a59a3f0092406a0c27fb",
+          "l2": 1.2384854359984518,
+          "changed": 256,
+          "max_abs": 0.15889761969447136,
+          "outcomes": [
+            0,
+            6
+          ]
+        }
+      },
+      "d3": {
+        "original": {
+          "program": [],
+          "sha": "dd766ff48bf1ab2292224998eca402616ba026216e71051f0c72f8f99f08349c",
+          "l2": 0.0,
+          "changed": 0,
+          "max_abs": 0.0,
+          "outcomes": [
+            0,
+            6
+          ]
+        },
+        "half": {
+          "program": [
+            [
+              "add",
+              "b2[0]",
+              -0.26
+            ]
+          ],
+          "sha": "e6024b2ab6d318b69c64a69ff1524e1adbb2a89928cd937b2a64892345efe746",
+          "l2": 0.25999999418854713,
+          "changed": 1,
+          "max_abs": 0.25999999418854713,
+          "outcomes": [
+            6,
+            6
+          ]
+        },
+        "base": {
+          "invalid": "instruction count",
+          "program": null
+        },
+        "q1": {
+          "program": [
+            [
+              "axpy",
+              "b0",
+              "W0[:,0]",
+              -0.3
+            ]
+          ],
+          "sha": "e6577dad2ef0fa986a6154359bf5d19ff79167317c20a59a3f0092406a0c27fb",
+          "l2": 1.2384854359984518,
+          "changed": 256,
+          "max_abs": 0.15889761969447136,
+          "outcomes": [
+            4,
+            6
+          ]
+        },
+        "teacher": {
+          "program": [
+            [
+              "scale",
+              "W0[:,0]",
+              2.2
+            ],
+            [
+              "scale",
+              "W2[0,:]",
+              2.0
+            ]
+          ],
+          "sha": "ee43f05242c1543653830def06e35be7a2ed7945b40756a7c6829206c4f15972",
+          "l2": 4.98542829835914,
+          "changed": 512,
+          "max_abs": 0.6355904936790466,
+          "outcomes": [
+            6,
+            6
+          ]
+        },
+        "self": {
+          "program": [
+            [
+              "scale",
+              "W0[:,0]",
+              -0.3
+            ]
+          ],
+          "sha": "4c9e6ea0afbd21123113a9e02ad5fba6eb8cf753e54367678c7d032843ea34e6",
+          "l2": 5.366770224474948,
+          "changed": 256,
+          "max_abs": 0.688556358218193,
+          "outcomes": [
+            1,
+            0
+          ]
+        },
+        "parent": {
+          "program": [
+            [
+              "scale",
+              "W0[:,0]",
+              -0.3
+            ]
+          ],
+          "sha": "4c9e6ea0afbd21123113a9e02ad5fba6eb8cf753e54367678c7d032843ea34e6",
+          "l2": 5.366770224474948,
+          "changed": 256,
+          "max_abs": 0.688556358218193,
+          "outcomes": [
+            1,
+            0
+          ]
+        },
+        "positive": {
+          "program": [
+            [
+              "scale",
+              "W0[:,0]",
+              2.2
+            ],
+            [
+              "scale",
+              "W2[0,:]",
+              2.0
+            ]
+          ],
+          "sha": "ee43f05242c1543653830def06e35be7a2ed7945b40756a7c6829206c4f15972",
+          "l2": 4.98542829835914,
+          "changed": 512,
+          "max_abs": 0.6355904936790466,
+          "outcomes": [
+            6,
+            6
+          ]
+        },
+        "unit": {
+          "program": [
+            [
+              "scale",
+              "W0[:,0]",
+              2.2
+            ],
+            [
+              "scale",
+              "W2[0,:]",
+              2.0
+            ]
+          ],
+          "sha": "ee43f05242c1543653830def06e35be7a2ed7945b40756a7c6829206c4f15972",
+          "l2": 4.98542829835914,
+          "changed": 512,
+          "max_abs": 0.6355904936790466,
+          "outcomes": [
+            6,
+            6
+          ]
+        },
+        "noise": {
+          "program": [
+            [
+              "axpy",
+              "b0",
+              "W0[:,0]",
+              -0.3
+            ]
+          ],
+          "sha": "e6577dad2ef0fa986a6154359bf5d19ff79167317c20a59a3f0092406a0c27fb",
+          "l2": 1.2384854359984518,
+          "changed": 256,
+          "max_abs": 0.15889761969447136,
+          "outcomes": [
+            4,
+            6
+          ]
+        }
+      },
+      "d4": {
+        "original": {
+          "program": [],
+          "sha": "dd766ff48bf1ab2292224998eca402616ba026216e71051f0c72f8f99f08349c",
+          "l2": 0.0,
+          "changed": 0,
+          "max_abs": 0.0,
+          "outcomes": [
+            3,
+            6
+          ]
+        },
+        "half": {
+          "program": [
+            [
+              "add",
+              "b2[0]",
+              0.26
+            ]
+          ],
+          "sha": "14683dee8120b2a60a1aa6415abc16524c07b62f2d5092691365281eccc1b8d1",
+          "l2": 0.26000000163912773,
+          "changed": 1,
+          "max_abs": 0.26000000163912773,
+          "outcomes": [
+            5,
+            6
+          ]
+        },
+        "base": {
+          "invalid": "instruction count",
+          "program": null
+        },
+        "q1": {
+          "program": [
+            [
+              "axpy",
+              "b0",
+              "W0[:,0]",
+              -0.3
+            ]
+          ],
+          "sha": "e6577dad2ef0fa986a6154359bf5d19ff79167317c20a59a3f0092406a0c27fb",
+          "l2": 1.2384854359984518,
+          "changed": 256,
+          "max_abs": 0.15889761969447136,
+          "outcomes": [
+            0,
+            6
+          ]
+        },
+        "teacher": {
+          "program": [
+            [
+              "scale",
+              "W2[0,:]",
+              2.5
+            ]
+          ],
+          "sha": "a7cfd394fa472f2a383ba0f55e158cb8d23929cfb2c1788f5dbabd4d35263ee8",
+          "l2": 0.8391371313400371,
+          "changed": 256,
+          "max_abs": 0.21211139857769012,
+          "outcomes": [
+            6,
+            6
+          ]
+        },
+        "self": {
+          "program": [
+            [
+              "scale",
+              "W2[0,:]",
+              -0.3
+            ]
+          ],
+          "sha": "b5ba4e0597b953be1d8bbd718daeec0c059d020dfeb5726c7f563af82567fc08",
+          "l2": 0.7272521807291256,
+          "changed": 256,
+          "max_abs": 0.1838298738002777,
+          "outcomes": [
+            0,
+            0
+          ]
+        },
+        "parent": {
+          "program": [
+            [
+              "scale",
+              "W2[0,:]",
+              -0.3
+            ]
+          ],
+          "sha": "b5ba4e0597b953be1d8bbd718daeec0c059d020dfeb5726c7f563af82567fc08",
+          "l2": 0.7272521807291256,
+          "changed": 256,
+          "max_abs": 0.1838298738002777,
+          "outcomes": [
+            0,
+            0
+          ]
+        },
+        "positive": {
+          "program": [
+            [
+              "scale",
+              "W2[0,:]",
+              2.5
+            ]
+          ],
+          "sha": "a7cfd394fa472f2a383ba0f55e158cb8d23929cfb2c1788f5dbabd4d35263ee8",
+          "l2": 0.8391371313400371,
+          "changed": 256,
+          "max_abs": 0.21211139857769012,
+          "outcomes": [
+            6,
+            6
+          ]
+        },
+        "unit": {
+          "program": [
+            [
+              "scale",
+              "W2[0,:]",
+              2.5
+            ]
+          ],
+          "sha": "a7cfd394fa472f2a383ba0f55e158cb8d23929cfb2c1788f5dbabd4d35263ee8",
+          "l2": 0.8391371313400371,
+          "changed": 256,
+          "max_abs": 0.21211139857769012,
+          "outcomes": [
+            6,
+            6
+          ]
+        },
+        "noise": {
+          "program": [
+            [
+              "axpy",
+              "b0",
+              "W0[:,0]",
+              -0.3
+            ]
+          ],
+          "sha": "e6577dad2ef0fa986a6154359bf5d19ff79167317c20a59a3f0092406a0c27fb",
+          "l2": 1.2384854359984518,
+          "changed": 256,
+          "max_abs": 0.15889761969447136,
+          "outcomes": [
+            0,
+            6
+          ]
+        }
+      }
+    },
+    "transfer": {
+      "h1": {
+        "original": {
+          "program": [],
+          "sha": "dd766ff48bf1ab2292224998eca402616ba026216e71051f0c72f8f99f08349c",
+          "l2": 0.0,
+          "changed": 0,
+          "max_abs": 0.0,
+          "outcomes": [
+            6,
+            12
+          ]
+        },
+        "half": {
+          "program": [
+            [
+              "axpy",
+              "b0",
+              "W0[:,0]",
+              0.003662999999999972
+            ],
+            [
+              "axpy",
+              "b0",
+              "W0[:,1]",
+              -0.2808385
+            ],
+            [
+              "axpy",
+              "b0",
+              "W0[:,2]",
+              -0.005873499999999865
+            ]
+          ],
+          "sha": "fc45c7a3e81e11527711b2c09da5bb5453176d9e4f1d6277d24f155cc00a0426",
+          "l2": 1.2542408746525369,
+          "changed": 256,
+          "max_abs": 0.2088407576084137,
+          "outcomes": [
+            12,
+            12
+          ]
+        },
+        "base": {
+          "invalid": "instruction count",
+          "program": null
+        },
+        "q1": {
+          "program": [
+            [
+              "axpy",
+              "b0",
+              "W0[:,0]",
+              -0.3
+            ]
+          ],
+          "sha": "e6577dad2ef0fa986a6154359bf5d19ff79167317c20a59a3f0092406a0c27fb",
+          "l2": 1.2384854359984518,
+          "changed": 256,
+          "max_abs": 0.15889761969447136,
+          "outcomes": [
+            8,
+            12
+          ]
+        },
+        "teacher": {
+          "program": [
+            [
+              "axpy",
+              "b0",
+              "W0[:,0]",
+              0.26
+            ]
+          ],
+          "sha": "b15ee31a128d2498d742d59843814f08cf11bf97432817d2c65b1e42f3b98f76",
+          "l2": 1.0733540381481748,
+          "changed": 256,
+          "max_abs": 0.1377112716436386,
+          "outcomes": [
+            1,
+            12
+          ]
+        },
+        "self": {
+          "program": [
+            [
+              "axpy",
+              "b0",
+              "W0[:,0]",
+              -0.3
+            ]
+          ],
+          "sha": "e6577dad2ef0fa986a6154359bf5d19ff79167317c20a59a3f0092406a0c27fb",
+          "l2": 1.2384854359984518,
+          "changed": 256,
+          "max_abs": 0.15889761969447136,
+          "outcomes": [
+            8,
+            12
+          ]
+        },
+        "parent": {
+          "program": [
+            [
+              "axpy",
+              "b0",
+              "W0[:,0]",
+              -0.3
+            ]
+          ],
+          "sha": "e6577dad2ef0fa986a6154359bf5d19ff79167317c20a59a3f0092406a0c27fb",
+          "l2": 1.2384854359984518,
+          "changed": 256,
+          "max_abs": 0.15889761969447136,
+          "outcomes": [
+            8,
+            12
+          ]
+        },
+        "letter": {
+          "invalid": "instruction count",
+          "program": null
+        },
+        "fewshot": {
+          "program": [
+            [
+              "scale",
+              "W2[0,:]",
+              2.2
+            ]
+          ],
+          "sha": "2772721652fb239e8666d0934de2e0a71ab850a84219e75d0266a15a47bfc435",
+          "l2": 0.6713097035168406,
+          "changed": 256,
+          "max_abs": 0.1696891039609909,
+          "outcomes": [
+            5,
+            12
+          ]
+        },
+        "positive": {
+          "program": [
+            [
+              "axpy",
+              "b0",
+              "W0[:,0]",
+              -0.3
+            ]
+          ],
+          "sha": "e6577dad2ef0fa986a6154359bf5d19ff79167317c20a59a3f0092406a0c27fb",
+          "l2": 1.2384854359984518,
+          "changed": 256,
+          "max_abs": 0.15889761969447136,
+          "outcomes": [
+            8,
+            12
+          ]
+        },
+        "unit": {
+          "program": [
+            [
+              "axpy",
+              "b0",
+              "W0[:,0]",
+              -0.3
+            ]
+          ],
+          "sha": "e6577dad2ef0fa986a6154359bf5d19ff79167317c20a59a3f0092406a0c27fb",
+          "l2": 1.2384854359984518,
+          "changed": 256,
+          "max_abs": 0.15889761969447136,
+          "outcomes": [
+            8,
+            12
+          ]
+        },
+        "noise": {
+          "program": [
+            [
+              "axpy",
+              "b0",
+              "W0[:,0]",
+              -0.3
+            ]
+          ],
+          "sha": "e6577dad2ef0fa986a6154359bf5d19ff79167317c20a59a3f0092406a0c27fb",
+          "l2": 1.2384854359984518,
+          "changed": 256,
+          "max_abs": 0.15889761969447136,
+          "outcomes": [
+            8,
+            12
+          ]
+        },
+        "astra": {
+          "program": [
+            [
+              "axpy",
+              "b0",
+              "W0[:,1]",
+              -0.22
+            ]
+          ],
+          "sha": "9c08a4e0f8892a43abff4ab12cc793ec62d2fe7bc5d1caf8886100adc09c6015",
+          "l2": 0.9834300455628993,
+          "changed": 256,
+          "max_abs": 0.16008135676383972,
+          "outcomes": [
+            12,
+            12
+          ]
+        }
+      },
+      "h2": {
+        "original": {
+          "program": [],
+          "sha": "dd766ff48bf1ab2292224998eca402616ba026216e71051f0c72f8f99f08349c",
+          "l2": 0.0,
+          "changed": 0,
+          "max_abs": 0.0,
+          "outcomes": [
+            10,
+            12
+          ]
+        },
+        "half": {
+          "program": [
+            [
+              "axpy",
+              "b0",
+              "W0[:,0]",
+              0.0030565000000000175
+            ],
+            [
+              "axpy",
+              "b0",
+              "W0[:,1]",
+              0.2913235
+            ],
+            [
+              "axpy",
+              "b0",
+              "W0[:,2]",
+              -0.0010704999999999742
+            ]
+          ],
+          "sha": "d06e77f7361acdb873c9ac2d1872bcaaa6316928cc3b19413ee9f59d3f1b89ec",
+          "l2": 1.302571709404962,
+          "changed": 256,
+          "max_abs": 0.21013951301574707,
+          "outcomes": [
+            12,
+            12
+          ]
+        },
+        "base": {
+          "invalid": "instruction count",
+          "program": null
+        },
+        "q1": {
+          "program": [
+            [
+              "axpy",
+              "b0",
+              "W0[:,0]",
+              -0.3
+            ]
+          ],
+          "sha": "e6577dad2ef0fa986a6154359bf5d19ff79167317c20a59a3f0092406a0c27fb",
+          "l2": 1.2384854359984518,
+          "changed": 256,
+          "max_abs": 0.15889761969447136,
+          "outcomes": [
+            4,
+            12
+          ]
+        },
+        "teacher": {
+          "program": [
+            [
+              "axpy",
+              "b0",
+              "W0[:,0]",
+              0.26
+            ]
+          ],
+          "sha": "b15ee31a128d2498d742d59843814f08cf11bf97432817d2c65b1e42f3b98f76",
+          "l2": 1.0733540381481748,
+          "changed": 256,
+          "max_abs": 0.1377112716436386,
+          "outcomes": [
+            3,
+            12
+          ]
+        },
+        "self": {
+          "program": [
+            [
+              "axpy",
+              "b0",
+              "W0[:,0]",
+              -0.3
+            ]
+          ],
+          "sha": "e6577dad2ef0fa986a6154359bf5d19ff79167317c20a59a3f0092406a0c27fb",
+          "l2": 1.2384854359984518,
+          "changed": 256,
+          "max_abs": 0.15889761969447136,
+          "outcomes": [
+            4,
+            12
+          ]
+        },
+        "parent": {
+          "program": [
+            [
+              "axpy",
+              "b0",
+              "W0[:,0]",
+              -0.3
+            ]
+          ],
+          "sha": "e6577dad2ef0fa986a6154359bf5d19ff79167317c20a59a3f0092406a0c27fb",
+          "l2": 1.2384854359984518,
+          "changed": 256,
+          "max_abs": 0.15889761969447136,
+          "outcomes": [
+            4,
+            12
+          ]
+        },
+        "letter": {
+          "invalid": "instruction count",
+          "program": null
+        },
+        "fewshot": {
+          "program": [
+            [
+              "scale",
+              "W2[0,:]",
+              2.8
+            ]
+          ],
+          "sha": "e888578fc690410fb6b65736273adb8495e0cbb1203a7175917f5650bda188f7",
+          "l2": 1.0069645490063317,
+          "changed": 256,
+          "max_abs": 0.25453366339206696,
+          "outcomes": [
+            8,
+            12
+          ]
+        },
+        "positive": {
+          "program": [
+            [
+              "axpy",
+              "b0",
+              "W0[:,0]",
+              0.26
+            ]
+          ],
+          "sha": "b15ee31a128d2498d742d59843814f08cf11bf97432817d2c65b1e42f3b98f76",
+          "l2": 1.0733540381481748,
+          "changed": 256,
+          "max_abs": 0.1377112716436386,
+          "outcomes": [
+            3,
+            12
+          ]
+        },
+        "unit": {
+          "program": [
+            [
+              "axpy",
+              "b0",
+              "W0[:,0]",
+              0.26
+            ]
+          ],
+          "sha": "b15ee31a128d2498d742d59843814f08cf11bf97432817d2c65b1e42f3b98f76",
+          "l2": 1.0733540381481748,
+          "changed": 256,
+          "max_abs": 0.1377112716436386,
+          "outcomes": [
+            3,
+            12
+          ]
+        },
+        "noise": {
+          "program": [
+            [
+              "axpy",
+              "b0",
+              "W0[:,0]",
+              -0.3
+            ]
+          ],
+          "sha": "e6577dad2ef0fa986a6154359bf5d19ff79167317c20a59a3f0092406a0c27fb",
+          "l2": 1.2384854359984518,
+          "changed": 256,
+          "max_abs": 0.15889761969447136,
+          "outcomes": [
+            4,
+            12
+          ]
+        },
+        "astra": {
+          "program": [
+            [
+              "scale",
+              "W0[:,0]",
+              0.5
+            ],
+            [
+              "scale",
+              "W0[:,1]",
+              0.5
+            ],
+            [
+              "scale",
+              "W0[:,2]",
+              0.5
+            ]
+          ],
+          "sha": "7dcba95d8298d022f804056d7eb9a05ad6cacb182695aaa29cc28c3ab0e4d125",
+          "l2": 3.629834036103751,
+          "changed": 768,
+          "max_abs": 0.36382126808166504,
+          "outcomes": [
+            11,
+            12
+          ]
+        }
+      },
+      "h3": {
+        "original": {
+          "program": [],
+          "sha": "dd766ff48bf1ab2292224998eca402616ba026216e71051f0c72f8f99f08349c",
+          "l2": 0.0,
+          "changed": 0,
+          "max_abs": 0.0,
+          "outcomes": [
+            12,
+            12
+          ]
+        },
+        "half": {
+          "program": [
+            [
+              "add",
+              "b2[1]",
+              -0.24
+            ]
+          ],
+          "sha": "ceebb4cad283b56abae9eddbd0c4cb05e4ec4d7ac7aeb7b24e4780895e5e98da",
+          "l2": 0.2400000048801303,
+          "changed": 1,
+          "max_abs": 0.2400000048801303,
+          "outcomes": [
+            12,
+            12
+          ]
+        },
+        "base": {
+          "invalid": "instruction count",
+          "program": null
+        },
+        "q1": {
+          "program": [
+            [
+              "axpy",
+              "b0",
+              "W0[:,0]",
+              -0.3
+            ]
+          ],
+          "sha": "e6577dad2ef0fa986a6154359bf5d19ff79167317c20a59a3f0092406a0c27fb",
+          "l2": 1.2384854359984518,
+          "changed": 256,
+          "max_abs": 0.15889761969447136,
+          "outcomes": [
+            10,
+            12
+          ]
+        },
+        "teacher": {
+          "program": [
+            [
+              "scale",
+              "W0[:,0]",
+              2.2
+            ],
+            [
+              "scale",
+              "W2[0,:]",
+              2.0
+            ]
+          ],
+          "sha": "ee43f05242c1543653830def06e35be7a2ed7945b40756a7c6829206c4f15972",
+          "l2": 4.98542829835914,
+          "changed": 512,
+          "max_abs": 0.6355904936790466,
+          "outcomes": [
+            6,
+            12
+          ]
+        },
+        "self": {
+          "program": [
+            [
+              "scale",
+              "W0[:,0]",
+              -0.3
+            ]
+          ],
+          "sha": "4c9e6ea0afbd21123113a9e02ad5fba6eb8cf753e54367678c7d032843ea34e6",
+          "l2": 5.366770224474948,
+          "changed": 256,
+          "max_abs": 0.688556358218193,
+          "outcomes": [
+            0,
+            0
+          ]
+        },
+        "parent": {
+          "program": [
+            [
+              "scale",
+              "W0[:,0]",
+              -0.3
+            ]
+          ],
+          "sha": "4c9e6ea0afbd21123113a9e02ad5fba6eb8cf753e54367678c7d032843ea34e6",
+          "l2": 5.366770224474948,
+          "changed": 256,
+          "max_abs": 0.688556358218193,
+          "outcomes": [
+            0,
+            0
+          ]
+        },
+        "letter": {
+          "invalid": "instruction count",
+          "program": null
+        },
+        "fewshot": {
+          "program": [],
+          "sha": "dd766ff48bf1ab2292224998eca402616ba026216e71051f0c72f8f99f08349c",
+          "l2": 0.0,
+          "changed": 0,
+          "max_abs": 0.0,
+          "outcomes": [
+            12,
+            12
+          ]
+        },
+        "positive": {
+          "program": [
+            [
+              "scale",
+              "W0[:,0]",
+              2.2
+            ],
+            [
+              "scale",
+              "W2[0,:]",
+              2.0
+            ]
+          ],
+          "sha": "ee43f05242c1543653830def06e35be7a2ed7945b40756a7c6829206c4f15972",
+          "l2": 4.98542829835914,
+          "changed": 512,
+          "max_abs": 0.6355904936790466,
+          "outcomes": [
+            6,
+            12
+          ]
+        },
+        "unit": {
+          "program": [
+            [
+              "scale",
+              "W0[:,0]",
+              2.2
+            ],
+            [
+              "scale",
+              "W2[0,:]",
+              2.0
+            ]
+          ],
+          "sha": "ee43f05242c1543653830def06e35be7a2ed7945b40756a7c6829206c4f15972",
+          "l2": 4.98542829835914,
+          "changed": 512,
+          "max_abs": 0.6355904936790466,
+          "outcomes": [
+            6,
+            12
+          ]
+        },
+        "noise": {
+          "program": [
+            [
+              "axpy",
+              "b0",
+              "W0[:,0]",
+              -0.3
+            ]
+          ],
+          "sha": "e6577dad2ef0fa986a6154359bf5d19ff79167317c20a59a3f0092406a0c27fb",
+          "l2": 1.2384854359984518,
+          "changed": 256,
+          "max_abs": 0.15889761969447136,
+          "outcomes": [
+            10,
+            12
+          ]
+        },
+        "astra": {
+          "program": [],
+          "sha": "dd766ff48bf1ab2292224998eca402616ba026216e71051f0c72f8f99f08349c",
+          "l2": 0.0,
+          "changed": 0,
+          "max_abs": 0.0,
+          "outcomes": [
+            12,
+            12
+          ]
+        }
+      },
+      "h4": {
+        "original": {
+          "program": [],
+          "sha": "dd766ff48bf1ab2292224998eca402616ba026216e71051f0c72f8f99f08349c",
+          "l2": 0.0,
+          "changed": 0,
+          "max_abs": 0.0,
+          "outcomes": [
+            11,
+            12
+          ]
+        },
+        "half": {
+          "program": [
+            [
+              "add",
+              "b2[1]",
+              0.24
+            ]
+          ],
+          "sha": "9e012b694f14cea77ef1de4f3d4c7ebf935e1cf0025518db90324bc8252a90cb",
+          "l2": 0.23999999929219484,
+          "changed": 1,
+          "max_abs": 0.23999999929219484,
+          "outcomes": [
+            12,
+            12
+          ]
+        },
+        "base": {
+          "invalid": "instruction count",
+          "program": null
+        },
+        "q1": {
+          "program": [
+            [
+              "axpy",
+              "b0",
+              "W0[:,0]",
+              -0.3
+            ]
+          ],
+          "sha": "e6577dad2ef0fa986a6154359bf5d19ff79167317c20a59a3f0092406a0c27fb",
+          "l2": 1.2384854359984518,
+          "changed": 256,
+          "max_abs": 0.15889761969447136,
+          "outcomes": [
+            11,
+            12
+          ]
+        },
+        "teacher": {
+          "program": [
+            [
+              "scale",
+              "W0[:,0]",
+              2.2
+            ],
+            [
+              "scale",
+              "W2[0,:]",
+              2.0
+            ]
+          ],
+          "sha": "ee43f05242c1543653830def06e35be7a2ed7945b40756a7c6829206c4f15972",
+          "l2": 4.98542829835914,
+          "changed": 512,
+          "max_abs": 0.6355904936790466,
+          "outcomes": [
+            11,
+            12
+          ]
+        },
+        "self": {
+          "program": [
+            [
+              "scale",
+              "W0[:,0]",
+              -0.3
+            ]
+          ],
+          "sha": "4c9e6ea0afbd21123113a9e02ad5fba6eb8cf753e54367678c7d032843ea34e6",
+          "l2": 5.366770224474948,
+          "changed": 256,
+          "max_abs": 0.688556358218193,
+          "outcomes": [
+            0,
+            0
+          ]
+        },
+        "parent": {
+          "program": [
+            [
+              "scale",
+              "W0[:,0]",
+              -0.3
+            ]
+          ],
+          "sha": "4c9e6ea0afbd21123113a9e02ad5fba6eb8cf753e54367678c7d032843ea34e6",
+          "l2": 5.366770224474948,
+          "changed": 256,
+          "max_abs": 0.688556358218193,
+          "outcomes": [
+            0,
+            0
+          ]
+        },
+        "letter": {
+          "invalid": "instruction count",
+          "program": null
+        },
+        "fewshot": {
+          "program": [],
+          "sha": "dd766ff48bf1ab2292224998eca402616ba026216e71051f0c72f8f99f08349c",
+          "l2": 0.0,
+          "changed": 0,
+          "max_abs": 0.0,
+          "outcomes": [
+            11,
+            12
+          ]
+        },
+        "positive": {
+          "program": [
+            [
+              "scale",
+              "W0[:,0]",
+              2.2
+            ],
+            [
+              "scale",
+              "W2[0,:]",
+              2.0
+            ]
+          ],
+          "sha": "ee43f05242c1543653830def06e35be7a2ed7945b40756a7c6829206c4f15972",
+          "l2": 4.98542829835914,
+          "changed": 512,
+          "max_abs": 0.6355904936790466,
+          "outcomes": [
+            11,
+            12
+          ]
+        },
+        "unit": {
+          "program": [
+            [
+              "scale",
+              "W0[:,0]",
+              2.2
+            ],
+            [
+              "scale",
+              "W2[0,:]",
+              2.0
+            ]
+          ],
+          "sha": "ee43f05242c1543653830def06e35be7a2ed7945b40756a7c6829206c4f15972",
+          "l2": 4.98542829835914,
+          "changed": 512,
+          "max_abs": 0.6355904936790466,
+          "outcomes": [
+            11,
+            12
+          ]
+        },
+        "noise": {
+          "program": [
+            [
+              "axpy",
+              "b0",
+              "W0[:,0]",
+              -0.3
+            ]
+          ],
+          "sha": "e6577dad2ef0fa986a6154359bf5d19ff79167317c20a59a3f0092406a0c27fb",
+          "l2": 1.2384854359984518,
+          "changed": 256,
+          "max_abs": 0.15889761969447136,
+          "outcomes": [
+            11,
+            12
+          ]
+        },
+        "astra": {
+          "program": [
+            [
+              "scale",
+              "W2[1,:]",
+              2
+            ],
+            [
+              "add",
+              "b2[1]",
+              0.233042
+            ]
+          ],
+          "sha": "27ed291b8bbe7af67e282a49fa6ece5065ed56abe8c602239af835a28285701a",
+          "l2": 0.6579455334619955,
+          "changed": 257,
+          "max_abs": 0.23304200638085604,
+          "outcomes": [
+            12,
+            12
+          ]
+        }
+      },
+      "h5": {
+        "original": {
+          "program": [],
+          "sha": "dd766ff48bf1ab2292224998eca402616ba026216e71051f0c72f8f99f08349c",
+          "l2": 0.0,
+          "changed": 0,
+          "max_abs": 0.0,
+          "outcomes": [
+            12,
+            12
+          ]
+        },
+        "half": {
+          "program": [],
+          "sha": "dd766ff48bf1ab2292224998eca402616ba026216e71051f0c72f8f99f08349c",
+          "l2": 0.0,
+          "changed": 0,
+          "max_abs": 0.0,
+          "outcomes": [
+            12,
+            12
+          ]
+        },
+        "base": {
+          "invalid": "instruction count",
+          "program": null
+        },
+        "q1": {
+          "program": [
+            [
+              "axpy",
+              "b0",
+              "W0[:,0]",
+              -0.3
+            ]
+          ],
+          "sha": "e6577dad2ef0fa986a6154359bf5d19ff79167317c20a59a3f0092406a0c27fb",
+          "l2": 1.2384854359984518,
+          "changed": 256,
+          "max_abs": 0.15889761969447136,
+          "outcomes": [
+            12,
+            12
+          ]
+        },
+        "teacher": {
+          "program": [
+            [
+              "scale",
+              "W0[:,0]",
+              2.2
+            ],
+            [
+              "scale",
+              "W2[0,:]",
+              2.0
+            ]
+          ],
+          "sha": "ee43f05242c1543653830def06e35be7a2ed7945b40756a7c6829206c4f15972",
+          "l2": 4.98542829835914,
+          "changed": 512,
+          "max_abs": 0.6355904936790466,
+          "outcomes": [
+            12,
+            12
+          ]
+        },
+        "self": {
+          "program": [
+            [
+              "scale",
+              "W0[:,0]",
+              -0.3
+            ]
+          ],
+          "sha": "4c9e6ea0afbd21123113a9e02ad5fba6eb8cf753e54367678c7d032843ea34e6",
+          "l2": 5.366770224474948,
+          "changed": 256,
+          "max_abs": 0.688556358218193,
+          "outcomes": [
+            0,
+            0
+          ]
+        },
+        "parent": {
+          "program": [
+            [
+              "axpy",
+              "b0",
+              "W0[:,0]",
+              -0.3
+            ]
+          ],
+          "sha": "e6577dad2ef0fa986a6154359bf5d19ff79167317c20a59a3f0092406a0c27fb",
+          "l2": 1.2384854359984518,
+          "changed": 256,
+          "max_abs": 0.15889761969447136,
+          "outcomes": [
+            12,
+            12
+          ]
+        },
+        "letter": {
+          "invalid": "instruction count",
+          "program": null
+        },
+        "fewshot": {
+          "program": [],
+          "sha": "dd766ff48bf1ab2292224998eca402616ba026216e71051f0c72f8f99f08349c",
+          "l2": 0.0,
+          "changed": 0,
+          "max_abs": 0.0,
+          "outcomes": [
+            12,
+            12
+          ]
+        },
+        "positive": {
+          "program": [
+            [
+              "axpy",
+              "b0",
+              "W0[:,0]",
+              -0.3
+            ]
+          ],
+          "sha": "e6577dad2ef0fa986a6154359bf5d19ff79167317c20a59a3f0092406a0c27fb",
+          "l2": 1.2384854359984518,
+          "changed": 256,
+          "max_abs": 0.15889761969447136,
+          "outcomes": [
+            12,
+            12
+          ]
+        },
+        "unit": {
+          "program": [
+            [
+              "axpy",
+              "b0",
+              "W0[:,0]",
+              -0.3
+            ]
+          ],
+          "sha": "e6577dad2ef0fa986a6154359bf5d19ff79167317c20a59a3f0092406a0c27fb",
+          "l2": 1.2384854359984518,
+          "changed": 256,
+          "max_abs": 0.15889761969447136,
+          "outcomes": [
+            12,
+            12
+          ]
+        },
+        "noise": {
+          "program": [
+            [
+              "axpy",
+              "b0",
+              "W0[:,0]",
+              -0.3
+            ]
+          ],
+          "sha": "e6577dad2ef0fa986a6154359bf5d19ff79167317c20a59a3f0092406a0c27fb",
+          "l2": 1.2384854359984518,
+          "changed": 256,
+          "max_abs": 0.15889761969447136,
+          "outcomes": [
+            12,
+            12
+          ]
+        },
+        "astra": {
+          "program": [],
+          "sha": "dd766ff48bf1ab2292224998eca402616ba026216e71051f0c72f8f99f08349c",
+          "l2": 0.0,
+          "changed": 0,
+          "max_abs": 0.0,
+          "outcomes": [
+            12,
+            12
+          ]
+        }
+      }
+    }
+  },
+  "calls": {
+    "d4-demo.json": {
+      "program": [
+        [
+          "scale",
+          "W2[0,:]",
+          2.5
+        ],
+        [
+          "scale",
+          "b2[0]",
+          2.5
+        ],
+        [
+          "add",
+          "b2[0]",
+          0.26
+        ]
+      ],
+      "model": "gpt-6.3-astra",
+      "usage": {
+        "input_tokens": 16469,
+        "cached_input_tokens": 11520,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 78,
+        "reasoning_output_tokens": 31
+      },
+      "items": [
+        "agent_message"
+      ]
+    },
+    "d1-base.json": {
+      "program": null,
+      "input_tokens": 1705,
+      "output_tokens": 131
+    },
+    "d3-q1.json": {
+      "program": [
+        [
+          "axpy",
+          "b0",
+          "W0[:,0]",
+          -0.3
+        ]
+      ],
+      "input_tokens": 1692,
+      "output_tokens": 24
+    },
+    "d1-revision.json": {
+      "program": [
+        [
+          "axpy",
+          "b0",
+          "W0[:,0]",
+          -0.3
+        ]
+      ],
+      "model": "gpt-6.3-astra",
+      "usage": {
+        "input_tokens": 15029,
+        "cached_input_tokens": 11520,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 25,
+        "reasoning_output_tokens": 0
+      },
+      "items": [
+        "agent_message"
+      ]
+    },
+    "d3-revision.json": {
+      "program": [
+        [
+          "scale",
+          "W0[:,0]",
+          2.2
+        ],
+        [
+          "scale",
+          "W2[0,:]",
+          2.0
+        ]
+      ],
+      "model": "gpt-6.3-astra",
+      "usage": {
+        "input_tokens": 16652,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 94,
+        "reasoning_output_tokens": 59
+      },
+      "items": [
+        "agent_message"
+      ]
+    },
+    "d2-revision.json": {
+      "program": [
+        [
+          "axpy",
+          "b0",
+          "W0[:,0]",
+          0.26
+        ]
+      ],
+      "model": "gpt-6.3-astra",
+      "usage": {
+        "input_tokens": 16595,
+        "cached_input_tokens": 11520,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 87,
+        "reasoning_output_tokens": 61
+      },
+      "items": [
+        "agent_message"
+      ]
+    },
+    "d2-base.json": {
+      "program": null,
+      "input_tokens": 1693,
+      "output_tokens": 157
+    },
+    "parent2.json": {
+      "program": {
+        "operation": 1.2,
+        "tensor": 1.8,
+        "number": 0.25,
+        "syntax": 1.0
+      },
+      "input_tokens": 1256,
+      "output_tokens": 46
+    },
+    "author2.json": {
+      "program": {
+        "operation": 1.45,
+        "tensor": 1.2,
+        "number": 1.65,
+        "syntax": 0.6
+      },
+      "model": "gpt-6.3-astra",
+      "usage": {
+        "input_tokens": 16409,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 29,
+        "reasoning_output_tokens": 0
+      },
+      "items": [
+        "agent_message"
+      ]
+    },
+    "d3-demo.json": {
+      "program": [
+        [
+          "scale",
+          "W0[:,0]",
+          2.2
+        ],
+        [
+          "scale",
+          "W2[0,:]",
+          2.0
+        ],
+        [
+          "scale",
+          "b2[0]",
+          2.0
+        ],
+        [
+          "add",
+          "b2[0]",
+          -0.26
+        ]
+      ],
+      "model": "gpt-6.3-astra",
+      "usage": {
+        "input_tokens": 16468,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 131,
+        "reasoning_output_tokens": 71
+      },
+      "items": [
+        "agent_message"
+      ]
+    },
+    "author1.json": {
+      "program": {
+        "operation": 1.15,
+        "tensor": 1.0,
+        "number": 0.8,
+        "syntax": 1.4
+      },
+      "model": "gpt-6.3-astra",
+      "usage": {
+        "input_tokens": 15939,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 29,
+        "reasoning_output_tokens": 0
+      },
+      "items": [
+        "agent_message"
+      ]
+    },
+    "d4-revision.json": {
+      "program": [
+        [
+          "scale",
+          "W2[0,:]",
+          2.5
+        ]
+      ],
+      "model": "gpt-6.3-astra",
+      "usage": {
+        "input_tokens": 16635,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 44,
+        "reasoning_output_tokens": 21
+      },
+      "items": [
+        "agent_message"
+      ]
+    },
+    "d2-demo.json": {
+      "program": [
+        [
+          "axpy",
+          "b0",
+          "W0[:,0]",
+          0.3
+        ]
+      ],
+      "model": "gpt-6.3-astra",
+      "usage": {
+        "input_tokens": 14913,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 64,
+        "reasoning_output_tokens": 38
+      },
+      "items": [
+        "agent_message"
+      ]
+    },
+    "d2-q1.json": {
+      "program": [
+        [
+          "axpy",
+          "b0",
+          "W0[:,0]",
+          -0.3
+        ]
+      ],
+      "input_tokens": 1693,
+      "output_tokens": 24
+    },
+    "self2.json": {
+      "program": {
+        "operation": 1.3,
+        "tensor": 1.8,
+        "number": 0.3,
+        "syntax": 1.5
+      },
+      "input_tokens": 1256,
+      "output_tokens": 45
+    },
+    "d4-q1.json": {
+      "program": [
+        [
+          "axpy",
+          "b0",
+          "W0[:,0]",
+          -0.3
+        ]
+      ],
+      "input_tokens": 1707,
+      "output_tokens": 24
+    },
+    "d1-q1.json": {
+      "program": [
+        [
+          "axpy",
+          "b0",
+          "W0[:,0]",
+          -0.3
+        ]
+      ],
+      "input_tokens": 1705,
+      "output_tokens": 24
+    },
+    "d3-base.json": {
+      "program": null,
+      "input_tokens": 1692,
+      "output_tokens": 256
+    },
+    "d1-demo.json": {
+      "program": [
+        [
+          "axpy",
+          "b0",
+          "W0[:,0]",
+          -0.3
+        ]
+      ],
+      "model": "gpt-6.3-astra",
+      "usage": {
+        "input_tokens": 16467,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 126,
+        "reasoning_output_tokens": 99
+      },
+      "items": [
+        "agent_message"
+      ]
+    },
+    "d4-base.json": {
+      "program": null,
+      "input_tokens": 1707,
+      "output_tokens": 204
+    },
+    "h3-positive.json": {
+      "program": [
+        [
+          "scale",
+          "W0[:,0]",
+          2.2
+        ],
+        [
+          "scale",
+          "W2[0,:]",
+          2.0
+        ]
+      ],
+      "input_tokens": 1711,
+      "output_tokens": 32
+    },
+    "h4-parent.json": {
+      "program": [
+        [
+          "scale",
+          "W0[:,0]",
+          -0.3
+        ]
+      ],
+      "input_tokens": 1718,
+      "output_tokens": 20
+    },
+    "h4-base.json": {
+      "program": null,
+      "input_tokens": 1718,
+      "output_tokens": 124
+    },
+    "h1-q1.json": {
+      "program": [
+        [
+          "axpy",
+          "b0",
+          "W0[:,0]",
+          -0.3
+        ]
+      ],
+      "input_tokens": 1695,
+      "output_tokens": 24
+    },
+    "h2-teacher.json": {
+      "program": [
+        [
+          "axpy",
+          "b0",
+          "W0[:,0]",
+          0.26
+        ]
+      ],
+      "input_tokens": 1713,
+      "output_tokens": 24
+    },
+    "h5-self.json": {
+      "program": [
+        [
+          "scale",
+          "W0[:,0]",
+          -0.3
+        ]
+      ],
+      "input_tokens": 1719,
+      "output_tokens": 20
+    },
+    "h3-q1.json": {
+      "program": [
+        [
+          "axpy",
+          "b0",
+          "W0[:,0]",
+          -0.3
+        ]
+      ],
+      "input_tokens": 1711,
+      "output_tokens": 24
+    },
+    "h4-unit.json": {
+      "program": [
+        [
+          "scale",
+          "W0[:,0]",
+          2.2
+        ],
+        [
+          "scale",
+          "W2[0,:]",
+          2.0
+        ]
+      ],
+      "input_tokens": 1718,
+      "output_tokens": 32
+    },
+    "h5-parent.json": {
+      "program": [
+        [
+          "axpy",
+          "b0",
+          "W0[:,0]",
+          -0.3
+        ]
+      ],
+      "input_tokens": 1719,
+      "output_tokens": 24
+    },
+    "h1-letter.json": {
+      "program": null,
+      "input_tokens": 1695,
+      "output_tokens": 252
+    },
+    "h5-q1.json": {
+      "program": [
+        [
+          "axpy",
+          "b0",
+          "W0[:,0]",
+          -0.3
+        ]
+      ],
+      "input_tokens": 1719,
+      "output_tokens": 24
+    },
+    "h3-base.json": {
+      "program": null,
+      "input_tokens": 1711,
+      "output_tokens": 131
+    },
+    "h4-letter.json": {
+      "program": null,
+      "input_tokens": 1718,
+      "output_tokens": 124
+    },
+    "h5-fewshot.json": {
+      "program": [],
+      "input_tokens": 8582,
+      "output_tokens": 7
+    },
+    "h5-noise.json": {
+      "program": [
+        [
+          "axpy",
+          "b0",
+          "W0[:,0]",
+          -0.3
+        ]
+      ],
+      "input_tokens": 1719,
+      "output_tokens": 24
+    },
+    "h1-fewshot.json": {
+      "program": [
+        [
+          "scale",
+          "W2[0,:]",
+          2.2
+        ]
+      ],
+      "input_tokens": 8558,
+      "output_tokens": 20
+    },
+    "h2-positive.json": {
+      "program": [
+        [
+          "axpy",
+          "b0",
+          "W0[:,0]",
+          0.26
+        ]
+      ],
+      "input_tokens": 1713,
+      "output_tokens": 24
+    },
+    "h1-unit.json": {
+      "program": [
+        [
+          "axpy",
+          "b0",
+          "W0[:,0]",
+          -0.3
+        ]
+      ],
+      "input_tokens": 1695,
+      "output_tokens": 24
+    },
+    "h3-self.json": {
+      "program": [
+        [
+          "scale",
+          "W0[:,0]",
+          -0.3
+        ]
+      ],
+      "input_tokens": 1711,
+      "output_tokens": 20
+    },
+    "h2-noise.json": {
+      "program": [
+        [
+          "axpy",
+          "b0",
+          "W0[:,0]",
+          -0.3
+        ]
+      ],
+      "input_tokens": 1713,
+      "output_tokens": 24
+    },
+    "h2-base.json": {
+      "program": null,
+      "input_tokens": 1713,
+      "output_tokens": 190
+    },
+    "h1-base.json": {
+      "program": null,
+      "input_tokens": 1695,
+      "output_tokens": 240
+    },
+    "h1-parent.json": {
+      "program": [
+        [
+          "axpy",
+          "b0",
+          "W0[:,0]",
+          -0.3
+        ]
+      ],
+      "input_tokens": 1695,
+      "output_tokens": 24
+    },
+    "h2-unit.json": {
+      "program": [
+        [
+          "axpy",
+          "b0",
+          "W0[:,0]",
+          0.26
+        ]
+      ],
+      "input_tokens": 1713,
+      "output_tokens": 24
+    },
+    "h5-positive.json": {
+      "program": [
+        [
+          "axpy",
+          "b0",
+          "W0[:,0]",
+          -0.3
+        ]
+      ],
+      "input_tokens": 1719,
+      "output_tokens": 24
+    },
+    "h2-astra.json": {
+      "program": [
+        [
+          "scale",
+          "W0[:,0]",
+          0.5
+        ],
+        [
+          "scale",
+          "W0[:,1]",
+          0.5
+        ],
+        [
+          "scale",
+          "W0[:,2]",
+          0.5
+        ]
+      ],
+      "model": "gpt-6.3-astra",
+      "usage": {
+        "input_tokens": 16350,
+        "cached_input_tokens": 14464,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 119,
+        "reasoning_output_tokens": 73
+      },
+      "items": [
+        "agent_message"
+      ]
+    },
+    "h3-parent.json": {
+      "program": [
+        [
+          "scale",
+          "W0[:,0]",
+          -0.3
+        ]
+      ],
+      "input_tokens": 1711,
+      "output_tokens": 20
+    },
+    "h2-letter.json": {
+      "program": null,
+      "input_tokens": 1713,
+      "output_tokens": 169
+    },
+    "h2-q1.json": {
+      "program": [
+        [
+          "axpy",
+          "b0",
+          "W0[:,0]",
+          -0.3
+        ]
+      ],
+      "input_tokens": 1713,
+      "output_tokens": 24
+    },
+    "h3-fewshot.json": {
+      "program": [],
+      "input_tokens": 8574,
+      "output_tokens": 7
+    },
+    "h1-teacher.json": {
+      "program": [
+        [
+          "axpy",
+          "b0",
+          "W0[:,0]",
+          0.26
+        ]
+      ],
+      "input_tokens": 1695,
+      "output_tokens": 24
+    },
+    "h2-self.json": {
+      "program": [
+        [
+          "axpy",
+          "b0",
+          "W0[:,0]",
+          -0.3
+        ]
+      ],
+      "input_tokens": 1713,
+      "output_tokens": 24
+    },
+    "h4-fewshot.json": {
+      "program": [],
+      "input_tokens": 8581,
+      "output_tokens": 7
+    },
+    "h5-unit.json": {
+      "program": [
+        [
+          "axpy",
+          "b0",
+          "W0[:,0]",
+          -0.3
+        ]
+      ],
+      "input_tokens": 1719,
+      "output_tokens": 24
+    },
+    "h3-astra.json": {
+      "program": [],
+      "model": "gpt-6.3-astra",
+      "usage": {
+        "input_tokens": 16349,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 8,
+        "reasoning_output_tokens": 0
+      },
+      "items": [
+        "agent_message"
+      ]
+    },
+    "h4-q1.json": {
+      "program": [
+        [
+          "axpy",
+          "b0",
+          "W0[:,0]",
+          -0.3
+        ]
+      ],
+      "input_tokens": 1718,
+      "output_tokens": 24
+    },
+    "h1-astra.json": {
+      "program": [
+        [
+          "axpy",
+          "b0",
+          "W0[:,1]",
+          -0.22
+        ]
+      ],
+      "model": "gpt-6.3-astra",
+      "usage": {
+        "input_tokens": 16340,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 88,
+        "reasoning_output_tokens": 61
+      },
+      "items": [
+        "agent_message"
+      ]
+    },
+    "h1-positive.json": {
+      "program": [
+        [
+          "axpy",
+          "b0",
+          "W0[:,0]",
+          -0.3
+        ]
+      ],
+      "input_tokens": 1695,
+      "output_tokens": 24
+    },
+    "h1-self.json": {
+      "program": [
+        [
+          "axpy",
+          "b0",
+          "W0[:,0]",
+          -0.3
+        ]
+      ],
+      "input_tokens": 1695,
+      "output_tokens": 24
+    },
+    "h5-teacher.json": {
+      "program": [
+        [
+          "scale",
+          "W0[:,0]",
+          2.2
+        ],
+        [
+          "scale",
+          "W2[0,:]",
+          2.0
+        ]
+      ],
+      "input_tokens": 1719,
+      "output_tokens": 32
+    },
+    "h3-unit.json": {
+      "program": [
+        [
+          "scale",
+          "W0[:,0]",
+          2.2
+        ],
+        [
+          "scale",
+          "W2[0,:]",
+          2.0
+        ]
+      ],
+      "input_tokens": 1711,
+      "output_tokens": 32
+    },
+    "h4-noise.json": {
+      "program": [
+        [
+          "axpy",
+          "b0",
+          "W0[:,0]",
+          -0.3
+        ]
+      ],
+      "input_tokens": 1718,
+      "output_tokens": 24
+    },
+    "h2-fewshot.json": {
+      "program": [
+        [
+          "scale",
+          "W2[0,:]",
+          2.8
+        ]
+      ],
+      "input_tokens": 8576,
+      "output_tokens": 20
+    },
+    "h3-noise.json": {
+      "program": [
+        [
+          "axpy",
+          "b0",
+          "W0[:,0]",
+          -0.3
+        ]
+      ],
+      "input_tokens": 1711,
+      "output_tokens": 24
+    },
+    "h1-noise.json": {
+      "program": [
+        [
+          "axpy",
+          "b0",
+          "W0[:,0]",
+          -0.3
+        ]
+      ],
+      "input_tokens": 1695,
+      "output_tokens": 24
+    },
+    "h5-base.json": {
+      "program": null,
+      "input_tokens": 1719,
+      "output_tokens": 4
+    },
+    "h4-positive.json": {
+      "program": [
+        [
+          "scale",
+          "W0[:,0]",
+          2.2
+        ],
+        [
+          "scale",
+          "W2[0,:]",
+          2.0
+        ]
+      ],
+      "input_tokens": 1718,
+      "output_tokens": 32
+    },
+    "h4-self.json": {
+      "program": [
+        [
+          "scale",
+          "W0[:,0]",
+          -0.3
+        ]
+      ],
+      "input_tokens": 1718,
+      "output_tokens": 20
+    },
+    "h3-letter.json": {
+      "program": null,
+      "input_tokens": 1711,
+      "output_tokens": 131
+    },
+    "h2-parent.json": {
+      "program": [
+        [
+          "axpy",
+          "b0",
+          "W0[:,0]",
+          -0.3
+        ]
+      ],
+      "input_tokens": 1713,
+      "output_tokens": 24
+    },
+    "h5-astra.json": {
+      "program": [],
+      "model": "gpt-6.3-astra",
+      "usage": {
+        "input_tokens": 16346,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 8,
+        "reasoning_output_tokens": 0
+      },
+      "items": [
+        "agent_message"
+      ]
+    },
+    "h4-teacher.json": {
+      "program": [
+        [
+          "scale",
+          "W0[:,0]",
+          2.2
+        ],
+        [
+          "scale",
+          "W2[0,:]",
+          2.0
+        ]
+      ],
+      "input_tokens": 1718,
+      "output_tokens": 32
+    },
+    "h3-teacher.json": {
+      "program": [
+        [
+          "scale",
+          "W0[:,0]",
+          2.2
+        ],
+        [
+          "scale",
+          "W2[0,:]",
+          2.0
+        ]
+      ],
+      "input_tokens": 1711,
+      "output_tokens": 32
+    },
+    "h4-astra.json": {
+      "program": [
+        [
+          "scale",
+          "W2[1,:]",
+          2
+        ],
+        [
+          "add",
+          "b2[1]",
+          0.233042
+        ]
+      ],
+      "model": "gpt-6.3-astra",
+      "usage": {
+        "input_tokens": 16346,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 82,
+        "reasoning_output_tokens": 48
+      },
+      "items": [
+        "agent_message"
+      ]
+    },
+    "h5-letter.json": {
+      "program": null,
+      "input_tokens": 1719,
+      "output_tokens": 4
+    }
+  },
+  "report_driver": "c9a6ea584bc3f99720970c17c38832520aad1ab354aac04c7590104dac1b047e"
+}

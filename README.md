@@ -4,6 +4,8 @@ Can one frozen Qwen checkpoint diagnose a robot failure, edit another network's 
 
 ## Current evidence
 
+[Teaching complete robot-edit programs](docs/program-teaching.md) improved the revised editor to 24/24 on familiar X-axis faults. It reused X-axis edits on withheld Y faults and scored 21/48 against 39/48 for the unchanged robot. No checkpoint was promoted.
+
 [Which weight changes mattered?](docs/causal.md) Paired ablations isolate the effects of Astra’s robot repairs and compare Qwen with and without location hints. The Qwen update improved fitted letter choices but did not improve unhinted robot success.
 
 [Autonomous robot weight editing](docs/autonomous.md) tests whether each author can inspect tensors, write a numerical program and revise it using simulator feedback. The [ALTER experiments](docs/autoalter.md) test editing of real pi0.5 adapter factors. The Qwen interventions did not demonstrate a repair advantage.
