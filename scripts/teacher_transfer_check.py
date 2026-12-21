@@ -45,8 +45,8 @@ def main():
             w.copy_(torch.lerp(weights[0].float(),weights[1].float(),alpha))
             y = model.generate(**inputs,max_new_tokens=160,do_sample=False)[0,inputs.input_ids.shape[1]:]
             row = inspect_numeric(tok.decode(y,skip_special_tokens=True),lo,hi)
-            if alpha==1:
-                scored = read(path/"teacher.json")
+            if alpha==1 or (alpha==0 and task=="gs1"):
+                scored = read(path/("teacher.json" if alpha==1 else "q1.json"))
                 if (len(y)!=scored["tokens"] or
                     (row.get("gains") if row["status"]=="valid" else None)!=scored["program"]):
                     raise ValueError("endpoint replay")

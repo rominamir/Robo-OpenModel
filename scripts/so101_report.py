@@ -1,5 +1,5 @@
 """Verify paired physical placements, tensor identities and strict outcomes."""
-from pathlib import Path
+import hashlib
 import json
 import math
 from so101_panel import D, ARMS, ROOT, SEEDS, read, sha, scene, gains
@@ -22,6 +22,18 @@ def parse_log(path,arm,seed):
     return dict(start=start,change=change,result=result,log_sha256=sha(path))
 
 
+def expected_hash(arm):
+    import numpy as np
+    from safetensors import safe_open
+    path = ROOT/"data/hf-grasp/alternative/model/model.safetensors"
+    with safe_open(str(path), framework="numpy") as f:
+        w = f.get_tensor("model.action_out_proj.weight").copy()
+    if w.shape != (32,720) or w.dtype != np.float32:
+        raise ValueError("readout type")
+    w[:6] *= np.array(gains(arm),dtype=w.dtype)[:,None]
+    return hashlib.sha256(w.tobytes()).hexdigest()
+
+
 def main():
     design = read(D/"prompt.json")
     if ARMS != design["arms"] or SEEDS != design["seeds"]:
@@ -33,7 +45,7 @@ def main():
         if gains(k) is None:
             continue
         records = [parse_log(D/f"{k}-{s}.log",k,s) for s in SEEDS]
-        if len({r["change"]["after"] for r in records})!=1:
+        if {r["change"]["after"] for r in records}!={expected_hash(k)}:
             raise ValueError("unstable policy")
         rows[k] = records
         if [r["start"] for r in records]!=[r["start"] for r in rows["source"]]:
