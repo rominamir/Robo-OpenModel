@@ -1,0 +1,204 @@
+{
+  "freeze": "56177d3592a1b1382b1dad113756e292bd3512680ce866cfdebc26ee3059dbc3",
+  "decisions": {
+    "solver": {
+      "program": {
+        "attention": "balance",
+        "feedforward": "balance",
+        "time": "balance"
+      }
+    },
+    "astra": {
+      "program": {
+        "attention": "spatial",
+        "feedforward": "spatial",
+        "time": "preserve"
+      },
+      "model": "gpt-6.3-astra",
+      "usage": {
+        "input_tokens": 15648,
+        "cached_input_tokens": 11520,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 39,
+        "reasoning_output_tokens": 16
+      },
+      "items": [
+        "agent_message"
+      ]
+    },
+    "base": {
+      "program": {
+        "attention": "balance",
+        "feedforward": "balance",
+        "time": "spatial"
+      },
+      "input_tokens": 569,
+      "generated_tokens": 32,
+      "base": "df77b4be88cb5401d49137ad1833107a10fb72436fbdaacf46d764fcf244289f",
+      "patch": null
+    },
+    "q1": {
+      "program": {
+        "attention": "balance",
+        "feedforward": "balance",
+        "time": "spatial"
+      },
+      "input_tokens": 569,
+      "generated_tokens": 32,
+      "base": "df77b4be88cb5401d49137ad1833107a10fb72436fbdaacf46d764fcf244289f",
+      "patch": "370691fa197c7eaab3b8fd4b7038626559c86e2ca05f22ad166f9a95e72d93e6"
+    },
+    "self": {
+      "program": {
+        "attention": "balance",
+        "feedforward": "balance",
+        "time": "spatial"
+      },
+      "input_tokens": 569,
+      "generated_tokens": 32,
+      "base": "df77b4be88cb5401d49137ad1833107a10fb72436fbdaacf46d764fcf244289f",
+      "patch": "d8bfcdff3dc15bec6db0d2cd7f53ab514808be5608d1076e7af3e3ff70158783"
+    },
+    "noise": {
+      "program": {
+        "attention": "balance",
+        "feedforward": "balance",
+        "time": "spatial"
+      },
+      "input_tokens": 569,
+      "generated_tokens": 32,
+      "base": "df77b4be88cb5401d49137ad1833107a10fb72436fbdaacf46d764fcf244289f",
+      "patch": "218bb84cd0fc9c7b7ba46d6b212d1b45dde63cd62c60280778660ac03e2597c1"
+    },
+    "blind": {
+      "program": {
+        "attention": "balance",
+        "feedforward": "balance",
+        "time": "spatial"
+      },
+      "input_tokens": 569,
+      "generated_tokens": 32,
+      "base": "df77b4be88cb5401d49137ad1833107a10fb72436fbdaacf46d764fcf244289f",
+      "patch": "effbd6fe9087b53227ffda35cac2ed7f5612281cbd10189ceca06c09b3d22a5d"
+    },
+    "parent": {
+      "program": {
+        "attention": "balance",
+        "feedforward": "balance",
+        "time": "spatial"
+      },
+      "input_tokens": 569,
+      "generated_tokens": 32,
+      "base": "df77b4be88cb5401d49137ad1833107a10fb72436fbdaacf46d764fcf244289f",
+      "patch": "d8bfcdff3dc15bec6db0d2cd7f53ab514808be5608d1076e7af3e3ff70158783"
+    },
+    "teacher": {
+      "program": {
+        "attention": "balance",
+        "feedforward": "balance",
+        "time": "spatial"
+      },
+      "input_tokens": 569,
+      "generated_tokens": 32,
+      "base": "df77b4be88cb5401d49137ad1833107a10fb72436fbdaacf46d764fcf244289f",
+      "patch": "193c96fe37ccf05e52b0c9361bd3348d5cf09711bda05a1929daedeb5f826e48"
+    },
+    "fixed": {
+      "program": {
+        "attention": "balance",
+        "feedforward": "balance",
+        "time": "spatial"
+      },
+      "input_tokens": 569,
+      "generated_tokens": 32,
+      "base": "df77b4be88cb5401d49137ad1833107a10fb72436fbdaacf46d764fcf244289f",
+      "patch": "d4ba75fc22bd537c3dcaaf1d1dcc687925f5d05fae252f3539b3684a118cba73"
+    },
+    "random": {
+      "program": {
+        "attention": "balance",
+        "feedforward": "balance",
+        "time": "spatial"
+      },
+      "input_tokens": 569,
+      "generated_tokens": 32,
+      "base": "df77b4be88cb5401d49137ad1833107a10fb72436fbdaacf46d764fcf244289f",
+      "patch": "758d801f386beab255aaaceeb440f5d79bf4eaf74782d9f99cb59818533d3576"
+    }
+  },
+  "representatives": {
+    "solver": "solver",
+    "astra": "astra",
+    "base": "base",
+    "q1": "base",
+    "self": "base",
+    "noise": "base",
+    "blind": "base",
+    "parent": "base",
+    "teacher": "base",
+    "fixed": "base",
+    "random": "base"
+  },
+  "scores": {
+    "solver": {
+      "new": 1,
+      "a": 0,
+      "anchor": 2
+    },
+    "astra": {
+      "new": 2,
+      "a": 1,
+      "anchor": 2
+    },
+    "base": {
+      "new": 1,
+      "a": 0,
+      "anchor": 2
+    },
+    "q1": {
+      "new": 1,
+      "a": 0,
+      "anchor": 2
+    },
+    "self": {
+      "new": 1,
+      "a": 0,
+      "anchor": 2
+    },
+    "noise": {
+      "new": 1,
+      "a": 0,
+      "anchor": 2
+    },
+    "blind": {
+      "new": 1,
+      "a": 0,
+      "anchor": 2
+    },
+    "parent": {
+      "new": 1,
+      "a": 0,
+      "anchor": 2
+    },
+    "teacher": {
+      "new": 1,
+      "a": 0,
+      "anchor": 2
+    },
+    "fixed": {
+      "new": 1,
+      "a": 0,
+      "anchor": 2
+    },
+    "random": {
+      "new": 1,
+      "a": 0,
+      "anchor": 2
+    }
+  },
+  "audit": "3a2302443fd0f9f000b938f65e079c2f54e027d6ff6b8227ef1268ccd4e4c299",
+  "invalid": [],
+  "episodes": 18,
+  "seconds": 265.2076912429184,
+  "lock": "03e01d2026940c4dbc269f25b7e0858884291456251155f2460023c7d4082137"
+}
