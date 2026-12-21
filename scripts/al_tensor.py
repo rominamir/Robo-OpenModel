@@ -76,8 +76,11 @@ def compile_patch(weights, program):
 
 
 def parse(raw, reading):
+    if len(raw)>8000:
+        return None
     try:
         obj = json.loads(raw)
+        json.dumps(obj,allow_nan=False)
         if type(obj) is list and len(raw)<=8000:
             return obj
     except (ValueError,RecursionError):
